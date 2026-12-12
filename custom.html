@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google-site-verification" content="V4rc7y6ucjspxinvnm9-tlhssmsJvUObcBPPnvQndJg" />
+    <title>Custom 3D prints — Voltcart</title>
+    <meta name="description" content="Request a custom 3D print from Voltcart. She replies with a price and a timeline, then you pay with PayPal, Venmo, or card." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://kaliwolf24.github.io/VoltCart/custom.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Voltcart" />
+    <meta property="og:title" content="Custom 3D prints — Voltcart" />
+    <meta property="og:description" content="Request a custom 3D print. The price and timeline come back by email before anything is printed." />
+    <meta property="og:url" content="https://kaliwolf24.github.io/VoltCart/custom.html" />
+    <meta property="og:image" content="https://kaliwolf24.github.io/VoltCart/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Custom 3D prints — Voltcart" />
+    <meta name="twitter:description" content="Request a custom 3D print. The price and timeline come back by email before anything is printed." />
+    <meta name="twitter:image" content="https://kaliwolf24.github.io/VoltCart/og.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="rail" aria-hidden="true"></div>
+    <header class="nav-wrap">
+      <div class="wrap nav">
+        <a class="brand" href="/">Voltcart</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/#floor">Shop</a>
+          <a href="/custom.html" aria-current="page">Custom</a>
+          <a href="/#faq">FAQ</a>
+        </nav>
+        <button class="icon-btn" id="theme-toggle" type="button">Light</button>
+      </div>
+    </header>
+    <main class="page-narrow" id="main">
+      <p class="eyebrow">Custom</p>
+      <h1>Custom 3D prints</h1>
+      <div class="print-mark" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <rect x="18" y="78" width="84" height="10" rx="2" />
+          <rect x="28" y="62" width="64" height="10" rx="2" />
+          <rect x="38" y="46" width="44" height="10" rx="2" />
+          <path d="M60 18 78 38H42Z" />
+        </svg>
+      </div>
+      <h2>How a request works</h2>
+      <ol class="print-steps">
+        <li>Send this request by email or text.</li>
+        <li>She replies with a price and a timeline. Nothing is printed before that reply.</li>
+        <li>You pay with a PayPal payment request: PayPal, Venmo, or a card.</li>
+        <li>After payment, the piece is printed and shipped.</li>
+      </ol>
+      <p>This form does not show a price. The reply sets the price and the time.</p>
+      <form id="print-form" class="stack-form">
+        <label for="print-description">What you want printed</label>
+        <textarea id="print-description" name="description" required maxlength="2000"></textarea>
+
+        <label for="print-reference">Reference link or idea, optional</label>
+        <input id="print-reference" name="reference" type="url" inputmode="url" maxlength="400" aria-describedby="print-reference-note" />
+        <p class="fine" id="print-reference-note">Photos and files can be attached in the email after it opens.</p>
+
+        <fieldset class="choice-set">
+          <legend>Size</legend>
+          <label><input type="radio" name="size" value="small" required /> Small, under 5 cm</label>
+          <label><input type="radio" name="size" value="medium" /> Medium, 5–15 cm</label>
+          <label><input type="radio" name="size" value="large" /> Large, 15–25 cm</label>
+          <label><input type="radio" name="size" value="unsure" /> Not sure</label>
+        </fieldset>
+        <label for="print-dimensions">Exact dimensions, optional</label>
+        <input id="print-dimensions" name="dimensions" type="text" maxlength="120" />
+
+        <label for="print-colors">Color(s)</label>
+        <input id="print-colors" name="colors" type="text" maxlength="120" />
+
+        <fieldset class="choice-set">
+          <legend>Finish or material</legend>
+          <label><input type="radio" name="finish" value="none" checked /> No preference</label>
+          <label><input type="radio" name="finish" value="matte" /> Matte</label>
+          <label><input type="radio" name="finish" value="glossy" /> Glossy</label>
+          <label><input type="radio" name="finish" value="flexible" /> Flexible</label>
+          <label><input type="radio" name="finish" value="other" /> Other</label>
+        </fieldset>
+
+        <label for="print-quantity">Quantity</label>
+        <input id="print-quantity" name="quantity" type="number" min="1" max="99" value="1" required inputmode="numeric" />
+
+        <fieldset class="choice-set">
+          <legend>Purpose</legend>
+          <label><input type="radio" name="purpose" value="gift" required /> Gift</label>
+          <label><input type="radio" name="purpose" value="decor" /> Decor</label>
+          <label><input type="radio" name="purpose" value="replacement" /> Replacement part</label>
+          <label><input type="radio" name="purpose" value="cosplay" /> Cosplay</label>
+          <label><input type="radio" name="purpose" value="figure" /> Figure</label>
+          <label><input type="radio" name="purpose" value="other" /> Other</label>
+        </fieldset>
+
+        <label for="print-personal">Personalization, optional</label>
+        <input id="print-personal" name="personalization" type="text" maxlength="120" />
+        <p class="fine">A name or other short text to print, if you want that.</p>
+
+        <label for="print-needed">Needed by, optional</label>
+        <input id="print-needed" name="needed" type="date" />
+
+        <label for="print-budget">Budget, optional</label>
+        <select id="print-budget" name="budget">
+          <option value="">No budget given</option>
+          <option value="under-15">Under $15</option>
+          <option value="15-30">$15–30</option>
+          <option value="30-60">$30–60</option>
+          <option value="60-plus">$60+</option>
+        </select>
+        <p class="fine">This is what you hope to spend. It is not a price for the print.</p>
+
+        <label for="print-name">Your name</label>
+        <input id="print-name" name="name" type="text" required maxlength="80" autocomplete="name" />
+
+        <label for="print-email">Email</label>
+        <input id="print-email" name="email" type="email" required maxlength="120" autocomplete="email" />
+
+        <label for="print-phone">Phone, optional</label>
+        <input id="print-phone" name="phone" type="tel" maxlength="20" autocomplete="tel" />
+
+        <label for="print-zip">Shipping ZIP code</label>
+        <input id="print-zip" name="zip" type="text" inputmode="numeric" maxlength="10" autocomplete="postal-code" aria-describedby="print-zip-note" />
+        <p class="fine" id="print-zip-note">Used only to estimate shipping. Leave it blank if you do not have one yet.</p>
+
+        <label for="print-notes">Anything else, optional</label>
+        <textarea id="print-notes" name="notes" maxlength="2000"></textarea>
+
+        <button class="btn" type="submit">Email this request</button>
+      </form>
+      <p id="print-status" class="fine" role="status"></p>
+      <div class="sheet-actions">
+        <button class="btn btn-ghost" id="print-copy" type="button">Copy my answers</button>
+        <a class="btn btn-ghost" id="print-text" href="sms:+19714477008">Text instead</a>
+      </div>
+      <pre id="print-preview" class="print-preview" hidden></pre>
+      <p><a href="/">Back to the floor</a> · <a href="/contact.html">Contact</a></p>
+    </main>
+    <script type="module" src="/src/theme.js"></script>
+    <script type="module" src="/src/custom-print.js"></script>
+  </body>
+</html>

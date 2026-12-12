@@ -29,6 +29,7 @@ export default defineConfig({
         faq: resolve("faq.html"),
         about: resolve("about.html"),
         help: resolve("help.html"),
+        custom: resolve("custom.html"),
         ...productPages,
         ...catalogPages,
       },
