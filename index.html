@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Voltcart — AI finds winning products and runs the store</title>
+    <meta
+      name="description"
+      content="Voltcart is an AI dropshipping floor. It scouts trends, sources suppliers, writes product listings, and routes fulfillment. Example catalog. Get early access."
+    />
+    <meta name="theme-color" content="#07080c" />
+    <meta name="author" content="Voltcart" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://kaliwolf24.github.io/VoltCart/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Voltcart" />
+    <meta property="og:title" content="Voltcart — AI finds winning products and runs the store" />
+    <meta
+      property="og:description"
+      content="Trend scouting, supplier match, listing copy, and fulfillment on one floor. Example products, placeholder prices, early access."
+    />
+    <meta property="og:url" content="https://kaliwolf24.github.io/VoltCart/" />
+    <meta property="og:image" content="https://kaliwolf24.github.io/VoltCart/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Voltcart on a near-black field: AI finds the winning products, then runs the store." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Voltcart — AI finds winning products and runs the store" />
+    <meta
+      name="twitter:description"
+      content="Trend scouting, supplier match, listing copy, and fulfillment on one floor."
+    />
+    <meta name="twitter:image" content="https://kaliwolf24.github.io/VoltCart/og.png" />
+    <meta name="twitter:image:alt" content="Voltcart wordmark and tagline on an electric ink background." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "Voltcart",
+            "url": "https://kaliwolf24.github.io/VoltCart/",
+            "description": "AI dropshipping floor that scouts winning products, sources suppliers, writes listings, and routes fulfillment.",
+            "logo": "https://kaliwolf24.github.io/VoltCart/favicon.svg"
+          },
+          {
+            "@type": "WebSite",
+            "name": "Voltcart",
+            "url": "https://kaliwolf24.github.io/VoltCart/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is Voltcart selling these products?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. This page is a concept storefront. The catalog, artwork, and prices are examples so you can see the floor. Nothing here is for sale."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does the AI actually do?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It scouts demand, shortlists suppliers that clear your margin and lead-time rules, drafts the listing, and routes paid orders to fulfillment. You set the rules and approve what goes live."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I have to hold inventory?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Suppliers ship to the customer. The floor is built so you never have to buy a pallet to find out if something sells."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I bring suppliers I already trust?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Bring your own lane, or start from the matched list. Either way the margin floor still applies."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are the prices real?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Every price on this page is a placeholder, marked example, so the layout can show a real floor. There is no checkout."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens when I join the early-access line?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "On this demo, the address is saved only in your browser. It is not sent to a server, and it is not a live mailing list yet."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="rail" aria-hidden="true"></div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-seq">
+          <span>Scout live</span><i></i>
+          <span>Margin floor on</span><i></i>
+          <span>Supplier lane 11 days</span><i></i>
+          <span>Listing queue</span><i></i>
+          <span>Fulfillment hands-off</span><i></i>
+          <span>No inventory</span><i></i>
+          <span>Example floor</span><i></i>
+          <span>Voltcart</span><i></i>
+        </div>
+        <div class="ticker-seq">
+          <span>Scout live</span><i></i>
+          <span>Margin floor on</span><i></i>
+          <span>Supplier lane 11 days</span><i></i>
+          <span>Listing queue</span><i></i>
+          <span>Fulfillment hands-off</span><i></i>
+          <span>No inventory</span><i></i>
+          <span>Example floor</span><i></i>
+          <span>Voltcart</span><i></i>
+        </div>
+      </div>
+    </div>
+
+    <header class="nav-wrap">
+      <div class="wrap nav">
+        <a class="brand" href="#top">
+          <svg viewBox="0 0 18 22" aria-hidden="true">
+            <path d="M10.2 0.5 1.2 12.2h6.1L5.2 21.5 17 8.6H10.6L10.2 0.5Z" fill="currentColor" />
+          </svg>
+          Voltcart
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#method">Method</a>
+          <a href="#floor">Floor</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="nav-cta" href="#access"><span class="cta-wide">Early access</span><span class="cta-short">Access</span></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel">
+          <span></span>
+          <span class="sr-only">Menu</span>
+        </button>
+      </div>
+      <div class="wrap">
+        <nav id="nav-panel" class="nav-panel" hidden aria-label="Mobile">
+          <a href="#method">Method</a>
+          <a href="#floor">Floor</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a href="#access">Early access</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <svg class="hero-bolt" viewBox="0 0 460 640" aria-hidden="true">
+          <path d="M250 10 90 280h110L150 630 390 230H250L300 10Z" />
+        </svg>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">The voltage floor</p>
+            <h1>AI finds the <em>winning</em> products. Then it runs the store.</h1>
+            <p class="hero-sub">
+              Voltcart scouts demand, locks a supplier, writes the listing, and ships the order.
+              You set the margin. The floor keeps the current on.
+            </p>
+            <form class="waitlist field" id="hero-waitlist" method="get" action="#access" novalidate aria-describedby="hero-note">
+              <label class="sr-only" for="email-hero">Email address</label>
+              <input id="email-hero" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required placeholder="you@domain.com" />
+              <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <button class="btn" type="submit">
+                Get early access
+                <svg viewBox="0 0 14 16" aria-hidden="true"><path d="M8 0.4 1 9h5.2L4.4 15.6 13 6.2H7.6L8 0.4Z" fill="currentColor" /></svg>
+              </button>
+            </form>
+            <p class="form-note" id="hero-note" role="status" aria-live="polite"></p>
+            <p class="fine">Demo waitlist. The address stays in this browser and is not sent to a server.</p>
+            <ul class="stats">
+              <li><strong>4</strong><span>beats from signal to shipment</span></li>
+              <li><strong>0</strong><span>pallets you have to buy</span></li>
+              <li><strong>1</strong><span>floor for scout, list, and ship</span></li>
+            </ul>
+          </div>
+
+          <aside class="scout" aria-label="Sample scout panel">
+            <span class="corner c1" aria-hidden="true"></span>
+            <span class="corner c2" aria-hidden="true"></span>
+            <span class="corner c3" aria-hidden="true"></span>
+            <span class="corner c4" aria-hidden="true"></span>
+            <div class="scout-head">
+              <span class="live"><span class="live-dot" aria-hidden="true"></span> Sample scout</span>
+              <span>Not live data</span>
+            </div>
+            <svg class="spark" viewBox="0 0 320 72" aria-hidden="true">
+              <path d="M0 54 28 50 52 46 78 49 104 34 132 38 156 22 188 26 214 12 246 18 278 8 320 4" />
+            </svg>
+            <ol class="log">
+              <li><time>04:12</time><span>Search spike · compact light · sample +180%</span></li>
+              <li><time>04:18</time><span>Supplier match · 11-day lane · margin clears</span></li>
+              <li><time>04:21</time><span>Listing drafted · waiting on your approve</span></li>
+            </ol>
+            <div class="scout-pick">
+              <div class="scout-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64">
+                  <rect width="64" height="64" fill="#d6ff3f" />
+                  <circle cx="32" cy="32" r="18" fill="none" stroke="#07080c" stroke-width="1.5" />
+                  <circle cx="32" cy="32" r="9" fill="#07080c" />
+                </svg>
+              </div>
+              <div>
+                <p class="scout-name">Halo Charge Puck</p>
+                <p class="scout-meta">Sample · cleared the margin floor</p>
+              </div>
+            </div>
+            <div class="meter" role="img" aria-label="Sample charge meter at 82 percent">
+              <span>Sample charge</span>
+              <b>82</b>
+              <div class="meter-track"><div class="meter-fill"></div></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="manifesto" aria-label="The switch">
+        <div class="wrap manifesto-inner reveal">
+          <p class="eyebrow">The switch</p>
+          <p>Twelve tabs and a guess. Now it’s one current.</p>
+        </div>
+      </section>
+
+      <section class="block" id="method">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <p class="eyebrow">01 — Method</p>
+            <h2>From signal to shipment.</h2>
+            <p class="lede">Four beats. You set the rules. Voltcart runs the store between them.</p>
+          </header>
+          <div class="steps">
+            <article class="step reveal" style="--d: 0ms">
+              <p class="step-num">01</p>
+              <h3>AI trend scouting</h3>
+              <p>Search velocity, social spikes, and price gaps, scored against a margin floor you set. Cooling signals get pulled before they cost you a week.</p>
+            </article>
+            <article class="step reveal" style="--d: 60ms">
+              <p class="step-num">02</p>
+              <h3>Auto-sourced suppliers</h3>
+              <p>Matching runs against lead time, rating, and landed cost. If the first lane slips, the next qualified supplier is already ranked.</p>
+            </article>
+            <article class="step reveal" style="--d: 120ms">
+              <p class="step-num">03</p>
+              <h3>AI-written listings</h3>
+              <p>Titles, bullets, and specs drafted in a voice you approve. They sit in a queue. Nothing publishes blind.</p>
+            </article>
+            <article class="step reveal" style="--d: 180ms">
+              <p class="step-num">04</p>
+              <h3>Automated fulfillment</h3>
+              <p>Paid orders route to the supplier. Tracking routes back. You don’t buy the pallet to find out if the thing sells.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="floor" style="padding-top: 0">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <p class="eyebrow">02 — The floor</p>
+            <h2>On the floor this week.</h2>
+            <p class="lede">Eight example products a scout might surface. Artwork is original. Prices are placeholders. Nothing here is for sale.</p>
+          </header>
+          <div class="floor-grid">
+            <article class="product feature reveal">
+              <div class="product-art">
+                <span class="stamp">Example</span>
+                <svg viewBox="0 0 400 500" aria-hidden="true">
+                  <rect width="400" height="500" fill="#10140e" />
+                  <path d="M60 390 200 70l140 320Z" fill="#d6ff3f" opacity="0.16" />
+                  <path d="M118 390 200 150l82 240Z" fill="#d6ff3f" opacity="0.42" />
+                  <rect x="146" y="352" width="108" height="64" rx="8" fill="#f4f5ef" />
+                  <rect x="160" y="368" width="48" height="30" rx="3" fill="#07080c" />
+                  <circle cx="236" cy="382" r="8" fill="#d6ff3f" />
+                  <rect x="188" y="416" width="24" height="10" fill="#07080c" />
+                </svg>
+              </div>
+              <div class="product-body">
+                <div class="product-top">
+                  <p class="kicker">Projector · sample +180%</p>
+                  <p class="price">$72</p>
+                </div>
+                <h3>Drift Beam Mini</h3>
+                <p class="blurb">A pocket throw for late rooms. Placeholder price, not a listing you can buy.</p>
+              </div>
+            </article>
+
+            <article class="product reveal" style="--d: 40ms">
+              <div class="product-art on-lime">
+                <span class="stamp">Example</span>
+                <svg viewBox="0 0 400 400" aria-hidden="true">
+                  <rect width="400" height="400" fill="#d6ff3f" />
+                  <circle cx="200" cy="200" r="150" fill="none" stroke="#07080c" stroke-width="2" opacity="0.35" />
+                  <circle cx="200" cy="200" r="108" fill="none" stroke="#07080c" stroke-width="2" opacity="0.6" />
+                  <circle cx="200" cy="200" r="70" fill="#07080c" />
+                  <path d="M214 156 176 206h28l-10 50 48-60h-28Z" fill="#d6ff3f" />
+                </svg>
+              </div>
+              <div class="product-body">
+                <div class="product-top">
+                  <p class="kicker">Power · sample +96%</p>
+                  <p class="price">$34</p>
+                </div>
+                <h3>Halo Charge Puck</h3>
+              </div>
+            </article>
+
+            <article class="product reveal" style="--d: 80ms">
+              <div class="product-art">
+                <span class="stamp">Example</span>
+                <svg viewBox="0 0 400 400" aria-hidden="true">
+                  <rect width="400" height="400" fill="#12151c" />
+                  <rect x="168" y="46" width="64" height="36" rx="6" fill="#d6ff3f" />
+                  <rect x="156" y="82" width="88" height="18" fill="#f4f5ef" />
+                  <rect x="130" y="100" width="140" height="246" rx="52" fill="#f4f5ef" />
+                  <rect x="152" y="150" width="12" height="140" rx="6" fill="#d6ff3f" />
+                </svg>
+              </div>
+              <div class="product-body">
+                <div class="product-top">
+                  <p class="kicker">Carry · sample +74%</p>
+                  <p class="price">$28</p>
+                </div>
+                <h3>Nimbus Carry Bottle</h3>
+              </div>
+            </article>
+
+            <article class="product reveal" style="--d: 40ms">
+              <div class="product-art">
+                <span class="stamp">Example</span>
+                <svg viewBox="0 0 400 400" aria-hidden="true">
+                  <rect width="400" height="400" fill="#161a12" />
+                  <path d="M48 48c90 8 130 70 155 130" fill="none" stroke="#d6ff3f" stroke-width="16" stroke-linecap="round" />
+                  <rect x="150" y="140" width="168" height="198" rx="48" fill="#f4f5ef" />
+                  <path d="M150 176c28 34 140 34 168 0v-16c-28 26-140 26-168 0Z" fill="#d6ff3f" />
+                  <rect x="206" y="236" width="56" height="8" fill="#07080c" />
+                  <circle cx="250" cy="278" r="8" fill="#07080c" />
+                </svg>
+              </div>
+              <div class="product-body">
+                <div class="product-top">
+                  <p class="kicker">Carry · sample +61%</p>
+                  <p class="price">$58</p>
+                </div>
+                <h3>Arc Sling 2L</h3>
+              </div>
+            </article>
+
+            <article class="product reveal" style="--d: 80ms">
+              <div class="product-art on-lime">
+                <span class="stamp">Example</span>
+                <svg viewBox="0 0 400 400" aria-hidden="true">
+                  <rect width="400" height="400" fill="#e7e6dc" />
+                  <rect x="46" y="118" width="308" height="176" rx="14" fill="#07080c" />
+                  <g fill="#f4f5ef">
+                    <rect x="68" y="146" width="26" height="22" /><rect x="102" y="146" width="26" height="22" /><rect x="136" y="146" width="26" height="22" /><rect x="170" y="146" width="26" height="22" /><rect x="204" y="146" width="26" height="22" /><rect x="238" y="146" width="26" height="22" /><rect x="272" y="146" width="26" height="22" /><rect x="306" y="146" width="26" height="22" />
+                    <rect x="68" y="180" width="26" height="22" /><rect x="102" y="180" width="26" height="22" /><rect x="136" y="180" width="26" height="22" /><rect x="170" y="180" width="26" height="22" /><rect x="204" y="180" width="26" height="22" /><rect x="238" y="180" width="26" height="22" /><rect x="306" y="180" width="26" height="22" />
+                    <rect x="84" y="214" width="26" height="22" /><rect x="118" y="214" width="26" height="22" /><rect x="152" y="214" width="26" height="22" /><rect x="186" y="214" width="26" height="22" /><rect x="220" y="214" width="78" height="22" /><rect x="306" y="214" width="26" height="22" />
+                  </g>
+                  <rect x="272" y="180" width="26" height="22" fill="#d6ff3f" />
+                </svg>
+              </div>
+              <div class="product-body">
+                <div class="product-top">
+                  <p class="kicker">Desk · sample +55%</p>
+                  <p class="price">$96</p>
+                </div>
+                <h3>Lumen Fold Keys</h3>
+              </div>
+            </article>
+
+            <article class="product reveal">
+              <div class="product-art">
+                <span class="stamp">Example</span>
+                <svg viewBox="0 0 400 400" aria-hidden="true">
+                  <rect width="400" height="400" fill="#10131a" />
+                  <ellipse cx="200" cy="200" rx="126" ry="72" fill="none" stroke="#d6ff3f" stroke-width="16" transform="rotate(-16 200 200)" />
+                  <ellipse cx="200" cy="200" rx="126" ry="72" fill="none" stroke="#f4f5ef" stroke-width="16" transform="rotate(20 200 200)" />
+                  <ellipse cx="200" cy="200" rx="126" ry="72" fill="none" stroke="#d6ff3f" stroke-width="16" transform="rotate(58 200 200)" opacity="0.85" />
+                </svg>
+              </div>
+              <div class="product-body">
+                <div class="product-top">
+                  <p class="kicker">Train · sample +49%</p>
+                  <p class="price">$22</p>
+                </div>
+                <h3>Pulse Loop Set</h3>
+              </div>
+            </article>
+
+            <article class="product reveal" style="--d: 40ms">
+              <div class="product-art on-lime">
+                <span class="stamp">Example</span>
+                <svg viewBox="0 0 400 400" aria-hidden="true">
+                  <rect width="400" height="400" fill="#d6ff3f" />
+                  <path d="M148 86h84v132h96v86H148Z" fill="#07080c" />
+                  <rect x="148" y="40" width="84" height="46" fill="#f4f5ef" />
+                  <rect x="148" y="74" width="84" height="14" fill="#07080c" />
+                  <path d="M164 48h52" stroke="#d6ff3f" stroke-width="6" />
+                </svg>
+              </div>
+              <div class="product-body">
+                <div class="product-top">
+                  <p class="kicker">Wear · sample +33%</p>
+                  <p class="price">$26</p>
+                </div>
+                <h3>Volt Crew Sock</h3>
+              </div>
+            </article>
+
+            <article class="product reveal" style="--d: 80ms">
+              <div class="product-art">
+                <span class="stamp">Example</span>
+                <svg viewBox="0 0 400 400" aria-hidden="true">
+                  <rect width="400" height="400" fill="#10131a" />
+                  <path d="M132 188h96l46 130H86Z" fill="#d6ff3f" opacity="0.22" />
+                  <rect x="70" y="228" width="84" height="108" rx="10" fill="#f4f5ef" />
+                  <rect x="70" y="228" width="84" height="18" fill="#d6ff3f" />
+                  <rect x="142" y="156" width="16" height="96" rx="4" fill="#f4f5ef" />
+                  <path d="M104 132h156l-24 52H128Z" fill="#d6ff3f" />
+                </svg>
+              </div>
+              <div class="product-body">
+                <div class="product-top">
+                  <p class="kicker">Light · sample +28%</p>
+                  <p class="price">$19</p>
+                </div>
+                <h3>Aero Clip Lamp</h3>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="benefits" style="padding-top: 10px">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <p class="eyebrow">03 — Why the floor</p>
+            <h2>Built for the operator, not the tab pile.</h2>
+            <p class="lede">The useful parts of a dropshipping desk, with the scavenger hunt taken out.</p>
+          </header>
+          <div class="benefits">
+            <article class="benefit reveal">
+              <h3>Margin before the ad.</h3>
+              <p>Landed cost sits on the card before a product can go live. If the floor isn’t there, it doesn’t get a listing.</p>
+            </article>
+            <article class="benefit reveal" style="--d: 50ms">
+              <h3>A kill switch for cooling trends.</h3>
+              <p>When a signal fades, the listing pauses. You don’t fund another quiet week out of habit.</p>
+            </article>
+            <article class="benefit reveal">
+              <h3>A second supplier, already ranked.</h3>
+              <p>Failover is a rule, not a fire drill. The next lane is scored before the first one slips.</p>
+            </article>
+            <article class="benefit reveal" style="--d: 50ms">
+              <h3>You stay the merchant.</h3>
+              <p>Voltcart runs the machinery. The store name, the customer, and the policy stay yours.</p>
+            </article>
+            <article class="benefit reveal">
+              <h3>Copy that sounds drafted.</h3>
+              <p>No keyword bricks. Listings read like a person wrote them, then wait for your approve.</p>
+            </article>
+            <article class="benefit reveal" style="--d: 50ms">
+              <h3>One current. Not fourteen tabs.</h3>
+              <p>Scout, catalog, orders, and tracking live on the same floor, in the order the work actually happens.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="pricing" style="padding-top: 20px">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <p class="eyebrow">04 — Example pricing</p>
+            <h2>Example current. Not a checkout.</h2>
+            <p class="lede">Three illustrated tiers so you can see the shape of the offer. There is no billing on this page.</p>
+          </header>
+          <div class="tiers">
+            <article class="tier reveal">
+              <p class="flag">Example tier</p>
+              <h3 class="tier-name">Spark</h3>
+              <p class="price-row">$0<span>/mo</span></p>
+              <p class="price-sub">example USD</p>
+              <p class="tagline">Prove the scout on one niche.</p>
+              <ul>
+                <li>10 trend picks a month</li>
+                <li>1 draft store</li>
+                <li>You approve every listing</li>
+                <li>Community supplier lane</li>
+              </ul>
+              <a class="btn btn-ghost" href="#access">Get early access</a>
+            </article>
+            <article class="tier hot reveal" style="--d: 60ms">
+              <p class="flag">Example tier · illustrated favorite</p>
+              <h3 class="tier-name">Current</h3>
+              <p class="price-row">$49<span>/mo</span></p>
+              <p class="price-sub">example USD</p>
+              <p class="tagline">The autopilot a single store actually uses.</p>
+              <ul>
+                <li>Trend scouting, ongoing</li>
+                <li>AI listings in your voice</li>
+                <li>Auto supplier match</li>
+                <li>Order routing and tracking</li>
+                <li>Margin guardrails</li>
+              </ul>
+              <a class="btn btn-ink" href="#access">Get early access</a>
+            </article>
+            <article class="tier reveal" style="--d: 120ms">
+              <p class="flag">Example tier</p>
+              <h3 class="tier-name">Grid</h3>
+              <p class="price-row">$149<span>/mo</span></p>
+              <p class="price-sub">example USD</p>
+              <p class="tagline">When one storefront isn’t the whole idea.</p>
+              <ul>
+                <li>Everything in Current</li>
+                <li>Up to 5 stores</li>
+                <li>Priority supplier lane</li>
+                <li>Shared seats</li>
+                <li>A weekly scout briefing</li>
+              </ul>
+              <a class="btn btn-ghost" href="#access">Get early access</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="faq" style="padding-top: 10px">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <p class="eyebrow">05 — FAQ</p>
+            <h2>Straight answers.</h2>
+          </header>
+          <div class="faq-list reveal">
+            <details>
+              <summary>Is Voltcart selling these products?</summary>
+              <p>No. This page is a concept storefront. The catalog, artwork, and prices are examples so you can see the floor. Nothing here is for sale.</p>
+            </details>
+            <details>
+              <summary>What does the AI actually do?</summary>
+              <p>It scouts demand, shortlists suppliers that clear your margin and lead-time rules, drafts the listing, and routes paid orders to fulfillment. You set the rules and approve what goes live.</p>
+            </details>
+            <details>
+              <summary>Do I have to hold inventory?</summary>
+              <p>No. Suppliers ship to the customer. The floor is built so you never have to buy a pallet to find out if something sells.</p>
+            </details>
+            <details>
+              <summary>Can I bring suppliers I already trust?</summary>
+              <p>Yes. Bring your own lane, or start from the matched list. Either way the margin floor still applies.</p>
+            </details>
+            <details>
+              <summary>Are the prices real?</summary>
+              <p>No. Every price on this page is a placeholder, marked example, so the layout can show a real floor. There is no checkout.</p>
+            </details>
+            <details>
+              <summary>What happens when I join the early-access line?</summary>
+              <p>On this demo, the address is saved only in your browser. It is not sent to a server, and it is not a live mailing list yet. The form is here so the early-access moment is real to use.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="block access" id="access">
+        <div class="wrap reveal">
+          <p class="eyebrow">06 — Early access</p>
+          <h2>Get on the line.</h2>
+          <p class="lede">Leave an email and this preview holds it on your device. That’s the whole mechanism — no server, no drip, no fake countdown.</p>
+          <form class="waitlist field" id="access-waitlist" method="get" action="#access" novalidate aria-describedby="access-note">
+            <label class="sr-only" for="email-access">Email address</label>
+            <input id="email-access" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required placeholder="you@domain.com" />
+            <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button class="btn" type="submit">
+              Get early access
+              <svg viewBox="0 0 14 16" aria-hidden="true"><path d="M8 0.4 1 9h5.2L4.4 15.6 13 6.2H7.6L8 0.4Z" fill="currentColor" /></svg>
+            </button>
+          </form>
+          <p class="form-note" id="access-note" role="status" aria-live="polite"></p>
+          <noscript>
+            <p class="fine">JavaScript is off, so this demo can’t store an address locally. The page itself still reads fine. Nothing is sent to a server either way.</p>
+          </noscript>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p class="footer-word" aria-hidden="true">Voltcart</p>
+        <div class="footer-grid">
+          <p class="fine" style="margin: 0">The voltage floor · concept storefront</p>
+          <nav aria-label="Footer">
+            <a href="#method">Method</a>
+            <a href="#floor">Floor</a>
+            <a href="#benefits">Benefits</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
+            <a href="#access">Early access</a>
+          </nav>
+        </div>
+        <p class="legal">© 2026 Voltcart. Product names, artwork, signals, and prices on this page are examples for demonstration. There is no checkout and no live mailing list. Early-access addresses stay in your browser.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

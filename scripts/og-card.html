@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face {
+        font-family: Fraunces;
+        src: url("../public/fonts/fraunces.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: Fraunces;
+        src: url("../public/fonts/fraunces-italic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: italic;
+      }
+      @font-face {
+        font-family: Outfit;
+        src: url("../public/fonts/outfit.woff2") format("woff2");
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: "IBM Plex Mono";
+        src: url("../public/fonts/plex-500.woff2") format("woff2");
+        font-weight: 500;
+      }
+      html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        background: #07080c;
+        color: #f4f5ef;
+        font-family: Outfit, sans-serif;
+        display: flex;
+      }
+      .rail { width: 18px; background: #d6ff3f; flex: none; }
+      .inner { padding: 64px 72px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
+      .eyebrow {
+        margin: 0;
+        font-family: "IBM Plex Mono", monospace;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #d6ff3f;
+        font-size: 18px;
+      }
+      h1 {
+        margin: 18px 0 0;
+        font-family: Fraunces, serif;
+        font-weight: 560;
+        font-size: 84px;
+        line-height: 0.92;
+        letter-spacing: -0.04em;
+        max-width: 11em;
+      }
+      em { font-style: italic; color: #d6ff3f; }
+      p.sub { margin: 22px 0 0; font-size: 28px; color: #c5c8ba; max-width: 28em; }
+      .foot { display: flex; justify-content: space-between; align-items: end; color: #c5c8ba; font-size: 20px; }
+      .bolt { width: 28px; height: 34px; }
+    </style>
+  </head>
+  <body>
+    <div class="rail"></div>
+    <div class="inner">
+      <div>
+        <p class="eyebrow">Voltcart · the voltage floor</p>
+        <h1>AI finds the <em>winning</em> products. Then it runs the store.</h1>
+        <p class="sub">Trend scouting, supplier match, listings, and fulfillment — one current.</p>
+      </div>
+      <div class="foot">
+        <span>Example storefront · early access</span>
+        <svg class="bolt" viewBox="0 0 18 22" aria-hidden="true"><path d="M10.2.5 1.2 12.2h6.1L5.2 21.5 17 8.6H10.6L10.2.5Z" fill="#d6ff3f"/></svg>
+      </div>
+    </div>
+  </body>
+</html>

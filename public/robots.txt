@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kaliwolf24.github.io/VoltCart/sitemap.xml

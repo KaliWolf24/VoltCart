@@ -1,0 +1,8 @@
+# Voltcart
+
+> AI-powered dropshipping floor. Voltcart scouts trends, sources suppliers, writes listings, and routes fulfillment.
+
+Voltcart is a concept storefront called the Voltage Floor. The catalog, artwork, and prices are examples and are not for sale. The early-access form stores an email in the visitor's browser only and does not send it to a server.
+
+- Method: AI trend scouting, auto-sourced suppliers, AI-written listings, automated fulfillment.
+- Example pricing: Spark $0, Current $49/mo, Grid $149/mo. Illustrative, not a checkout.
