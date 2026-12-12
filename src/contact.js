@@ -7,5 +7,5 @@ if (slot && CONTACT_EMAIL) {
   link.textContent = CONTACT_EMAIL;
   slot.append("Write the store at ", link, ".");
 } else if (slot) {
-  slot.textContent = "Until a public address is listed here, use the email on your PayPal receipt.";
+  slot.textContent = "Use the email on your PayPal receipt and include the PayPal order ID.";
 }

@@ -2,8 +2,8 @@
   {
     "id": "drift-beam",
     "name": "Drift Beam Mini Projector",
-    "price": 49,
-    "cost": 22,
+    "price": 75,
+    "cost": 53.56,
     "category": "Light",
     "trend": 86,
     "description": "Pocket projector with a 40-inch picture at six feet. USB-C cable included.",
@@ -91,8 +91,8 @@
   {
     "id": "pulse-loops",
     "name": "Pulse Resistance Bands",
-    "price": 18,
-    "cost": 5,
+    "price": 33,
+    "cost": 23.85,
     "category": "Train",
     "trend": 47,
     "description": "Fabric resistance bands for warm-ups. Sold as a light or heavy tension.",
