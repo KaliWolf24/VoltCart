@@ -470,6 +470,28 @@ if (items.length < needed) {
       fees: stack.map(([feeName, mode, value]) => ({ name: feeName, mode, value })),
     });
   }
+  for (const stack of combos(buffers, 4)) {
+    if (items.length >= needed) break;
+    const name = stack.map((fee) => fee[0]).join(" + ");
+    add("Quad buffers", `Quad: ${name}`, "Four lane accessorials, each flat or per kilo, summed on an example price.", "fee", {
+      fees: stack.map(([feeName, mode, value]) => ({ name: feeName, mode, value })),
+    });
+  }
+  for (const stack of combos(buffers, 1)) {
+    if (items.length >= needed) break;
+    const name = stack[0][0];
+    add("Single buffers", `Only ${name}`, "One accessorial on its own, so the example total is just that rule.", "fee", {
+      fees: stack.map(([feeName, mode, value]) => ({ name: feeName, mode, value })),
+    });
+  }
+  const six = combos(fees.slice(0, 8), 6);
+  for (const stack of six) {
+    if (items.length >= needed) break;
+    const name = stack.map((fee) => fee[0]).join(" + ");
+    add("Six-fee stacks", `Six: ${name}`, "Six different example fee rules summed together. Still not a charge.", "fee", {
+      fees: stack.map(([feeName, mode, value]) => ({ name: feeName, mode, value })),
+    });
+  }
 }
 
 const selected = items.slice(0, Math.max(0, through - 69));

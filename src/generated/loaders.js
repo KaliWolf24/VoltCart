@@ -10,4 +10,7 @@ export const loaders = {
   "009": () => import("./batch-009.js"),
   "010": () => import("./batch-010.js"),
   "011": () => import("./batch-011.js"),
+  "012": () => import("./batch-012.js"),
+  "013": () => import("./batch-013.js"),
+  "014": () => import("./batch-014.js"),
 };
