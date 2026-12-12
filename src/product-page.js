@@ -1,4 +1,4 @@
-import { canBuy, findProduct, paypalOrder, variantOf } from "./catalog.js";
+import { canBuy, findProduct, orderNote, paypalOrder, variantOf } from "./catalog.js";
 import { keys, readJSON, writeJSON } from "./storage.js";
 import { reviewBlock } from "./reviews.js";
 import { mountPayPal } from "./paypal.js";
@@ -67,13 +67,37 @@ qtyInput?.addEventListener("input", paintTotal);
 paintTotal();
 
 const slot = document.querySelector("#paypal-slot");
+if (slot && product?.needsPhone) {
+  const label = document.createElement("label");
+  label.setAttribute("for", "order-phone");
+  label.textContent = "Phone number";
+  const input = document.createElement("input");
+  input.id = "order-phone";
+  input.type = "tel";
+  input.autocomplete = "tel";
+  input.maxLength = 20;
+  input.required = true;
+  input.value = localStorage.getItem(keys.phone) || "";
+  input.addEventListener("input", () => localStorage.setItem(keys.phone, input.value.slice(0, 20)));
+  const hint = document.createElement("p");
+  hint.className = "fine";
+  hint.textContent = "This order needs a phone number. It is sent with the PayPal order.";
+  slot.before(label, input, hint);
+}
 if (slot && product) {
   mountPayPal(
     slot,
     () => {
       const { qty, variantId } = selection();
-      const noteText = localStorage.getItem(keys.note) || "";
-      return paypalOrder([{ id: product.id, variantId, qty }], noteText).order;
+      const rows = [{ id: product.id, variantId, qty }];
+      let noteText = "";
+      try {
+        noteText = orderNote(rows, localStorage.getItem(keys.note) || "");
+      } catch (error) {
+        if (note) note.textContent = error.message;
+        throw error;
+      }
+      return paypalOrder(rows, noteText).order;
     },
     (details) => {
       const orderId = details?.id ? ` PayPal order ${details.id}.` : "";

@@ -105,6 +105,26 @@ export function paypalOrder(rows, note = "") {
   };
 }
 
+/** Gift note, plus a phone line when a product in the bag requires one. */
+export function orderNote(rows, gift = "") {
+  const needsPhone = (rows || []).some((row) => findProduct(row?.id)?.needsPhone);
+  let phone = "";
+  try {
+    phone = String(localStorage.getItem("voltcart-phone") || "").trim().slice(0, 20);
+  } catch {
+    phone = "";
+  }
+  if (needsPhone && phone.replace(/\D/g, "").length < 7) {
+    const error = new Error("Enter a phone number. This order needs one, and it is sent with the PayPal order.");
+    error.code = "phone";
+    throw error;
+  }
+  const parts = [];
+  if (needsPhone) parts.push(`Phone ${phone}`);
+  if (String(gift || "").trim()) parts.push(String(gift).trim());
+  return parts.join(". ").slice(0, 127);
+}
+
 export function renderFloor() {
   const grid = document.querySelector(".floor-grid");
   if (!grid) return;

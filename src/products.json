@@ -462,5 +462,329 @@
     "variants": [
       { "id": "blue", "name": "Blue", "inStock": true }
     ]
+  },
+{
+    "id": "clock-lamp",
+    "name": "Bedside Clock Lamp with Wireless Charging",
+    "price": 49,
+    "cost": 36.48,
+    "category": "Light",
+    "trend": 15,
+    "description": "Bedside lamp with a digital clock, touch controls, and a 10W wireless charging pad plus a USB port. Three color temperatures, dimmed by touch. Wireless charging works with phones that support Qi charging.",
+    "image": "products/clock-lamp.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 6.95,
+    "lead": "8–14",
+    "collections": ["desk"],
+    "specs": ["10W wireless charging pad plus a USB port", "Digital clock", "Touch control", "3 color temperatures with stepless dimming", "Wireless charging works with phones that support Qi charging"],
+    "variants": [
+      { "id": "white", "name": "White", "inStock": true }
+    ]
+  },
+  {
+    "id": "brass-lamp",
+    "name": "Brass Cordless Table Lamp",
+    "price": 60,
+    "cost": 43.49,
+    "category": "Light",
+    "trend": 15,
+    "description": "Cordless table lamp in antique brass, about 5 by 5 by 10.5 inches. Touch dimmer and three color temperatures: 3000K, 4000K, and 6000K. It has a built-in rechargeable battery.",
+    "image": "products/brass-lamp.png",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 6.95,
+    "lead": "8–14",
+    "collections": ["desk"],
+    "specs": ["Built-in rechargeable battery", "Touch dimmer", "3000K, 4000K, and 6000K", "About 5 by 5 by 10.5 inches"],
+    "variants": [
+      { "id": "antique-brass", "name": "Antique brass", "inStock": true }
+    ]
+  },
+  {
+    "id": "trio-cable",
+    "name": "3-in-1 Retractable Charging Cable",
+    "price": 8,
+    "cost": 6.99,
+    "category": "Power",
+    "trend": 15,
+    "description": "Retractable 1.2 m cable with USB-C, Micro-USB, and an 8-pin phone end. This is a generic cable and is not certified by the phone maker.",
+    "image": "products/trio-cable.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 3.95,
+    "lead": "8–14",
+    "collections": ["stocking", "travel"],
+    "specs": ["USB-C, Micro-USB, and an 8-pin phone end", "1.2 m", "Retractable", "Generic cable, not certified by the phone maker"],
+    "variants": [
+      { "id": "black", "name": "Black", "inStock": true }
+    ]
+  },
+  {
+    "id": "car-charger",
+    "name": "Retractable 4-in-1 Car Charger",
+    "price": 23,
+    "cost": 17.71,
+    "category": "Power",
+    "trend": 15,
+    "description": "Car charger for 12–24V sockets. Two retractable 80 cm cables, one USB-C and one 8-pin phone plug, plus a USB-A port and a USB-C port.",
+    "image": "products/car-charger.webp",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.95,
+    "lead": "8–14",
+    "collections": ["travel"],
+    "specs": ["Fits 12–24V car sockets", "Two retractable 80 cm cables", "USB-C and an 8-pin phone plug", "USB-A and USB-C ports"],
+    "variants": [
+      { "id": "default", "name": "Standard", "inStock": true }
+    ]
+  },
+  {
+    "id": "usbc-wall-2pk",
+    "name": "USB-C Wall Charger + 6 ft Cable, 2-Pack",
+    "price": 6,
+    "cost": 6,
+    "category": "Power",
+    "trend": 15,
+    "description": "Two US wall chargers and two 6 ft cables that end in USB-C. Quick Charge 3.0, for phones and other devices that charge over USB-C.",
+    "image": "products/usbc-wall-2pk.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 3.95,
+    "lead": "8–14",
+    "collections": ["stocking", "travel"],
+    "specs": ["Two wall chargers", "Two 6 ft USB-C cables", "Quick Charge 3.0", "US plug"],
+    "variants": [
+      { "id": "white", "name": "White", "inStock": true }
+    ]
+  },
+  {
+    "id": "rgb-mousepad",
+    "name": "RGB Gaming Mouse Pad",
+    "price": 8,
+    "cost": 8.02,
+    "category": "Gaming",
+    "trend": 15,
+    "description": "Gaming mouse pad, 11.8 by 9.8 inches, with 12 RGB light modes in two zones. Spill-resistant top, stitched edges, and a rubber base. USB powered.",
+    "image": "products/rgb-mousepad.webp",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.95,
+    "lead": "8–14",
+    "collections": ["desk", "stocking"],
+    "specs": ["11.8 by 9.8 inches", "12 RGB light modes in 2 zones", "Spill-resistant surface", "Stitched edges and a rubber base", "USB powered"],
+    "variants": [
+      { "id": "black", "name": "Black", "inStock": true }
+    ]
+  },
+  {
+    "id": "xl-deskpad",
+    "name": "Extended Desk Mouse Pad, World Map",
+    "price": 10,
+    "cost": 9.59,
+    "category": "Gaming",
+    "trend": 15,
+    "description": "Extended desk pad with a world map print, 31 by 12 inches (800 by 300 mm). Cloth top and rubber base, sized for a keyboard and a mouse.",
+    "image": "products/xl-deskpad.png",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 5.95,
+    "lead": "8–14",
+    "collections": ["desk", "stocking"],
+    "specs": ["31 by 12 inches (800 by 300 mm)", "World map print", "Cloth top", "Rubber base"],
+    "variants": [
+      { "id": "world-map", "name": "World map", "inStock": true }
+    ]
+  },
+  {
+    "id": "tri-mode-mouse",
+    "name": "Wireless RGB Gaming Mouse",
+    "price": 23,
+    "cost": 17.72,
+    "category": "Gaming",
+    "trend": 15,
+    "description": "Gaming mouse with Bluetooth, 2.4 GHz, and a wired USB-C mode. Sensitivity runs from 800 to 4800 DPI. It has a built-in rechargeable battery.",
+    "image": "products/tri-mode-mouse.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.95,
+    "lead": "8–14",
+    "collections": ["desk"],
+    "specs": ["Bluetooth, 2.4 GHz, and wired USB-C", "800 to 4800 DPI", "Built-in rechargeable battery"],
+    "variants": [
+      { "id": "default", "name": "Standard", "inStock": true }
+    ]
+  },
+  {
+    "id": "led-headset",
+    "name": "LED Gaming Headset with Mic",
+    "price": 19,
+    "cost": 15.41,
+    "category": "Gaming",
+    "trend": 15,
+    "description": "Gaming headset with 40 mm drivers, a noise-reducing mic, LED lighting, and a braided cable. The plug is 3.5 mm. Some computers and controllers need a separate splitter, which is not included.",
+    "image": "products/led-headset.png",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.95,
+    "lead": "8–14",
+    "collections": ["desk"],
+    "specs": ["40 mm drivers", "Noise-reducing mic", "LED lighting", "Braided cable", "3.5 mm plug", "Some computers and controllers need a separate splitter, which is not included"],
+    "variants": [
+      { "id": "black-blue", "name": "Black and blue", "inStock": true }
+    ]
+  },
+  {
+    "id": "brush-spinner",
+    "name": "Electric Makeup Brush Cleaner",
+    "price": 14,
+    "cost": 11.8,
+    "category": "Beauty",
+    "trend": 15,
+    "description": "USB-powered cleaner that spins makeup brushes to wash and dry them. It fits most brush sizes. A USB wall adapter is not included.",
+    "image": "products/brush-spinner.png",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.95,
+    "lead": "8–14",
+    "collections": ["stocking"],
+    "specs": ["Spins brushes to clean and dry them", "Fits most brush sizes", "USB powered", "USB wall adapter not included"],
+    "variants": [
+      { "id": "white", "name": "White", "inStock": true }
+    ]
+  },
+  {
+    "id": "nail-lamp",
+    "name": "LED Nail Lamp with Timers",
+    "price": 14,
+    "cost": 11.8,
+    "category": "Beauty",
+    "trend": 15,
+    "description": "Lamp with 24 LEDs for curing gel polish, with 30, 60, and 90 second timers and an auto sensor. It uses UV light. Follow the instructions that come with your gel polish.",
+    "image": "products/nail-lamp.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.95,
+    "lead": "8–14",
+    "collections": ["stocking"],
+    "specs": ["24 LEDs for curing gel polish", "30, 60, and 90 second timers", "Auto sensor", "Uses UV light; follow your gel polish instructions"],
+    "variants": [
+      { "id": "white", "name": "White", "inStock": true }
+    ]
+  },
+  {
+    "id": "mini-massager",
+    "name": "Mini Massage Gun",
+    "price": 36,
+    "cost": 27.29,
+    "category": "Train",
+    "trend": 15,
+    "description": "Small massage gun with 6 speeds and 5 heads. USB-C rechargeable, up to about 200 minutes per charge. It is not a medical device. It has a built-in battery.",
+    "image": "products/mini-massager.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 5.95,
+    "lead": "8–14",
+    "collections": ["travel"],
+    "specs": ["6 speeds", "5 heads", "USB-C rechargeable", "Up to about 200 minutes per charge", "Not a medical device", "Built-in battery"],
+    "variants": [
+      { "id": "black", "name": "Black", "inStock": true }
+    ]
+  },
+  {
+    "id": "sport-headband",
+    "name": "Cotton Sport Headband",
+    "price": 8,
+    "cost": 2.42,
+    "category": "Train",
+    "trend": 15,
+    "description": "Soft cotton sport headband, one size, for workouts. It ships from overseas, so allow extra delivery time.",
+    "image": "products/sport-headband.png",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 3.95,
+    "lead": "8–14",
+    "collections": ["stocking", "travel"],
+    "specs": ["Soft cotton", "One size", "Ships from overseas, so allow extra delivery time"],
+    "variants": [
+      { "id": "black", "name": "Black", "inStock": true }
+    ]
+  },
+  {
+    "id": "zoom-headlamp",
+    "name": "Rechargeable Zoom Headlamp",
+    "price": 20,
+    "cost": 16,
+    "category": "Outdoors",
+    "trend": 15,
+    "description": "Rechargeable headlamp with bright, dim, and SOS modes and a zoom focus. Aluminum body. Two rechargeable batteries plus a wall charger and a car charger are included. It is water-resistant, not waterproof.",
+    "image": "products/zoom-headlamp.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.95,
+    "lead": "8–14",
+    "collections": ["travel"],
+    "specs": ["Bright, dim, and SOS modes", "Zoom focus", "Aluminum body", "Two rechargeable batteries included", "Wall charger and car charger included", "Water-resistant, not waterproof"],
+    "variants": [
+      { "id": "model-a", "name": "Model A", "inStock": true }
+    ]
+  },
+  {
+    "id": "pet-towel",
+    "name": "Microfiber Pet Drying Towel",
+    "price": 19,
+    "cost": 14.99,
+    "category": "Pet",
+    "trend": 15,
+    "description": "Absorbent microfiber towel for drying a pet. The cloth is 85% polyester and 15% polyamide, and it is machine washable.",
+    "image": "products/pet-towel.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.95,
+    "lead": "8–14",
+    "collections": [],
+    "specs": ["85% polyester and 15% polyamide", "Machine washable"],
+    "variants": [
+      { "id": "default", "name": "Standard", "inStock": true }
+    ]
+  },
+  {
+    "id": "cat-wand-set",
+    "name": "Cat Wand Set with 9 Feather Refills",
+    "price": 35,
+    "cost": 26.55,
+    "category": "Pet",
+    "trend": 15,
+    "description": "Two telescopic wands, from 15 to 38.9 inches, with nine feather refills and a 23.6 inch string. For supervised play only. Put it away after use.",
+    "image": "products/cat-wand-set.png",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 5.95,
+    "lead": "8–14",
+    "collections": [],
+    "specs": ["2 telescopic wands, 15 to 38.9 inches", "9 feather refills", "23.6 inch string", "For supervised play only", "Put it away after use"],
+    "variants": [
+      { "id": "multicolor", "name": "Multicolor", "inStock": true }
+    ]
+  },
+  {
+    "id": "roll-ball",
+    "name": "Self-Rolling Cat Ball",
+    "price": 16,
+    "cost": 12.9,
+    "category": "Pet",
+    "trend": 15,
+    "needsPhone": true,
+    "description": "A 60 mm ball that rolls on its own, with a 40 cm tail rope. USB rechargeable, with a built-in battery. For supervised play. This order needs a phone number, which is sent with the PayPal order.",
+    "image": "products/roll-ball.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.95,
+    "lead": "8–14",
+    "collections": ["stocking"],
+    "specs": ["Rolls on its own", "60 mm ball with a 40 cm tail rope", "USB rechargeable", "Built-in battery", "Supervised play", "A phone number is required and is sent with the PayPal order"],
+    "variants": [
+      { "id": "green", "name": "Green", "inStock": true }
+    ]
   }
 ]
