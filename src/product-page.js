@@ -1,6 +1,11 @@
 import { canBuy, findProduct, variantOf } from "./catalog.js";
 import { keys, readJSON, writeJSON } from "./storage.js";
+import { reviewBlock } from "./reviews.js";
 import "./theme.js";
+
+const reviewHost = document.querySelector("#reviews");
+const reviews = reviewBlock(document.body.dataset.productId);
+if (reviewHost && reviews) reviewHost.replaceChildren(reviews);
 
 const id = document.body.dataset.productId;
 const product = findProduct(id);

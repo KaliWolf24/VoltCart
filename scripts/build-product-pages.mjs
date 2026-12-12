@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import products from "../src/products.json" with { type: "json" };
+import reviews from "../src/reviews.json" with { type: "json" };
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const site = "https://kaliwolf24.github.io/VoltCart";
@@ -21,6 +22,26 @@ function page(product) {
   const url = `${site}/p/${product.id}.html`;
   const image = `${site}/${product.image}`;
   const availability = product.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock";
+  const productReviews = (Array.isArray(reviews) ? reviews : []).filter(
+    (review) => review && review.product_id === product.id && review.verified === true && Number(review.rating) >= 1 && Number(review.rating) <= 5,
+  );
+  const ratingJson = productReviews.length
+    ? `,
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "${(productReviews.reduce((sum, review) => sum + Number(review.rating), 0) / productReviews.length).toFixed(1)}",
+          "reviewCount": "${productReviews.length}",
+          "bestRating": "5",
+          "worstRating": "1"
+        },
+        "review": ${JSON.stringify(productReviews.map((review) => ({
+          "@type": "Review",
+          author: { "@type": "Person", name: review.name },
+          datePublished: review.date,
+          reviewBody: review.text,
+          reviewRating: { "@type": "Rating", ratingValue: String(review.rating), bestRating: "5", worstRating: "1" },
+        })))}`
+    : "";
   const specs = (product.specs || []).map((spec) => `<li>${spec}</li>`).join("");
   const options = product.variants
     .map((variant) => `<option value="${variant.id}"${variant.inStock ? "" : " disabled"}>${variant.name}${variant.inStock ? "" : " — sold out"}</option>`)
@@ -58,7 +79,7 @@ function page(product) {
           "price": "${money(product.price)}",
           "availability": "${availability}",
           "url": ${JSON.stringify(url)}
-        }
+        }${ratingJson}
       }
     </script>
   </head>
@@ -84,6 +105,8 @@ function page(product) {
       <label for="variant">Option</label>
       <select id="variant">${options}</select>
       <p><button class="btn" id="add-bag" type="button">Add to bag</button></p>
+      <div id="reviews"></div>
+      <p><a href="/review.html?p=${product.id}">Review this product</a></p>
       <h2>You may also like</h2>
       <ul>${also}</ul>
     </main>
@@ -106,6 +129,7 @@ const staticPages = [
   ["/terms.html", "yearly", "0.3"],
   ["/shipping.html", "yearly", "0.3"],
   ["/contact.html", "yearly", "0.3"],
+  ["/review.html", "yearly", "0.4"],
 ];
 const urls = [
   ...staticPages.map(([path, freq, priority]) => `  <url><loc>${site}${path === "/" ? "/" : path}</loc><lastmod>2026-12-12</lastmod><changefreq>${freq}</changefreq><priority>${priority}</priority></url>`),

@@ -17,6 +17,7 @@ export default defineConfig({
         terms: resolve("terms.html"),
         shipping: resolve("shipping.html"),
         contact: resolve("contact.html"),
+        review: resolve("review.html"),
         tools: resolve("tools.html"),
         notfound: resolve("404.html"),
         ...productPages,

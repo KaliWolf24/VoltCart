@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google-site-verification" content="V4rc7y6ucjspxinvnm9-tlhssmsJvUObcBPPnvQndJg" />
+    <title>Review your Voltcart order</title>
+    <meta name="description" content="Send a review of a Voltcart product. Reviews are checked against a purchase before they appear." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://kaliwolf24.github.io/VoltCart/review.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Voltcart" />
+    <meta property="og:title" content="Review your Voltcart order" />
+    <meta property="og:description" content="Send a review of a Voltcart product. Reviews are checked against a purchase before they appear." />
+    <meta property="og:url" content="https://kaliwolf24.github.io/VoltCart/review.html" />
+    <meta property="og:image" content="https://kaliwolf24.github.io/VoltCart/og.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="rail" aria-hidden="true"></div>
+    <header class="nav-wrap">
+      <div class="wrap nav">
+        <a class="brand" href="/">Voltcart</a>
+        <a href="/#floor">Shop</a>
+        <button class="icon-btn" id="theme-toggle" type="button">Light</button>
+      </div>
+    </header>
+    <main class="page-narrow">
+      <p class="eyebrow">Reviews</p>
+      <h1>Review your Voltcart order</h1>
+      <p>Reviews are checked to confirm a purchase before they appear.</p>
+      <form id="review-form" class="stack-form">
+        <label for="review-product">Product</label>
+        <select id="review-product" name="product" required></select>
+        <fieldset class="star-field">
+          <legend>Rating</legend>
+          <label><input type="radio" name="rating" value="1" required /> 1</label>
+          <label><input type="radio" name="rating" value="2" /> 2</label>
+          <label><input type="radio" name="rating" value="3" /> 3</label>
+          <label><input type="radio" name="rating" value="4" /> 4</label>
+          <label><input type="radio" name="rating" value="5" /> 5</label>
+        </fieldset>
+        <label for="review-name">First name or initials</label>
+        <input id="review-name" name="name" type="text" maxlength="40" required autocomplete="given-name" />
+        <label for="review-text">Review</label>
+        <textarea id="review-text" name="text" maxlength="800" required></textarea>
+        <label for="review-email">Order email, optional</label>
+        <input id="review-email" name="email" type="email" maxlength="120" autocomplete="email" />
+        <button class="btn" type="submit">Send review</button>
+      </form>
+      <p id="review-status" class="fine" role="status"></p>
+      <p><a href="/">Back to the floor</a></p>
+    </main>
+    <script type="module" src="/src/theme.js"></script>
+    <script type="module" src="/src/review-form.js"></script>
+  </body>
+</html>

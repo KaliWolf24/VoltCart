@@ -1,5 +1,6 @@
 import { keys, readJSON, writeJSON, readWaitlist, track } from "./storage.js";
 import { canBuy, findProduct, money as formatMoney, paypalOrder, productPageUrl, relatedProducts, renderFloor, resolveLine, variantOf } from "./catalog.js";
+import { reviewBlock } from "./reviews.js";
 import { isSandbox } from "./config.js";
 import { mountPayPal } from "./paypal.js";
 import "./theme.js";
@@ -280,6 +281,14 @@ function detailExtras(id) {
     returns.append(link);
     wrap.append(ship, returns);
   }
+  const reviews = reviewBlock(id);
+  if (reviews) wrap.append(reviews);
+  const reviewLink = document.createElement("p");
+  const writeReview = document.createElement("a");
+  writeReview.href = `${import.meta.env.BASE_URL}review.html?p=${encodeURIComponent(id)}`;
+  writeReview.textContent = "Review this product";
+  reviewLink.append(writeReview);
+  wrap.append(reviewLink);
   const related = relatedProducts(id);
   if (related.length) {
     const heading = document.createElement("h3");
