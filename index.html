@@ -10,6 +10,7 @@
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google-site-verification" content="V4rc7y6ucjspxinvnm9-tlhssmsJvUObcBPPnvQndJg" />
     <title>Voltcart — AI finds winning products and runs the store</title>
     <meta
       name="description"
@@ -68,15 +69,23 @@
         "@graph": [
           {
             "@type": "Organization",
+            "@id": "https://kaliwolf24.github.io/VoltCart/#organization",
             "name": "Voltcart",
             "url": "https://kaliwolf24.github.io/VoltCart/",
             "description": "AI dropshipping floor that scouts winning products, sources suppliers, writes listings, and routes fulfillment.",
-            "logo": "https://kaliwolf24.github.io/VoltCart/favicon.svg"
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://kaliwolf24.github.io/VoltCart/og.png",
+              "width": 1200,
+              "height": 630
+            }
           },
           {
             "@type": "WebSite",
+            "@id": "https://kaliwolf24.github.io/VoltCart/#website",
             "name": "Voltcart",
-            "url": "https://kaliwolf24.github.io/VoltCart/"
+            "url": "https://kaliwolf24.github.io/VoltCart/",
+            "publisher": { "@id": "https://kaliwolf24.github.io/VoltCart/#organization" }
           },
           {
             "@type": "FAQPage",

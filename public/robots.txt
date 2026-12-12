@@ -1,3 +1,5 @@
+# Google reads robots.txt only from the host root. On a github.io project
+# site this file is not consulted. Submit the Sitemap URL in Search Console.
 User-agent: *
 Allow: /
 
