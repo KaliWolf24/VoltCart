@@ -13,6 +13,7 @@ export default defineConfig({
         privacy: resolve("privacy.html"),
         terms: resolve("terms.html"),
         shipping: resolve("shipping.html"),
+        tools: resolve("tools.html"),
         notfound: resolve("404.html"),
       },
     },

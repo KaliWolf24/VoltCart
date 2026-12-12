@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tools — Voltcart</title>
+    <meta name="description" content="Add-on tools for the Voltcart demo: calculators, palettes, checks, and reference notes. Example figures only. No payments." />
+    <link rel="canonical" href="https://kaliwolf24.github.io/VoltCart/tools.html" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#tool-list">Skip to add-ons</a>
+    <div class="rail" aria-hidden="true"></div>
+    <header class="nav-wrap">
+      <div class="wrap nav">
+        <a class="brand" href="/">Voltcart</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/">Floor</a>
+          <a href="/tools.html" aria-current="page">Tools</a>
+        </nav>
+        <button class="icon-btn" id="theme-toggle" type="button">Light</button>
+      </div>
+    </header>
+    <main class="wrap tools-page">
+      <p class="eyebrow">Add-ons</p>
+      <h1>Tools, off the homepage.</h1>
+      <p class="lede">Each number is a separate demo control. Figures are examples. Nothing here charges a card.</p>
+      <div class="tool-bar">
+        <label class="sr-only" for="tool-search">Search add-ons</label>
+        <input id="tool-search" type="search" placeholder="Search by number, name, or group" />
+        <label class="sr-only" for="tool-group">Group</label>
+        <select id="tool-group"></select>
+      </div>
+      <p id="tool-meta" class="meta-line" aria-live="polite"></p>
+      <div id="tool-list" class="tool-list"></div>
+      <div id="tool-pager" class="quote-nav"></div>
+      <section id="tool-panel" class="desk-card" hidden>
+        <h2 id="tool-panel-title">Add-on</h2>
+        <div id="tool-host"></div>
+      </section>
+    </main>
+    <script type="module" src="/src/tools-app.js"></script>
+  </body>
+</html>

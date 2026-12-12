@@ -10,6 +10,15 @@ function apply() {
     theme = "dark";
   }
   document.documentElement.dataset.theme = theme;
+  try {
+    const saved = JSON.parse(localStorage.getItem("voltcart-a11y") || "{}");
+    Object.entries(saved).forEach(([key, on]) => {
+      if (on) document.documentElement.dataset[key] = "1";
+      else delete document.documentElement.dataset[key];
+    });
+  } catch {
+    /* ignore broken a11y prefs */
+  }
   if (type) document.documentElement.dataset.type = type;
   else delete document.documentElement.dataset.type;
   const meta = document.querySelector('meta[name="theme-color"]');
