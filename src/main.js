@@ -1,18 +1,7 @@
+import { keys, writeJSON, readWaitlist } from "./storage.js";
+import "./upgrades.js";
+
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const storageKey = "voltcart-waitlist";
-
-function readList() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(storageKey) || "[]");
-    return Array.isArray(parsed) ? parsed.filter((item) => typeof item === "string") : [];
-  } catch {
-    return [];
-  }
-}
-
-function writeList(list) {
-  localStorage.setItem(storageKey, JSON.stringify(list));
-}
 
 function noteFor(form) {
   const id = form.getAttribute("aria-describedby");
@@ -59,7 +48,7 @@ function bindForm(form) {
 
     let list = [];
     try {
-      list = readList();
+      list = readWaitlist();
     } catch {
       setNote(note, "This browser wouldn't open local storage. Nothing was sent to a server.", "bad");
       return;
@@ -72,7 +61,7 @@ function bindForm(form) {
 
     list.push(email);
     try {
-      writeList(list);
+      writeJSON(keys.waitlist, list);
     } catch {
       setNote(note, "Couldn't save it here (storage is blocked). Nothing was sent to a server.", "bad");
       return;

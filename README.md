@@ -4,7 +4,7 @@ Marketing storefront for **Voltcart**, an AI dropshipping floor. Vite builds a s
 
 The look is the Voltage Floor: near-black ink, a volt-lime rail, Fraunces headlines, and original SVG product art. Catalog names, signals, and prices are examples. Nothing is for sale.
 
-The site is built for GitHub project pages at [https://kaliwolf24.github.io/VoltCart/](https://kaliwolf24.github.io/VoltCart/). Asset paths use the `/VoltCart/` base.
+The site is built for GitHub project pages at [https://kaliwolf24.github.io/VoltCart/](https://kaliwolf24.github.io/VoltCart/). Asset paths use the `/VoltCart/` base. [UPGRADES.md](UPGRADES.md) lists the 69 demo improvements. Cart, wishlist, and the waitlist stay in the browser.
 
 ## Scripts
 

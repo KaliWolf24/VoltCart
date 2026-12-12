@@ -2,15 +2,22 @@
   "name": "Voltcart",
   "short_name": "Voltcart",
   "description": "AI finds winning products and runs the store.",
-  "start_url": "/",
+  "start_url": "/VoltCart/",
+  "scope": "/VoltCart/",
   "display": "standalone",
   "background_color": "#07080c",
   "theme_color": "#07080c",
   "icons": [
     {
-      "src": "/favicon.svg",
+      "src": "/VoltCart/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/VoltCart/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
       "purpose": "any"
     }
   ]

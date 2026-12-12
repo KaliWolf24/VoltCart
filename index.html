@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <script>
+      try {
+        var theme = localStorage.getItem("voltcart-theme");
+        if (theme === "light" || theme === "dark") document.documentElement.setAttribute("data-theme", theme);
+        if (localStorage.getItem("voltcart-type") === "large") document.documentElement.setAttribute("data-type", "large");
+      } catch (e) {}
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Voltcart — AI finds winning products and runs the store</title>
@@ -36,6 +43,23 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="stylesheet" href="/src/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Example Voltcart floor",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Drift Beam Mini", "description": "Example product, placeholder price $72" },
+          { "@type": "ListItem", "position": 2, "name": "Halo Charge Puck", "description": "Example product, placeholder price $34" },
+          { "@type": "ListItem", "position": 3, "name": "Nimbus Carry Bottle", "description": "Example product, placeholder price $28" },
+          { "@type": "ListItem", "position": 4, "name": "Arc Sling 2L", "description": "Example product, placeholder price $58" },
+          { "@type": "ListItem", "position": 5, "name": "Lumen Fold Keys", "description": "Example product, placeholder price $96" },
+          { "@type": "ListItem", "position": 6, "name": "Pulse Loop Set", "description": "Example product, placeholder price $22" },
+          { "@type": "ListItem", "position": 7, "name": "Volt Crew Sock", "description": "Example product, placeholder price $26" },
+          { "@type": "ListItem", "position": 8, "name": "Aero Clip Lamp", "description": "Example product, placeholder price $19" }
+        ]
+      }
+    </script>
     <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin />
     <script type="application/ld+json">
@@ -115,6 +139,11 @@
     <a class="skip" href="#main">Skip to content</a>
     <div class="rail" aria-hidden="true"></div>
 
+    <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+    <div class="deal" id="deal">
+      <p>Example deal · code <button type="button" id="deal-code">EXAMPLE10</button> · <span id="deal-clock">counting</span></p>
+      <button type="button" id="deal-dismiss">Dismiss</button>
+    </div>
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
         <div class="ticker-seq">
@@ -154,6 +183,12 @@
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
         </nav>
+        <div class="nav-tools">
+          <button class="icon-btn" id="theme-toggle" type="button">Light</button>
+          <button class="icon-btn desk-only" id="type-toggle" type="button">A+</button>
+          <button class="icon-btn desk-only" id="open-wish" type="button">Wish <span data-wish-count>0</span></button>
+          <button class="icon-btn desk-only" id="open-cart" type="button">Bag <span data-cart-count>0</span></button>
+        </div>
         <a class="nav-cta" href="#access"><span class="cta-wide">Early access</span><span class="cta-short">Access</span></a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel">
           <span></span>
@@ -287,8 +322,23 @@
             <h2>On the floor this week.</h2>
             <p class="lede">Eight example products a scout might surface. Artwork is original. Prices are placeholders. Nothing here is for sale.</p>
           </header>
+          <div class="floor-tools">
+            <label class="sr-only" for="product-search">Search the floor</label>
+            <input id="product-search" type="search" placeholder="Search example products" autocomplete="off" />
+            <div class="chips" id="cat-chips" role="group" aria-label="Categories"></div>
+            <label class="sort-label" for="product-sort">Sort</label>
+            <select id="product-sort">
+              <option value="featured">Featured</option>
+              <option value="trend">Trend score</option>
+              <option value="price-asc">Price, low to high</option>
+              <option value="price-desc">Price, high to low</option>
+              <option value="margin">Example margin</option>
+            </select>
+            <button class="icon-btn" id="currency-toggle" type="button" aria-label="Prices showing example USD">USD</button>
+            <p id="result-count" class="meta-line" aria-live="polite"></p>
+          </div>
           <div class="floor-grid">
-            <article class="product feature reveal">
+            <article class="product feature reveal" id="p-drift" data-id="drift" data-cat="Light" data-price="72" data-trend="180" data-cost="31" data-lead="11" data-blurb="A pocket throw for late rooms. Placeholder price, not a listing you can buy.">
               <div class="product-art">
                 <span class="stamp">Example</span>
                 <svg viewBox="0 0 400 500" aria-hidden="true">
@@ -311,7 +361,7 @@
               </div>
             </article>
 
-            <article class="product reveal" style="--d: 40ms">
+            <article class="product reveal" id="p-halo" data-id="halo" data-cat="Power" data-price="34" data-trend="96" data-cost="12" data-lead="9" data-blurb="A charge puck the scout cleared on margin. Example price, not for sale." style="--d: 40ms">
               <div class="product-art on-lime">
                 <span class="stamp">Example</span>
                 <svg viewBox="0 0 400 400" aria-hidden="true">
@@ -331,7 +381,7 @@
               </div>
             </article>
 
-            <article class="product reveal" style="--d: 80ms">
+            <article class="product reveal" id="p-nimbus" data-id="nimbus" data-cat="Carry" data-price="28" data-trend="74" data-cost="9" data-lead="14" data-blurb="A carry bottle with a sample signal, not a live listing." style="--d: 80ms">
               <div class="product-art">
                 <span class="stamp">Example</span>
                 <svg viewBox="0 0 400 400" aria-hidden="true">
@@ -351,7 +401,7 @@
               </div>
             </article>
 
-            <article class="product reveal" style="--d: 40ms">
+            <article class="product reveal" id="p-arc" data-id="arc" data-cat="Carry" data-price="58" data-trend="61" data-cost="22" data-lead="16" data-blurb="A two-liter sling. Example price and example lead time." style="--d: 40ms">
               <div class="product-art">
                 <span class="stamp">Example</span>
                 <svg viewBox="0 0 400 400" aria-hidden="true">
@@ -372,7 +422,7 @@
               </div>
             </article>
 
-            <article class="product reveal" style="--d: 80ms">
+            <article class="product reveal" id="p-lumen" data-id="lumen" data-cat="Desk" data-price="96" data-trend="55" data-cost="41" data-lead="12" data-blurb="A folding keyboard the floor drafted as an example." style="--d: 80ms">
               <div class="product-art on-lime">
                 <span class="stamp">Example</span>
                 <svg viewBox="0 0 400 400" aria-hidden="true">
@@ -395,7 +445,7 @@
               </div>
             </article>
 
-            <article class="product reveal">
+            <article class="product reveal" id="p-pulse" data-id="pulse" data-cat="Train" data-price="22" data-trend="49" data-cost="6" data-lead="8" data-blurb="Resistance loops. Example price, not inventory.">
               <div class="product-art">
                 <span class="stamp">Example</span>
                 <svg viewBox="0 0 400 400" aria-hidden="true">
@@ -414,7 +464,7 @@
               </div>
             </article>
 
-            <article class="product reveal" style="--d: 40ms">
+            <article class="product reveal" id="p-sock" data-id="sock" data-cat="Wear" data-price="26" data-trend="33" data-cost="7" data-lead="18" data-blurb="A crew sock with a cooler sample signal." style="--d: 40ms">
               <div class="product-art on-lime">
                 <span class="stamp">Example</span>
                 <svg viewBox="0 0 400 400" aria-hidden="true">
@@ -434,7 +484,7 @@
               </div>
             </article>
 
-            <article class="product reveal" style="--d: 80ms">
+            <article class="product reveal" id="p-aero" data-id="aero" data-cat="Light" data-price="19" data-trend="28" data-cost="5" data-lead="10" data-blurb="A clip lamp. Example price, cool signal." style="--d: 80ms">
               <div class="product-art">
                 <span class="stamp">Example</span>
                 <svg viewBox="0 0 400 400" aria-hidden="true">
@@ -454,6 +504,71 @@
                 <h3>Aero Clip Lamp</h3>
               </div>
             </article>
+          </div>
+          <div id="recent" class="recent" hidden>
+            <p class="eyebrow">Recently viewed</p>
+            <div id="recent-list"></div>
+          </div>
+          <div id="compare-bar" class="compare-bar" hidden>
+            <p class="eyebrow">Compare · two example products</p>
+            <div id="compare-list"></div>
+            <button type="button" id="compare-clear" class="icon-btn">Clear</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="desk">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <p class="eyebrow">02b — Operator desk</p>
+            <h2>Ask the scout. Check the margin.</h2>
+            <p class="lede">A three-question finder and an example calculator. Both stay in the browser.</p>
+          </header>
+          <div class="desk-grid">
+            <form id="quiz" class="desk-card">
+              <h3>Product finder</h3>
+              <fieldset>
+                <legend>Where should it live?</legend>
+                <label><input type="radio" name="place" value="Carry" /> Carry</label>
+                <label><input type="radio" name="place" value="Desk" /> Desk</label>
+                <label><input type="radio" name="place" value="Light" /> Light</label>
+                <label><input type="radio" name="place" value="Wear" /> Wear</label>
+              </fieldset>
+              <fieldset>
+                <legend>Example budget</legend>
+                <label><input type="radio" name="budget" value="low" /> Under $30</label>
+                <label><input type="radio" name="budget" value="mid" /> $30–60</label>
+                <label><input type="radio" name="budget" value="high" /> Over $60</label>
+              </fieldset>
+              <fieldset>
+                <legend>Weight the scout toward</legend>
+                <label><input type="radio" name="weight" value="trend" checked /> Trend</label>
+                <label><input type="radio" name="weight" value="margin" /> Margin</label>
+              </fieldset>
+              <button class="btn" type="submit">Find an example</button>
+              <div id="quiz-out"></div>
+            </form>
+            <div class="desk-card">
+              <h3>Margin and lane</h3>
+              <form id="margin-form" class="stack-form">
+                <label for="calc-price">Example price</label>
+                <input id="calc-price" type="number" min="1" step="1" value="72" />
+                <label for="calc-cost">Example landed cost</label>
+                <input id="calc-cost" type="number" min="0" step="1" value="31" />
+                <button class="btn" type="submit">Calculate</button>
+              </form>
+              <p id="calc-out" class="fine" aria-live="polite"></p>
+              <label for="margin-floor">Hide products under <span id="margin-floor-label">0%</span> example margin</label>
+              <input id="margin-floor" type="range" min="0" max="80" value="0" step="5" />
+              <label for="ship-region">Example shipping lane</label>
+              <select id="ship-region">
+                <option value="us">United States</option>
+                <option value="eu">Europe</option>
+                <option value="uk">United Kingdom</option>
+                <option value="other">Other</option>
+              </select>
+              <p id="ship-out" class="fine" aria-live="polite">Pick a lane for an example fee. Not a carrier rate.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -550,12 +665,41 @@
         </div>
       </section>
 
+      <section class="block" id="stories">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">Example notes</p>
+            <h2>Not reviews. A sample of the tone.</h2>
+          </header>
+          <div id="quotes" class="quotes">
+            <figure class="quote">
+              <blockquote>The margin sat on the card before I ever opened an ad account.</blockquote>
+              <figcaption>Example operator · North desk</figcaption>
+            </figure>
+            <figure class="quote" hidden>
+              <blockquote>When the signal cooled, the listing paused. I didn’t have to remember.</blockquote>
+              <figcaption>Example operator · Harbor lane</figcaption>
+            </figure>
+            <figure class="quote" hidden>
+              <blockquote>Four beats. I still approve what goes live.</blockquote>
+              <figcaption>Example operator · Night shift</figcaption>
+            </figure>
+            <div class="quote-nav">
+              <button type="button" id="quote-prev" class="icon-btn">Previous</button>
+              <button type="button" id="quote-next" class="icon-btn">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="block" id="faq" style="padding-top: 10px">
         <div class="wrap">
           <header class="section-head reveal">
             <p class="eyebrow">05 — FAQ</p>
             <h2>Straight answers.</h2>
           </header>
+          <label class="search-label" for="faq-search">Search answers</label>
+          <input id="faq-search" type="search" placeholder="Search the FAQ" autocomplete="off" />
           <div class="faq-list reveal">
             <details>
               <summary>Is Voltcart selling these products?</summary>
@@ -619,12 +763,56 @@
             <a href="#pricing">Pricing</a>
             <a href="#faq">FAQ</a>
             <a href="#access">Early access</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/terms.html">Terms</a>
+            <a href="/shipping.html">Shipping</a>
           </nav>
         </div>
         <p class="legal">© 2026 Voltcart. Product names, artwork, signals, and prices on this page are examples for demonstration. There is no checkout and no live mailing list. Early-access addresses stay in your browser.</p>
+        <p class="legal"><button type="button" id="clear-demo" class="text-btn">Clear demo data</button> · <button type="button" id="shortcuts-open" class="text-btn">Keyboard shortcuts</button></p>
       </div>
     </footer>
 
+    <p id="live" class="sr-only" aria-live="polite"></p>
+    <p id="toast" class="toast" hidden role="status"></p>
+    <p id="offline" class="offline" hidden>You’re offline. Cached pages can still open. Nothing is sent either way.</p>
+    <button type="button" id="back-top" class="back-top" hidden>Top</button>
+    <nav class="dock" aria-label="Quick actions">
+      <button type="button" id="dock-search">Search</button>
+      <button type="button" id="dock-wish">Wish <span data-wish-count>0</span></button>
+      <button type="button" id="dock-cart">Bag <span data-cart-count>0</span></button>
+    </nav>
+    <dialog id="sheet">
+      <div class="sheet-bar">
+        <h2 id="sheet-title">Details</h2>
+        <button type="button" class="icon-btn" id="sheet-close">Close</button>
+      </div>
+      <div id="sheet-body"></div>
+    </dialog>
+    <dialog id="shortcuts">
+      <div class="sheet-bar">
+        <h2>Shortcuts</h2>
+        <button type="button" class="icon-btn" id="shortcuts-close">Close</button>
+      </div>
+      <ul class="shortcut-list">
+        <li><kbd>/</kbd> Search the floor</li>
+        <li><kbd>?</kbd> Open this list</li>
+        <li><kbd>Esc</kbd> Close a dialog</li>
+      </ul>
+    </dialog>
+    <dialog id="news-popup">
+      <div class="sheet-bar">
+        <h2>Get early access</h2>
+        <button type="button" class="icon-btn" id="news-dismiss">Not now</button>
+      </div>
+      <p>Same demo line as the form below. The address stays in this browser.</p>
+      <form id="news-form" class="stack-form">
+        <label class="sr-only" for="news-email">Email</label>
+        <input id="news-email" type="email" placeholder="you@domain.com" autocomplete="email" maxlength="120" />
+        <button class="btn" type="submit">Save locally</button>
+      </form>
+      <p id="news-note" class="fine" role="status"></p>
+    </dialog>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
