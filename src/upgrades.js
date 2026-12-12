@@ -1,5 +1,5 @@
 import { keys, readJSON, writeJSON, readWaitlist, track } from "./storage.js";
-import { canBuy, findProduct, money as formatMoney, paypalOrder, renderFloor, resolveLine, variantOf } from "./catalog.js";
+import { canBuy, findProduct, money as formatMoney, paypalOrder, productPageUrl, relatedProducts, renderFloor, resolveLine, variantOf } from "./catalog.js";
 import { isSandbox } from "./config.js";
 import { mountPayPal } from "./paypal.js";
 import "./theme.js";
@@ -226,35 +226,76 @@ function detailActions(id, mode) {
     copy.type = "button";
     copy.className = "btn btn-ghost";
     copy.textContent = "Copy link";
+    const pageUrl = productPageUrl(id);
     copy.addEventListener("click", async () => {
-      const url = `${location.origin}${location.pathname}#p-${id}`;
       try {
-        await navigator.clipboard.writeText(url);
+        await navigator.clipboard.writeText(pageUrl);
         toast("Link copied.");
       } catch {
-        toast(url);
+        toast(pageUrl);
       }
     });
-    const share = document.createElement("button");
-    share.type = "button";
-    share.className = "btn btn-ghost";
-    share.textContent = "Share";
-    share.addEventListener("click", async () => {
-      const url = `${location.origin}${location.pathname}#p-${id}`;
-      const product = byId(id);
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: product?.dataset.name || "Voltcart", url });
-        } catch {
-          /* user dismissed the sheet */
-        }
-      } else {
-        toast("Sharing isn't on this browser. Copy the link instead.");
-      }
+    const shareRow = document.createElement("div");
+    shareRow.className = "sheet-actions";
+    [
+      ["X", `https://twitter.com/intent/tweet?text=${encodeURIComponent(item?.name || "Voltcart")}&url=${encodeURIComponent(pageUrl)}`],
+      ["Facebook", `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`],
+      ["WhatsApp", `https://wa.me/?text=${encodeURIComponent(`${item?.name || "Voltcart"} ${pageUrl}`)}`],
+    ].forEach(([label, href]) => {
+      const link = document.createElement("a");
+      link.className = "btn btn-ghost";
+      link.href = href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = label;
+      shareRow.append(link);
     });
-    row.append(compare, copy, share);
+    row.append(compare, copy, shareRow);
   }
   return row;
+}
+
+function detailExtras(id) {
+  const item = findProduct(id);
+  const wrap = document.createElement("div");
+  wrap.className = "detail-extra";
+  if (item?.specs?.length) {
+    const heading = document.createElement("h3");
+    heading.textContent = "Specs";
+    const list = document.createElement("ul");
+    item.specs.forEach((spec) => {
+      const li = document.createElement("li");
+      li.textContent = spec;
+      list.append(li);
+    });
+    wrap.append(heading, list);
+  }
+  if (item) {
+    const ship = document.createElement("p");
+    ship.textContent = `Ships in ${item.lead} days after payment. Shipping is ${money(item.shipping)} per unit. Unopened items can be returned within 30 days of delivery.`;
+    const returns = document.createElement("p");
+    const link = document.createElement("a");
+    link.href = `${import.meta.env.BASE_URL}shipping.html`;
+    link.textContent = "Shipping and returns";
+    returns.append(link);
+    wrap.append(ship, returns);
+  }
+  const related = relatedProducts(id);
+  if (related.length) {
+    const heading = document.createElement("h3");
+    heading.textContent = "You may also like";
+    const row = document.createElement("div");
+    row.className = "related-row";
+    related.forEach((product) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = `${product.name} · ${money(product.price)}`;
+      button.addEventListener("click", () => openProduct(product.id, "detail"));
+      row.append(button);
+    });
+    wrap.append(heading, row);
+  }
+  return wrap;
 }
 
 function openProduct(id, mode) {
@@ -262,6 +303,7 @@ function openProduct(id, mode) {
   const product = byId(id);
   const node = document.createElement("div");
   node.append(productNode(id), detailActions(id, mode));
+  if (mode === "detail") node.append(detailExtras(id));
   if (mode === "detail") {
     const note = document.createElement("p");
     note.className = "fine";
@@ -357,9 +399,17 @@ function renderCart() {
   const summary = document.createElement("p");
   summary.className = "sheet-name";
   summary.textContent = `${money(priced.itemTotal / 100)} items + ${money(priced.shipping / 100)} shipping = ${money(priced.total / 100)}`;
+  const noteLabel = document.createElement("label");
+  noteLabel.textContent = "Gift note, optional";
+  noteLabel.setAttribute("for", "gift-note");
+  const note = document.createElement("textarea");
+  note.id = "gift-note";
+  note.maxLength = 120;
+  note.value = localStorage.getItem(keys.note) || "";
+  note.addEventListener("input", () => localStorage.setItem(keys.note, note.value.slice(0, 120)));
   const fine = document.createElement("p");
   fine.className = "fine";
-  fine.textContent = "PayPal, Venmo, or a debit or credit card. The shipping address comes from the account you pay with.";
+  fine.textContent = "PayPal, Venmo, or a debit or credit card. The shipping address comes from the account you pay with. A gift note is sent with the PayPal order.";
   const slot = document.createElement("div");
   slot.id = "paypal-buttons";
   const actions = document.createElement("div");
@@ -373,7 +423,7 @@ function renderCart() {
     openCheckout();
   });
   actions.append(clear);
-  node.append(summary, fine, slot, actions);
+  node.append(summary, noteLabel, note, fine, slot, actions);
   return node;
 }
 
@@ -388,7 +438,7 @@ function openCheckout() {
   document.body.classList.add("checkout-open");
   const slot = body.querySelector("#paypal-buttons");
   if (slot) {
-    mountPayPal(slot, () => paypalOrder(cart()).order, onPaid, (message) => {
+    mountPayPal(slot, () => paypalOrder(cart(), localStorage.getItem(keys.note) || "").order, onPaid, (message) => {
       toast(message);
       announce(message);
     });
@@ -535,10 +585,13 @@ function applyFilters() {
   list.forEach((product) => {
     const name = (product.dataset.name || "").toLowerCase();
     const blob = `${name} ${product.dataset.cat || ""} ${product.dataset.blurb || ""}`.toLowerCase();
+    const gift = document.querySelector("[data-gift-chip][aria-pressed='true']")?.dataset.giftChip || "All";
+    const item = findProduct(product.dataset.id);
+    const giftOk = gift === "All" || (gift === "under-25" ? Number(item?.price) < 25 : (item?.collections || []).includes(gift));
     const catOk = cat === "All" || product.dataset.cat === cat;
     const textOk = !query || blob.includes(query);
     const marginOk = marginOf(product) >= floor;
-    const visible = catOk && textOk && marginOk;
+    const visible = catOk && textOk && marginOk && giftOk;
     product.hidden = !visible;
     if (visible) shown += 1;
     product.classList.toggle("feature", sort === "featured" && product.dataset.id === "drift-beam" && visible);
@@ -635,6 +688,36 @@ function setupFloor() {
       announce(document.querySelector("#result-count")?.textContent || "");
     });
     chips.append(button);
+  });
+  const gifts = document.querySelector("#gift-chips");
+  if (gifts) {
+    [
+      ["All gifts", "All"],
+      ["Under $25", "under-25"],
+      ["Stocking stuffers", "stocking"],
+      ["For the desk", "desk"],
+      ["For travel", "travel"],
+    ].forEach(([label, id]) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.giftChip = id;
+      button.textContent = label;
+      button.setAttribute("aria-pressed", String(id === "All"));
+      button.addEventListener("click", () => {
+        gifts.querySelectorAll("button").forEach((chip) => chip.setAttribute("aria-pressed", "false"));
+        button.setAttribute("aria-pressed", "true");
+        applyFilters();
+        document.querySelector("#floor")?.scrollIntoView();
+      });
+      gifts.append(button);
+    });
+  }
+  document.querySelectorAll("[data-gift-jump]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const id = button.dataset.giftJump;
+      const chip = document.querySelector(`[data-gift-chip="${id}"]`);
+      chip?.click();
+    });
   });
   document.querySelector("#product-search")?.addEventListener("input", () => {
     applyFilters();
@@ -825,6 +908,7 @@ function setupChrome() {
 
   const hash = location.hash.replace("#p-", "");
   if (hash && byId(hash)) openProduct(hash, "detail");
+  if (new URLSearchParams(location.search).get("open") === "bag") openCheckout();
 
   if (localStorage.getItem(keys.news) !== "1") {
     window.setTimeout(() => {

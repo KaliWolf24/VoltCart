@@ -113,6 +113,30 @@
                   "@type": "Answer",
                   "text": "Yes. The price on the card is the price PayPal charges, plus that item's shipping fee from the catalog."
                 }
+              },
+              {
+                "@type": "Question",
+                "name": "How long does shipping take?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Each product shows a handling window, such as Ships in 8–14 days. That is the time before the parcel is handed to a carrier. It is not a guaranteed delivery date."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I track an order?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "When a tracking number is available, it is sent through PayPal. This site does not keep a separate tracking page."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I return an item?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Unopened items can be returned within 30 days of delivery. Write through the contact page or the email on your PayPal receipt, and wait for the return address before you send anything back."
+                }
               }
             ]
           }
@@ -158,6 +182,7 @@
         </a>
         <nav class="nav-links" aria-label="Primary">
           <a href="#floor">Shop</a>
+          <a href="#gifts">Gifts</a>
           <a href="#pricing">Pay</a>
           <a href="#faq">FAQ</a>
           <a href="/tools.html">Tools</a>
@@ -177,6 +202,7 @@
       <div class="wrap">
         <nav id="nav-panel" class="nav-panel" hidden aria-label="Mobile">
           <a href="#floor">Shop</a>
+          <a href="#gifts">Gifts</a>
           <a href="#pricing">Pay</a>
           <a href="#faq">FAQ</a>
           <a href="/tools.html">Tools</a>
@@ -210,6 +236,7 @@
             <label class="sr-only" for="product-search">Search the floor</label>
             <input id="product-search" type="search" placeholder="Search products" autocomplete="off" />
             <div class="chips" id="cat-chips" role="group" aria-label="Categories"></div>
+            <div class="chips" id="gift-chips" role="group" aria-label="Gift collections"></div>
             <label class="sort-label" for="product-sort">Sort</label>
             <select id="product-sort">
               <option value="featured">Featured</option>
@@ -229,6 +256,33 @@
             <div id="compare-list"></div>
             <button type="button" id="compare-clear" class="icon-btn">Clear</button>
           </div>
+        </div>
+      </section>
+
+      <section class="block" id="gifts">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <p class="eyebrow">Gift guide</p>
+            <h2>Pick a collection.</h2>
+            <p class="lede">Under $25 uses the price on the card. The other collections group products by how people use them.</p>
+          </header>
+          <div class="sheet-actions">
+            <button class="btn" type="button" data-gift-jump="under-25">Under $25</button>
+            <button class="btn btn-ghost" type="button" data-gift-jump="stocking">Stocking stuffers</button>
+            <button class="btn btn-ghost" type="button" data-gift-jump="desk">For the desk</button>
+            <button class="btn btn-ghost" type="button" data-gift-jump="travel">For travel</button>
+          </div>
+          <p class="holiday-note">Christmas is December 25. The Ships in line is handling time before a carrier takes the parcel, not a promised arrival date. Check that line on the product before you order for a date.</p>
+        </div>
+      </section>
+
+      <section class="block" id="about">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <p class="eyebrow">About</p>
+            <h2>A small independent store.</h2>
+            <p class="lede">Voltcart sells gadgets and gifts. You pay with Venmo, PayPal, or a card. Orders are fulfilled from the payment in the PayPal account.</p>
+          </header>
         </div>
       </section>
 
@@ -362,6 +416,18 @@
               <summary>Are the prices real?</summary>
               <p>Yes. The price on the card is the price sent to PayPal, plus that item's shipping fee. Both numbers live in the catalog.</p>
             </details>
+            <details>
+              <summary>How long does shipping take?</summary>
+              <p>Each product shows a handling window, such as Ships in 8–14 days. That is the time before the parcel is handed to a carrier. It is not a guaranteed delivery date.</p>
+            </details>
+            <details>
+              <summary>How do I track an order?</summary>
+              <p>When a tracking number is available, it is sent through PayPal. This site does not keep a separate tracking page.</p>
+            </details>
+            <details>
+              <summary>Can I return an item?</summary>
+              <p>Unopened items can be returned within 30 days of delivery. Write through the contact page or the email on your PayPal receipt, and wait for the return address before you send anything back.</p>
+            </details>
           </div>
         </div>
       </section>
@@ -376,6 +442,8 @@
           <nav aria-label="Footer">
             <a href="#floor">Shop</a>
             <a href="#pricing">Pay</a>
+            <a href="#gifts">Gifts</a>
+            <a href="#about">About</a>
             <a href="#faq">FAQ</a>
             <a href="/tools.html">Tools</a>
             <a href="/privacy.html">Privacy</a>

@@ -1484,6 +1484,25 @@ body.checkout-open { overflow: hidden; }
 }
 #paypal-buttons { min-height: 148px; margin: 8px 0 12px; }
 .sheet-actions select { flex: 1 1 160px; }
+.detail-extra { display: grid; gap: 8px; margin-top: 12px; }
+.detail-extra h3 { margin: 8px 0 0; font-size: 1.1rem; }
+.detail-extra ul { margin: 0; padding-left: 18px; }
+.related-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.related-row button, .sheet-actions a.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  text-decoration: none;
+}
+.holiday-note {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+}
+@media (max-width: 859px) {
+  body { padding-bottom: 72px; }
+}
 .checkout-card select, .sheet-actions select {
   min-height: 48px;
   background: transparent;
@@ -1521,6 +1540,16 @@ body.checkout-open { overflow: hidden; }
 .shortcut-list { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
 kbd { font-family: var(--font-m); border: 1px solid var(--line); padding: 0 6px; }
 .page-narrow { width: min(760px, calc(100% - var(--pad) * 2)); margin: 48px auto 72px; }
+.page-narrow select, .page-narrow img { max-width: 100%; }
+.page-narrow select {
+  min-height: 48px;
+  width: min(280px, 100%);
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--line);
+  font: inherit;
+  font-size: 16px;
+}
 .page-narrow h1, .tools-page h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 0.95; margin: 0 0 12px; }
 .tools-page { padding: 36px 0 80px; }
 .tool-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }

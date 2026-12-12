@@ -32,6 +32,19 @@ export function dollars(value) {
   return (value / 100).toFixed(2);
 }
 
+export function relatedProducts(id, limit = 3) {
+  const current = findProduct(id);
+  if (!current) return [];
+  const others = catalog.filter((item) => item.id !== id);
+  const same = others.filter((item) => item.category === current.category);
+  const rest = others.filter((item) => item.category !== current.category);
+  return [...same, ...rest].slice(0, limit);
+}
+
+export function productPageUrl(id) {
+  return new URL(`p/${id}.html`, `${location.origin}${import.meta.env.BASE_URL}`).href;
+}
+
 export function imageUrl(product) {
   const path = String(product.image || "").replace(/^\//, "");
   return `${import.meta.env.BASE_URL}${path}`;
@@ -52,7 +65,7 @@ export function resolveLine(row) {
 }
 
 /** Itemized PayPal order. Totals come only from products.json. */
-export function paypalOrder(rows) {
+export function paypalOrder(rows, note = "") {
   const lines = rows.map(resolveLine).filter((line) => line && canBuy(line.product, line.variant));
   const itemTotal = lines.reduce((sum, line) => sum + line.priceCents * line.qty, 0);
   const shipping = lines.reduce((sum, line) => sum + line.shipCents * line.qty, 0);
@@ -70,7 +83,7 @@ export function paypalOrder(rows) {
       },
       purchase_units: [
         {
-          description: STORE_NAME,
+          description: (String(note || "").trim() || STORE_NAME).slice(0, 127),
           items: lines.map((line) => ({
             name: `${line.product.name} (${line.variant.name})`.slice(0, 127),
             sku: `${line.product.id}:${line.variant.id}`.slice(0, 127),
@@ -109,6 +122,7 @@ export function renderFloor() {
     article.dataset.blurb = product.description;
     article.dataset.shipping = String(product.shipping);
     article.dataset.name = product.name;
+    article.dataset.collections = (product.collections || []).join(" ");
     article.style.setProperty("--d", `${(index % 3) * 40}ms`);
 
     const art = document.createElement("div");
@@ -124,6 +138,8 @@ export function renderFloor() {
     img.alt = product.name;
     img.width = 400;
     img.height = 400;
+    img.decoding = "async";
+    img.loading = index === 0 ? "eager" : "lazy";
     art.append(img);
 
     const body = document.createElement("div");

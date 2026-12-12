@@ -1,5 +1,8 @@
 import { defineConfig } from "vite";
 import { resolve } from "node:path";
+import products from "./src/products.json" with { type: "json" };
+
+const productPages = Object.fromEntries(products.map((product) => [product.id, resolve(`p/${product.id}.html`)]));
 
 export default defineConfig({
   base: "/VoltCart/",
@@ -16,6 +19,7 @@ export default defineConfig({
         contact: resolve("contact.html"),
         tools: resolve("tools.html"),
         notfound: resolve("404.html"),
+        ...productPages,
       },
     },
   },
