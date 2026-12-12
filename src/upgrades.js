@@ -167,6 +167,7 @@ function productNode(id) {
   if (art) {
     art.classList.remove("product-art");
     art.classList.add("sheet-art");
+    art.querySelector(".trend-badge")?.remove();
     wrap.append(art);
   }
   const copy = document.createElement("div");
@@ -176,7 +177,9 @@ function productNode(id) {
   const facts = document.createElement("p");
   facts.className = "meta-line";
   const item = findProduct(id);
-  facts.textContent = `${money(product.dataset.price)} · ${money(item?.shipping || 0)} shipping · ${product.dataset.lead} days · trend ${product.dataset.trend}`;
+  facts.textContent = item
+    ? `${money(item.price)} · ${money(item.shipping)} shipping · Ships in ${item.lead} days`
+    : money(product.dataset.price);
   const blurb = document.createElement("p");
   blurb.textContent = product.dataset.blurb || "";
   copy.append(name, facts, blurb);
@@ -293,7 +296,10 @@ function paintCompare() {
     title.textContent = product.dataset.name || "";
     const meta = document.createElement("p");
     meta.className = "meta-line";
-    meta.textContent = `${money(product.dataset.price)} · trend ${product.dataset.trend} · ${marginOf(product)}% margin · ${product.dataset.lead} days`;
+    const item = findProduct(id);
+    meta.textContent = item
+      ? `${money(item.price)} · Ships in ${item.lead} days`
+      : money(product.dataset.price);
     item.append(title, meta);
     list.append(item);
   });
@@ -564,7 +570,7 @@ function paintPrices() {
     const meta = product.querySelector(".meta-line");
     if (meta && item) {
       const variant = variantOf(item);
-      meta.textContent = `${variant?.name || item.category} · ${money(item.shipping)} shipping · ${item.lead} days`;
+      meta.textContent = `${variant?.name || item.category} · ${money(item.shipping)} shipping · Ships in ${item.lead} days`;
     }
   });
 }
@@ -577,14 +583,6 @@ function enhanceProducts() {
     if (!product.dataset.blurb) {
       const blurb = product.querySelector(".blurb");
       product.dataset.blurb = blurb?.textContent?.trim() || "";
-    }
-    const art = product.querySelector(".product-art");
-    if (art && !art.querySelector(".trend-badge")) {
-      const badge = document.createElement("span");
-      badge.className = "trend-badge";
-      const trend = Number(product.dataset.trend);
-      badge.textContent = trend >= 70 ? `Hot +${trend}` : trend < 40 ? `Cool +${trend}` : `+${trend}`;
-      art.append(badge);
     }
     const titleBtn = document.createElement("button");
     titleBtn.type = "button";
@@ -677,24 +675,23 @@ function setupDesk() {
     const data = new FormData(quiz);
     const place = String(data.get("place") || "");
     const budget = String(data.get("budget") || "");
-    const weight = String(data.get("weight") || "trend");
     const ranked = products()
       .map((product) => {
-        let score = weight === "margin" ? marginOf(product) : Number(product.dataset.trend);
+        let score = 0;
         if (place && product.dataset.cat === place) score += 40;
         const price = Number(product.dataset.price);
         if (budget === "low" && price <= 25) score += 20;
         if (budget === "mid" && price > 25 && price <= 45) score += 20;
         if (budget === "high" && price > 45) score += 20;
-        return { product, score };
+        return { product, score, order: Number(product.dataset.order) || 0 };
       })
-      .sort((a, b) => b.score - a.score);
+      .sort((a, b) => b.score - a.score || a.order - b.order);
     const top = ranked[0]?.product;
     const out = document.querySelector("#quiz-out");
     out.replaceChildren();
     if (!top) return;
     const line = document.createElement("p");
-    line.textContent = `Scout match: ${top.dataset.name}, ${money(top.dataset.price)}.`;
+    line.textContent = `${top.dataset.name}, ${money(top.dataset.price)}.`;
     const button = document.createElement("button");
     button.type = "button";
     button.className = "btn";

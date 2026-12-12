@@ -156,23 +156,17 @@
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
         <div class="ticker-seq">
-          <span>Scout live</span><i></i>
-          <span>Margin floor on</span><i></i>
-          <span>Supplier lane 11 days</span><i></i>
-          <span>Listing queue</span><i></i>
-          <span>Fulfillment hands-off</span><i></i>
-          <span>No inventory</span><i></i>
-          <span>PayPal checkout</span><i></i>
+          <span>PayPal</span><i></i>
+          <span>Venmo</span><i></i>
+          <span>Debit or credit card</span><i></i>
+          <span>Ships to your PayPal address</span><i></i>
           <span>Voltcart</span><i></i>
         </div>
         <div class="ticker-seq">
-          <span>Scout live</span><i></i>
-          <span>Margin floor on</span><i></i>
-          <span>Supplier lane 11 days</span><i></i>
-          <span>Listing queue</span><i></i>
-          <span>Fulfillment hands-off</span><i></i>
-          <span>No inventory</span><i></i>
-          <span>PayPal checkout</span><i></i>
+          <span>PayPal</span><i></i>
+          <span>Venmo</span><i></i>
+          <span>Debit or credit card</span><i></i>
+          <span>Ships to your PayPal address</span><i></i>
           <span>Voltcart</span><i></i>
         </div>
       </div>
@@ -254,16 +248,16 @@
             <span class="corner c3" aria-hidden="true"></span>
             <span class="corner c4" aria-hidden="true"></span>
             <div class="scout-head">
-              <span class="live"><span class="live-dot" aria-hidden="true"></span> Scout preview</span>
-              <span>Illustration</span>
+              <span class="live"><span class="live-dot" aria-hidden="true"></span> On the floor</span>
+              <span>This week</span>
             </div>
             <svg class="spark" viewBox="0 0 320 72" aria-hidden="true">
               <path d="M0 54 28 50 52 46 78 49 104 34 132 38 156 22 188 26 214 12 246 18 278 8 320 4" />
             </svg>
             <ol class="log">
-              <li><time>04:12</time><span>Search spike · compact light · trend 86</span></li>
-              <li><time>04:18</time><span>Supplier match · 11-day lane · margin clears</span></li>
-              <li><time>04:21</time><span>Listing drafted · waiting on your approve</span></li>
+              <li><time>04:12</time><span>Drift Beam Mini Projector · $75</span></li>
+              <li><time>04:18</time><span>Halo Wireless Charging Puck · $29</span></li>
+              <li><time>04:21</time><span>Ships in 7–14 days</span></li>
             </ol>
             <div class="scout-pick">
               <div class="scout-thumb" aria-hidden="true">
@@ -275,7 +269,7 @@
               </div>
               <div>
                 <p class="scout-name">Halo Wireless Charging Puck</p>
-                <p class="scout-meta">$29 · cleared the margin floor</p>
+                <p class="scout-meta">$29 · Ships in 7–12 days</p>
               </div>
             </div>
             <div class="meter" role="img" aria-label="Charge meter at 82 percent">
@@ -340,10 +334,8 @@
             <label class="sort-label" for="product-sort">Sort</label>
             <select id="product-sort">
               <option value="featured">Featured</option>
-              <option value="trend">Trend score</option>
               <option value="price-asc">Price, low to high</option>
               <option value="price-desc">Price, high to low</option>
-              <option value="margin">Margin</option>
             </select>
             <p id="result-count" class="meta-line" aria-live="polite"></p>
           </div>
@@ -365,8 +357,8 @@
         <div class="wrap">
           <header class="section-head reveal">
             <p class="eyebrow">02b — Operator desk</p>
-            <h2>Ask the scout. Check the margin.</h2>
-            <p class="lede">A three-question finder and a margin calculator. Both stay in the browser.</p>
+            <h2>Find a product.</h2>
+            <p class="lede">Two questions. The match stays in this browser until you add it to the bag.</p>
           </header>
           <div class="desk-grid">
             <form id="quiz" class="desk-card">
@@ -384,27 +376,12 @@
                 <label><input type="radio" name="budget" value="mid" /> $25–$45</label>
                 <label><input type="radio" name="budget" value="high" /> Over $45</label>
               </fieldset>
-              <fieldset>
-                <legend>Weight the scout toward</legend>
-                <label><input type="radio" name="weight" value="trend" checked /> Trend</label>
-                <label><input type="radio" name="weight" value="margin" /> Margin</label>
-              </fieldset>
               <button class="btn" type="submit">Find a product</button>
               <div id="quiz-out"></div>
             </form>
             <div class="desk-card">
-              <h3>Margin and lane</h3>
-              <form id="margin-form" class="stack-form">
-                <label for="calc-price">Selling price</label>
-                <input id="calc-price" type="number" min="1" step="0.01" value="75" />
-                <label for="calc-cost">Landed cost</label>
-                <input id="calc-cost" type="number" min="0" step="0.01" value="53.56" />
-                <button class="btn" type="submit">Calculate</button>
-              </form>
-              <p id="calc-out" class="fine" aria-live="polite"></p>
-              <label for="margin-floor">Hide products under <span id="margin-floor-label">0%</span> margin</label>
-              <input id="margin-floor" type="range" min="0" max="80" value="0" step="5" />
-              <p id="ship-out" class="fine">Shipping on an order is each item's shipping fee in the catalog, charged per unit. The buyer's address comes from PayPal or Venmo.</p>
+              <h3>Shipping</h3>
+              <p>Shipping is each item's fee, charged once per unit. The address comes from the PayPal or Venmo account that pays.</p>
             </div>
           </div>
         </div>
@@ -419,8 +396,8 @@
           </header>
           <div class="benefits">
             <article class="benefit reveal">
-              <h3>Margin before the ad.</h3>
-              <p>Landed cost sits on the card before a product can go live. If the floor isn’t there, it doesn’t get a listing.</p>
+              <h3>The price on the card.</h3>
+              <p>Checkout charges that price plus the item’s shipping fee. Nothing else is added on the card.</p>
             </article>
             <article class="benefit reveal" style="--d: 50ms">
               <h3>A kill switch for cooling trends.</h3>
