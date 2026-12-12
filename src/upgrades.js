@@ -291,17 +291,17 @@ function paintCompare() {
   ids.forEach((id) => {
     const product = byId(id);
     if (!product) return;
-    const item = document.createElement("div");
+    const row = document.createElement("div");
     const title = document.createElement("strong");
     title.textContent = product.dataset.name || "";
     const meta = document.createElement("p");
     meta.className = "meta-line";
-    const item = findProduct(id);
-    meta.textContent = item
-      ? `${money(item.price)} · Ships in ${item.lead} days`
+    const catalogItem = findProduct(id);
+    meta.textContent = catalogItem
+      ? `${money(catalogItem.price)} · Ships in ${catalogItem.lead} days`
       : money(product.dataset.price);
-    item.append(title, meta);
-    list.append(item);
+    row.append(title, meta);
+    list.append(row);
   });
 }
 
