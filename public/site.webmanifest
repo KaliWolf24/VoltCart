@@ -1,7 +1,7 @@
 {
   "name": "Voltcart",
   "short_name": "Voltcart",
-  "description": "AI finds winning products and runs the store.",
+  "description": "Mini projectors, wireless chargers, lamps, bags and more. Pay with Venmo, PayPal or card.",
   "start_url": "/VoltCart/",
   "scope": "/VoltCart/",
   "display": "standalone",

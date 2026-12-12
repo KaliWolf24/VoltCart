@@ -1,8 +1,9 @@
 # Voltcart
 
-> AI-powered dropshipping floor. Voltcart scouts trends, sources suppliers, writes listings, and routes fulfillment.
+> Online gadget and gift store. Pay with Venmo, PayPal, or card.
 
-Voltcart is a concept storefront called the Voltage Floor. The catalog, artwork, and prices are examples and are not for sale. The early-access form stores an email in the visitor's browser only and does not send it to a server.
+Voltcart sells gadgets and gifts, including mini projectors, wireless chargers, lamps, and bags. Prices and shipping are on each product. Checkout uses PayPal, which also offers Venmo and debit or credit cards. The shipping address comes from the account that pays.
 
-- Method: AI trend scouting, auto-sourced suppliers, AI-written listings, automated fulfillment.
-- Example pricing: Spark $0, Current $49/mo, Grid $149/mo. Illustrative, not a checkout.
+- Catalog: https://kaliwolf24.github.io/VoltCart/
+- Shipping and returns: https://kaliwolf24.github.io/VoltCart/shipping.html
+- Contact: https://kaliwolf24.github.io/VoltCart/contact.html

@@ -1182,6 +1182,10 @@ section {
     gap: 48px;
   }
 
+  .hero-grid:has(> :only-child) {
+    grid-template-columns: 1fr;
+  }
+
   .steps {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
