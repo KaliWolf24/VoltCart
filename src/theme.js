@@ -1,13 +1,22 @@
 import { keys } from "./storage.js";
 
+function storedTheme() {
+  try {
+    const saved = localStorage.getItem(keys.theme);
+    if (saved === "light" || saved === "dark") return saved;
+  } catch {
+    /* use the system theme */
+  }
+  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+}
+
 function apply() {
-  let theme = "dark";
+  let theme = storedTheme();
   let type = "";
   try {
-    theme = localStorage.getItem(keys.theme) === "light" ? "light" : "dark";
     type = localStorage.getItem(keys.type) === "large" ? "large" : "";
   } catch {
-    theme = "dark";
+    theme = storedTheme();
   }
   document.documentElement.dataset.theme = theme;
   try {
@@ -44,7 +53,7 @@ export function initTheme() {
     try {
       localStorage.setItem(keys.theme, next);
     } catch {
-      /* demo still toggles for this view */
+      /* the toggle still applies for this view */
     }
     apply();
   });

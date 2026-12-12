@@ -43,7 +43,7 @@
   --ink-2: #10131a;
   --paper: #f4f5ef;
   --muted: #c5c8ba;
-  --dim: #9aa193;
+  --dim: #c6c9bc;
   --lime: #d6ff3f;
   --lime-2: #edff8a;
   --line: rgba(214, 255, 63, 0.28);
@@ -1329,8 +1329,10 @@ section {
 #progress-bar {
   display: block;
   height: 100%;
-  width: 0;
+  width: 100%;
   background: var(--lime);
+  transform: scaleX(0);
+  transform-origin: left center;
 }
 
 .deal {
@@ -1656,7 +1658,139 @@ html[data-theme="light"] .field { background: rgba(255, 255, 255, 0.7); }
   .back-top, .toast, .offline { bottom: 72px; }
 }
 @media print {
-  .ticker, .deal, .nav-wrap, .dock, .back-top, .toast, .rail, .progress { display: none !important; }
+  .ticker, .deal, .nav-wrap, .dock, .back-top, .toast, .rail, .progress, .sticky-buy, .hero-layer { display: none !important; }
   body { padding: 0; background: white; color: black; }
   dialog { position: static; width: auto; border: 0; }
+  .product-stage img, #zoom-img { max-width: 280px; }
+}
+
+.hero-layer {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+.hero-layer-back {
+  width: min(46vw, 520px);
+  height: min(46vw, 520px);
+  right: -8vw;
+  top: 6vh;
+  background: radial-gradient(circle, rgba(214, 255, 63, 0.34), transparent 68%);
+}
+.hero-layer-mid {
+  width: min(28vw, 320px);
+  height: min(28vw, 320px);
+  left: 6vw;
+  bottom: 4vh;
+  background: radial-gradient(circle, rgba(154, 247, 255, 0.22), transparent 70%);
+}
+.hero-bolt { will-change: transform; }
+.hero-grid { position: relative; }
+
+.floor-skeleton {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.floor-skeleton span {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  background: linear-gradient(100deg, rgba(244, 245, 239, 0.05), rgba(244, 245, 239, 0.14), rgba(244, 245, 239, 0.05));
+  background-size: 200% 100%;
+  animation: shine 1.4s ease-in-out infinite;
+}
+.price-range {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.price-range input {
+  width: 88px;
+  min-height: 44px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 12px;
+}
+.product {
+  border-radius: 18px;
+  overflow: hidden;
+}
+.product-art { border-radius: 18px 18px 0 0; }
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-family: var(--font-m);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+.crumbs a { text-decoration: none; }
+.crumbs [aria-current="page"] { color: var(--lime); }
+.zoom-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.zoom-open img, #zoom-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 18px;
+}
+#zoom {
+  width: min(720px, calc(100% - 24px));
+  border: 0;
+  border-radius: 18px;
+  padding: 12px;
+  background: var(--ink);
+  color: var(--paper);
+}
+#zoom::backdrop { background: rgba(7, 8, 12, 0.72); }
+.share-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.share-row a, .share-row button { min-height: 44px; }
+.sticky-buy {
+  display: none;
+}
+@media (max-width: 859px) {
+  .sticky-buy {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: fixed;
+    left: var(--rail);
+    right: 0;
+    bottom: 56px;
+    z-index: 40;
+    padding: 10px 14px;
+    background: var(--ink);
+    border-top: 1px solid var(--line);
+  }
+  .sticky-buy p { margin: 0; font-size: 0.92rem; }
+  .page-narrow { padding-bottom: 88px; }
+}
+.listing { display: grid; gap: 14px; margin: 18px 0; }
+.listing a {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 12px;
+  align-items: center;
+  text-decoration: none;
+  border: 1px solid var(--line-dim);
+  border-radius: 14px;
+  padding: 8px;
+}
+.listing img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; }
+@media (prefers-reduced-motion: reduce) {
+  [data-parallax] { transform: none !important; }
+  .floor-skeleton span { animation: none; }
 }

@@ -3,6 +3,12 @@ import { resolve } from "node:path";
 import products from "./src/products.json" with { type: "json" };
 
 const productPages = Object.fromEntries(products.map((product) => [product.id, resolve(`p/${product.id}.html`)]));
+const categories = [...new Set(products.map((product) => product.category.toLowerCase().replace(/[^a-z0-9]+/g, "-")))];
+const groups = ["desk", "travel", "stocking", "under-15", "under-25"];
+const catalogPages = {
+  ...Object.fromEntries(categories.map((id) => [`cat-${id}`, resolve(`c/${id}.html`)])),
+  ...Object.fromEntries(groups.map((id) => [`group-${id}`, resolve(`g/${id}.html`)])),
+};
 
 export default defineConfig({
   base: "/VoltCart/",
@@ -20,7 +26,11 @@ export default defineConfig({
         review: resolve("review.html"),
         tools: resolve("tools.html"),
         notfound: resolve("404.html"),
+        faq: resolve("faq.html"),
+        about: resolve("about.html"),
+        help: resolve("help.html"),
         ...productPages,
+        ...catalogPages,
       },
     },
   },

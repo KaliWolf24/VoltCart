@@ -108,6 +108,7 @@ export function paypalOrder(rows, note = "") {
 export function renderFloor() {
   const grid = document.querySelector(".floor-grid");
   if (!grid) return;
+  document.querySelector(".floor-skeleton")?.remove();
   grid.replaceChildren();
   catalog.forEach((product, index) => {
     const article = document.createElement("article");

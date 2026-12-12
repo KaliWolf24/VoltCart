@@ -4,7 +4,10 @@
     <script>
       try {
         var theme = localStorage.getItem("voltcart-theme");
-        if (theme === "light" || theme === "dark") document.documentElement.setAttribute("data-theme", theme);
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
         if (localStorage.getItem("voltcart-type") === "large") document.documentElement.setAttribute("data-type", "large");
       } catch (e) {}
     </script>
@@ -40,6 +43,8 @@
     />
     <meta name="twitter:image" content="https://kaliwolf24.github.io/VoltCart/og.png" />
     <meta name="twitter:image:alt" content="Mini projectors, wireless chargers, lamps, bags and more. Pay with Venmo, PayPal or card." />
+    <link rel="preconnect" href="https://www.paypal.com" />
+    <link rel="preconnect" href="https://www.paypalobjects.com" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -57,7 +62,23 @@
           { "@type": "ListItem", "position": 5, "name": "Lumen Foldable Keyboard", "description": "$54.00 plus $7.50 shipping" },
           { "@type": "ListItem", "position": 6, "name": "Pulse Resistance Bands", "description": "$33.00 plus $4.25 shipping" },
           { "@type": "ListItem", "position": 7, "name": "Volt Crew Socks", "description": "$16.00 plus $4.25 shipping" },
-          { "@type": "ListItem", "position": 8, "name": "Aero Clip Lamp", "description": "$22.00 plus $4.95 shipping" }
+          { "@type": "ListItem", "position": 8, "name": "Aero Clip Lamp", "description": "$22.00 plus $4.95 shipping" },
+          { "@type": "ListItem", "position": 9, "name": "Sunset Glow Lamp", "description": "$49.00 plus $6.95 shipping" },
+          { "@type": "ListItem", "position": 10, "name": "RGB LED Strip Lights", "description": "$22.00 plus $5.95 shipping" },
+          { "@type": "ListItem", "position": 11, "name": "Flex Mini Phone Tripod", "description": "$14.00 plus $4.25 shipping" },
+          { "@type": "ListItem", "position": 12, "name": "Desk Phone & Tablet Stand", "description": "$14.00 plus $4.95 shipping" },
+          { "@type": "ListItem", "position": 13, "name": "Mini Tracker Tag", "description": "$15.00 plus $4.25 shipping" },
+          { "@type": "ListItem", "position": 14, "name": "Desk Cable Clips", "description": "$11.00 plus $4.95 shipping" },
+          { "@type": "ListItem", "position": 15, "name": "Mini Mist Humidifier", "description": "$9.00 plus $4.25 shipping" },
+          { "@type": "ListItem", "position": 16, "name": "Leather Desk Mat", "description": "$26.00 plus $6.95 shipping" },
+          { "@type": "ListItem", "position": 17, "name": "10\" Selfie Ring Light", "description": "$19.00 plus $5.95 shipping" },
+          { "@type": "ListItem", "position": 18, "name": "Starlight Galaxy Projector", "description": "$38.00 plus $6.50 shipping" },
+          { "@type": "ListItem", "position": 19, "name": "Air Vent Car Phone Mount", "description": "$8.00 plus $4.95 shipping" },
+          { "@type": "ListItem", "position": 20, "name": "Mini Power Bank", "description": "$19.00 plus $5.95 shipping" },
+          { "@type": "ListItem", "position": 21, "name": "Bedside Night Light", "description": "$10.00 plus $4.25 shipping" },
+          { "@type": "ListItem", "position": 22, "name": "Keychain Flashlight", "description": "$6.00 plus $3.95 shipping" },
+          { "@type": "ListItem", "position": 23, "name": "Macaron Mini Bluetooth Speaker", "description": "$13.00 plus $4.95 shipping" },
+          { "@type": "ListItem", "position": 24, "name": "Pocket Bluetooth Speaker", "description": "$12.00 plus $4.95 shipping" }
         ]
       }
     </script>
@@ -212,10 +233,12 @@
 
     <main id="main">
       <section class="hero" id="top">
-        <svg class="hero-bolt" viewBox="0 0 460 640" aria-hidden="true">
+        <div class="hero-layer hero-layer-back" data-parallax="0.06" aria-hidden="true"></div>
+        <div class="hero-layer hero-layer-mid" data-parallax="0.14" aria-hidden="true"></div>
+        <svg class="hero-bolt" data-parallax="0.22" viewBox="0 0 460 640" aria-hidden="true">
           <path d="M250 10 90 280h110L150 630 390 230H250L300 10Z" />
         </svg>
-        <div class="wrap hero-grid">
+        <div class="wrap hero-grid" data-parallax="0.04">
           <div class="hero-copy">
             <p class="eyebrow">Voltcart</p>
             <h1>Gadgets <em>&amp;</em> gifts.</h1>
@@ -230,21 +253,30 @@
           <header class="section-head reveal">
             <p class="eyebrow">02 — The floor</p>
             <h2>On the floor this week.</h2>
-            <p class="lede">Eight products in the catalog. Prices are in US dollars. Shipping is added per item at checkout.</p>
+            <p class="lede">Twenty-four products in the catalog. The card price is in US dollars. Shipping is added once per unit at checkout.</p>
           </header>
           <div class="floor-tools">
             <label class="sr-only" for="product-search">Search the floor</label>
             <input id="product-search" type="search" placeholder="Search products" autocomplete="off" />
             <div class="chips" id="cat-chips" role="group" aria-label="Categories"></div>
             <div class="chips" id="gift-chips" role="group" aria-label="Gift collections"></div>
+            <div class="price-range">
+              <label for="price-min">Min $</label>
+              <input id="price-min" type="number" inputmode="decimal" min="0" step="1" />
+              <label for="price-max">Max $</label>
+              <input id="price-max" type="number" inputmode="decimal" min="0" step="1" />
+            </div>
             <label class="sort-label" for="product-sort">Sort</label>
             <select id="product-sort">
               <option value="featured">Featured</option>
               <option value="price-asc">Price, low to high</option>
               <option value="price-desc">Price, high to low</option>
+              <option value="name-asc">Name, A to Z</option>
+              <option value="name-desc">Name, Z to A</option>
             </select>
             <p id="result-count" class="meta-line" aria-live="polite"></p>
           </div>
+          <div class="floor-skeleton" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
           <div class="floor-grid">
           </div>
           <div id="recent" class="recent" hidden>
@@ -267,7 +299,8 @@
             <p class="lede">Under $25 uses the price on the card. The other collections group products by how people use them.</p>
           </header>
           <div class="sheet-actions">
-            <button class="btn" type="button" data-gift-jump="under-25">Under $25</button>
+            <button class="btn" type="button" data-gift-jump="under-15">Under $15</button>
+            <button class="btn btn-ghost" type="button" data-gift-jump="under-25">Under $25</button>
             <button class="btn btn-ghost" type="button" data-gift-jump="stocking">Stocking stuffers</button>
             <button class="btn btn-ghost" type="button" data-gift-jump="desk">For the desk</button>
             <button class="btn btn-ghost" type="button" data-gift-jump="travel">For travel</button>
@@ -301,6 +334,8 @@
                 <label><input type="radio" name="place" value="Carry" /> Carry</label>
                 <label><input type="radio" name="place" value="Desk" /> Desk</label>
                 <label><input type="radio" name="place" value="Light" /> Light</label>
+                <label><input type="radio" name="place" value="Power" /> Power</label>
+                <label><input type="radio" name="place" value="Sound" /> Sound</label>
                 <label><input type="radio" name="place" value="Wear" /> Wear</label>
               </fieldset>
               <fieldset>
@@ -443,8 +478,9 @@
             <a href="#floor">Shop</a>
             <a href="#pricing">Pay</a>
             <a href="#gifts">Gifts</a>
-            <a href="#about">About</a>
-            <a href="#faq">FAQ</a>
+            <a href="/about.html">About</a>
+            <a href="/faq.html">FAQ</a>
+            <a href="/help.html">Order help</a>
             <a href="/tools.html">Tools</a>
             <a href="/privacy.html">Privacy</a>
             <a href="/terms.html">Terms</a>
@@ -453,7 +489,7 @@
           </nav>
         </div>
         <p class="legal">© 2026 Voltcart. Checkout is PayPal, Venmo, or card.</p>
-        <p class="legal"><button type="button" id="clear-demo" class="text-btn">Clear saved cart</button> · <button type="button" id="shortcuts-open" class="text-btn">Keyboard shortcuts</button></p>
+        <p class="legal"><button type="button" id="clear-saved" class="text-btn">Clear saved cart</button> · <button type="button" id="shortcuts-open" class="text-btn">Keyboard shortcuts</button></p>
       </div>
     </footer>
 
@@ -490,7 +526,8 @@
       <ul class="shortcut-list">
         <li><kbd>/</kbd> Search the floor</li>
         <li><kbd>?</kbd> Open this list</li>
-        <li><kbd>Esc</kbd> Close a dialog</li>
+        <li><kbd>Esc</kbd> Close a dialog or clear search</li>
+        <li><kbd>↑</kbd> <kbd>↓</kbd> Move through visible products</li>
       </ul>
     </dialog>
     <script type="module" src="/src/main.js"></script>

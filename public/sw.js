@@ -1,9 +1,11 @@
-const CACHE = "voltcart-shell-v1";
+const CACHE = "voltcart-shell-v2";
 const SCOPE = "/VoltCart/";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll([SCOPE, `${SCOPE}favicon.svg`])).catch(() => undefined),
+    caches.open(CACHE).then((cache) =>
+      cache.addAll([SCOPE, `${SCOPE}favicon.svg`, `${SCOPE}faq.html`, `${SCOPE}about.html`, `${SCOPE}help.html`, `${SCOPE}contact.html`, `${SCOPE}404.html`]).catch(() => undefined),
+    ),
   );
   self.skipWaiting();
 });

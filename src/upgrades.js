@@ -1,11 +1,9 @@
-import { keys, readJSON, writeJSON, readWaitlist, track } from "./storage.js";
+import { keys, readJSON, writeJSON, track } from "./storage.js";
 import { canBuy, findProduct, money as formatMoney, paypalOrder, productPageUrl, relatedProducts, renderFloor, resolveLine, variantOf } from "./catalog.js";
 import { reviewBlock } from "./reviews.js";
 import { isSandbox } from "./config.js";
 import { mountPayPal } from "./paypal.js";
 import "./theme.js";
-
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -241,7 +239,8 @@ function detailActions(id, mode) {
     [
       ["X", `https://twitter.com/intent/tweet?text=${encodeURIComponent(item?.name || "Voltcart")}&url=${encodeURIComponent(pageUrl)}`],
       ["Facebook", `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`],
-      ["WhatsApp", `https://wa.me/?text=${encodeURIComponent(`${item?.name || "Voltcart"} ${pageUrl}`)}`],
+      ["Snapchat", `https://www.snapchat.com/share?link=${encodeURIComponent(pageUrl)}`],
+      ["Telegram", `https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(item?.name || "Voltcart")}`],
     ].forEach(([label, href]) => {
       const link = document.createElement("a");
       link.className = "btn btn-ghost";
@@ -584,6 +583,68 @@ function paintRecent() {
   });
 }
 
+function visibleNames() {
+  return [...document.querySelectorAll(".floor-grid .product:not([hidden]) .name-btn")];
+}
+
+function focusProduct(step) {
+  const names = visibleNames();
+  if (!names.length) return;
+  const index = names.indexOf(document.activeElement);
+  const next = index === -1 ? 0 : Math.min(names.length - 1, Math.max(0, index + step));
+  names[next]?.focus();
+}
+
+function readFloorQuery() {
+  const params = new URLSearchParams(location.search);
+  const search = document.querySelector("#product-search");
+  if (search && params.has("q")) search.value = params.get("q");
+  const sort = document.querySelector("#product-sort");
+  if (sort && params.get("sort") && [...sort.options].some((option) => option.value === params.get("sort"))) {
+    sort.value = params.get("sort");
+  }
+  const min = document.querySelector("#price-min");
+  const max = document.querySelector("#price-max");
+  if (min && params.has("min")) min.value = params.get("min");
+  if (max && params.has("max")) max.value = params.get("max");
+  const cat = params.get("cat");
+  if (cat) document.querySelector(`[data-cat-chip="${CSS.escape(cat)}"]`)?.setAttribute("aria-pressed", "true");
+  if (cat) {
+    document.querySelectorAll("[data-cat-chip]").forEach((chip) => {
+      chip.setAttribute("aria-pressed", String(chip.dataset.catChip === cat));
+    });
+  }
+  const gift = params.get("gift");
+  if (gift) {
+    document.querySelectorAll("[data-gift-chip]").forEach((chip) => {
+      chip.setAttribute("aria-pressed", String(chip.dataset.giftChip === gift));
+    });
+  }
+}
+
+function syncFloorQuery() {
+  const params = new URLSearchParams(location.search);
+  const search = document.querySelector("#product-search")?.value.trim() || "";
+  const sort = document.querySelector("#product-sort")?.value || "featured";
+  const min = document.querySelector("#price-min")?.value.trim() || "";
+  const max = document.querySelector("#price-max")?.value.trim() || "";
+  const cat = document.querySelector("[data-cat-chip][aria-pressed='true']")?.dataset.catChip || "All";
+  const gift = document.querySelector("[data-gift-chip][aria-pressed='true']")?.dataset.giftChip || "All";
+  const set = (key, value, skip) => {
+    if (!value || value === skip) params.delete(key);
+    else params.set(key, value);
+  };
+  set("q", search, "");
+  set("sort", sort, "featured");
+  set("min", min, "");
+  set("max", max, "");
+  set("cat", cat, "All");
+  set("gift", gift, "All");
+  const next = params.toString();
+  const url = `${location.pathname}${next ? `?${next}` : ""}${location.hash}`;
+  history.replaceState(null, "", url);
+}
+
 function applyFilters() {
   const query = (document.querySelector("#product-search")?.value || "").trim().toLowerCase();
   const cat = document.querySelector("[data-cat-chip][aria-pressed='true']")?.dataset.catChip || "All";
@@ -596,11 +657,19 @@ function applyFilters() {
     const blob = `${name} ${product.dataset.cat || ""} ${product.dataset.blurb || ""}`.toLowerCase();
     const gift = document.querySelector("[data-gift-chip][aria-pressed='true']")?.dataset.giftChip || "All";
     const item = findProduct(product.dataset.id);
-    const giftOk = gift === "All" || (gift === "under-25" ? Number(item?.price) < 25 : (item?.collections || []).includes(gift));
+    const price = Number(item?.price);
+    const minRaw = document.querySelector("#price-min")?.value?.trim() ?? "";
+    const maxRaw = document.querySelector("#price-max")?.value?.trim() ?? "";
+    const min = minRaw === "" ? null : Number(minRaw);
+    const max = maxRaw === "" ? null : Number(maxRaw);
+    const giftOk =
+      gift === "All" ||
+      (gift === "under-15" ? price < 15 : gift === "under-25" ? price < 25 : (item?.collections || []).includes(gift));
     const catOk = cat === "All" || product.dataset.cat === cat;
     const textOk = !query || blob.includes(query);
+    const rangeOk = (min === null || Number.isNaN(min) || price >= min) && (max === null || Number.isNaN(max) || price <= max);
     const marginOk = marginOf(product) >= floor;
-    const visible = catOk && textOk && marginOk && giftOk;
+    const visible = catOk && textOk && marginOk && giftOk && rangeOk;
     product.hidden = !visible;
     if (visible) shown += 1;
     product.classList.toggle("feature", sort === "featured" && product.dataset.id === "drift-beam" && visible);
@@ -610,13 +679,16 @@ function applyFilters() {
     if (sort === "trend") return Number(b.dataset.trend) - Number(a.dataset.trend);
     if (sort === "price-asc") return Number(a.dataset.price) - Number(b.dataset.price);
     if (sort === "price-desc") return Number(b.dataset.price) - Number(a.dataset.price);
+    if (sort === "name-asc") return (a.dataset.name || "").localeCompare(b.dataset.name || "");
+    if (sort === "name-desc") return (b.dataset.name || "").localeCompare(a.dataset.name || "");
     if (sort === "margin") return marginOf(b) - marginOf(a);
     return Number(a.dataset.order) - Number(b.dataset.order);
   });
   const grid = document.querySelector(".floor-grid");
   ranked.forEach((product) => grid.append(product));
   const count = document.querySelector("#result-count");
-  if (count) count.textContent = `Showing ${shown} of ${list.length} products.`;
+  if (count) count.textContent = shown ? `Showing ${shown} of ${list.length} products.` : `No products match. Showing 0 of ${list.length}.`;
+  syncFloorQuery();
   document.querySelectorAll("[data-cat-chip]").forEach((chip) => {
     if (chip.dataset.catChip === "All") return;
     const total = list.filter((product) => product.dataset.cat === chip.dataset.catChip).length;
@@ -702,6 +774,7 @@ function setupFloor() {
   if (gifts) {
     [
       ["All gifts", "All"],
+      ["Under $15", "under-15"],
       ["Under $25", "under-25"],
       ["Stocking stuffers", "stocking"],
       ["For the desk", "desk"],
@@ -728,14 +801,37 @@ function setupFloor() {
       chip?.click();
     });
   });
-  document.querySelector("#product-search")?.addEventListener("input", () => {
+  const search = document.querySelector("#product-search");
+  search?.addEventListener("input", () => {
     applyFilters();
-    track("search", { q: document.querySelector("#product-search").value.slice(0, 40) });
+    syncFloorQuery();
+    track("search", { q: search.value.slice(0, 40) });
+  });
+  search?.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      search.value = "";
+      applyFilters();
+      syncFloorQuery();
+    }
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      focusProduct(1);
+    }
   });
   document.querySelector("#product-sort")?.addEventListener("change", () => {
     applyFilters();
+    syncFloorQuery();
     track("sort", { sort: document.querySelector("#product-sort").value });
   });
+  document.querySelector("#price-min")?.addEventListener("input", () => {
+    applyFilters();
+    syncFloorQuery();
+  });
+  document.querySelector("#price-max")?.addEventListener("input", () => {
+    applyFilters();
+    syncFloorQuery();
+  });
+  readFloorQuery();
   applyFilters();
 }
 
@@ -852,7 +948,7 @@ function setupChrome() {
   document.querySelector("#back-top")?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   });
-  document.querySelector("#clear-demo")?.addEventListener("click", () => {
+  document.querySelector("#clear-saved")?.addEventListener("click", () => {
     const ok = window.confirm("Clear the cart, wishlist, waitlist, and other notes saved in this browser?");
     if (!ok) return;
     [keys.waitlist, keys.cart, keys.wish, keys.recent, keys.orders, keys.note, keys.promo, keys.compare].forEach((key) => {
@@ -876,7 +972,7 @@ function setupChrome() {
   const progress = document.querySelector("#progress-bar");
   const onScroll = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    if (progress) progress.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+    if (progress) progress.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
     const top = document.querySelector("#back-top");
     if (top) top.hidden = window.scrollY < 700;
     const links = [...document.querySelectorAll(".nav-links a, #nav-panel a")];
@@ -901,6 +997,15 @@ function setupChrome() {
       event.preventDefault();
       document.querySelector("#product-search")?.focus();
     }
+    if ((event.key === "ArrowDown" || event.key === "ArrowUp") && !typing) {
+      const names = visibleNames();
+      if (!names.length) return;
+      const index = names.indexOf(document.activeElement);
+      if (index === -1 && event.key === "ArrowDown") return;
+      event.preventDefault();
+      const next = event.key === "ArrowDown" ? Math.min(names.length - 1, index + 1) : Math.max(0, index - 1);
+      names[next]?.focus();
+    }
     if ((event.key === "?" || (event.shiftKey && event.key === "/")) && !typing) {
       event.preventDefault();
       document.querySelector("#shortcuts")?.showModal();
@@ -918,43 +1023,6 @@ function setupChrome() {
   const hash = location.hash.replace("#p-", "");
   if (hash && byId(hash)) openProduct(hash, "detail");
   if (new URLSearchParams(location.search).get("open") === "bag") openCheckout();
-
-  if (localStorage.getItem(keys.news) !== "1") {
-    window.setTimeout(() => {
-      const popup = document.querySelector("#news-popup");
-      if (!popup || popup.open) return;
-      if (document.querySelector("#sheet")?.open) return;
-      popup.showModal();
-    }, 16000);
-  }
-  document.querySelector("#news-dismiss")?.addEventListener("click", () => {
-    localStorage.setItem(keys.news, "1");
-    document.querySelector("#news-popup")?.close();
-  });
-  document.querySelector("#news-form")?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const input = document.querySelector("#news-email");
-    const email = input.value.trim().toLowerCase();
-    const note = document.querySelector("#news-note");
-    if (!emailPattern.test(email)) {
-      note.textContent = "Use a full email address.";
-      return;
-    }
-    const list = readWaitlist();
-    if (!list.includes(email)) {
-      list.push(email);
-      try {
-        writeJSON(keys.waitlist, list);
-      } catch {
-        note.textContent = "Couldn't save it in this browser.";
-        return;
-      }
-    }
-    localStorage.setItem(keys.news, "1");
-    note.textContent = "Saved in this browser only.";
-    track("newsletter", {});
-    window.setTimeout(() => document.querySelector("#news-popup")?.close(), 700);
-  });
 
   if (import.meta.env.PROD && "serviceWorker" in navigator) {
     navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL }).catch(() => undefined);

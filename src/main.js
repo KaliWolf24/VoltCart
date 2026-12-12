@@ -1,4 +1,5 @@
 import { keys, writeJSON, readWaitlist } from "./storage.js";
+import "./motion.js";
 import "./upgrades.js";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

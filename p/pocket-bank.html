@@ -13,6 +13,13 @@
     <meta property="og:description" content="Small black power bank. It cannot ship to PO boxes." />
     <meta property="og:url" content="https://kaliwolf24.github.io/VoltCart/p/pocket-bank.html" />
     <meta property="og:image" content="https://kaliwolf24.github.io/VoltCart/products/pocket-bank.png" />
+    <meta property="og:image:alt" content="Mini Power Bank" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mini Power Bank — Voltcart" />
+    <meta name="twitter:description" content="Small black power bank. It cannot ship to PO boxes." />
+    <meta name="twitter:image" content="https://kaliwolf24.github.io/VoltCart/products/pocket-bank.png" />
+    <meta name="twitter:image:alt" content="Mini Power Bank" />
+    <link rel="preconnect" href="https://www.paypal.com" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/src/styles.css" />
     <script type="application/ld+json">
@@ -31,8 +38,20 @@
         }
       }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Voltcart", "item": "https://kaliwolf24.github.io/VoltCart/" },
+          { "@type": "ListItem", "position": 2, "name": "Power", "item": "https://kaliwolf24.github.io/VoltCart/c/power.html" },
+          { "@type": "ListItem", "position": 3, "name": "Mini Power Bank", "item": "https://kaliwolf24.github.io/VoltCart/p/pocket-bank.html" }
+        ]
+      }
+    </script>
   </head>
-  <body data-product-id="pocket-bank">
+  <body data-product-id="pocket-bank" data-prev="vent-mount" data-next="bedside-glow">
+    <a class="skip" href="#main">Skip to content</a>
     <div class="rail" aria-hidden="true"></div>
     <header class="nav-wrap">
       <div class="wrap nav">
@@ -41,24 +60,56 @@
         <button class="icon-btn" id="theme-toggle" type="button">Light</button>
       </div>
     </header>
-    <main class="page-narrow">
+    <main class="page-narrow" id="main">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/c/power.html">Power</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Mini Power Bank</span>
+      </nav>
       <p class="eyebrow">Power</p>
       <h1>Mini Power Bank</h1>
-      <img src="/products/pocket-bank.png" alt="Mini Power Bank" width="400" height="400" decoding="async" />
+      <div class="product-stage">
+        <button class="zoom-open" id="zoom-open" type="button" aria-label="Enlarge photo of Mini Power Bank">
+          <img src="/products/pocket-bank.png" alt="Mini Power Bank" width="800" height="800" decoding="async" />
+        </button>
+      </div>
       <p class="sheet-name">$19.00 · $5.95 shipping</p>
       <p>Small black power bank. It cannot ship to PO boxes.</p>
       <h2>Specs</h2>
       <ul><li>Black</li><li>Cannot ship to PO boxes</li></ul>
       <p>Ships in 8–14 days after payment. That window is handling time before a carrier takes the parcel, not a promised arrival date. Unopened items can be returned within 30 days of delivery.</p>
-      <p><a href="/shipping.html">Shipping and returns</a></p>
+      <p><a href="/shipping.html">Shipping and returns</a> · <a href="/help.html">Order help</a></p>
       <label for="variant">Option</label>
       <select id="variant"><option value="black">Black</option></select>
+      <label for="qty">Quantity</label>
+      <input id="qty" type="number" min="1" max="9" value="1" inputmode="numeric" />
+      <p id="buy-total" class="sheet-name"></p>
       <p><button class="btn" id="add-bag" type="button">Add to bag</button></p>
+      <div id="paypal-slot"></div>
+      <p id="pay-note" class="fine" role="status"></p>
+      <div class="share-row">
+        <a href="https://twitter.com/intent/tweet?text=Mini%20Power%20Bank&amp;url=https%3A%2F%2Fkaliwolf24.github.io%2FVoltCart%2Fp%2Fpocket-bank.html">X</a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fkaliwolf24.github.io%2FVoltCart%2Fp%2Fpocket-bank.html">Facebook</a>
+        <a href="https://www.snapchat.com/share?link=https%3A%2F%2Fkaliwolf24.github.io%2FVoltCart%2Fp%2Fpocket-bank.html">Snapchat</a>
+        <a href="https://t.me/share/url?url=https%3A%2F%2Fkaliwolf24.github.io%2FVoltCart%2Fp%2Fpocket-bank.html&amp;text=Mini%20Power%20Bank">Telegram</a>
+        <button type="button" id="copy-link">Copy link</button>
+      </div>
       <div id="reviews"></div>
       <p><a href="/review.html?p=pocket-bank">Review this product</a></p>
       <h2>You may also like</h2>
-      <ul><li><a href="/p/halo-puck.html">Halo Wireless Charging Puck · $29.00</a></li><li><a href="/p/drift-beam.html">Drift Beam Mini Projector · $75.00</a></li><li><a href="/p/nimbus-bottle.html">Nimbus Insulated Bottle · $24.00</a></li></ul>
+      <ul><li><a href="/p/halo-puck.html">Halo Wireless Charging Puck · $29.00 · $4.50 shipping</a></li><li><a href="/p/drift-beam.html">Drift Beam Mini Projector · $75.00 · $6.50 shipping</a></li><li><a href="/p/nimbus-bottle.html">Nimbus Insulated Bottle · $24.00 · $5.95 shipping</a></li></ul>
     </main>
+    <div class="sticky-buy">
+      <p id="sticky-total"></p>
+      <button class="btn" id="sticky-add" type="button">Add to bag</button>
+    </div>
+    <dialog id="zoom" aria-label="Enlarged photo">
+      <button type="button" id="zoom-close">Close</button>
+      <img id="zoom-img" src="/products/pocket-bank.png" alt="Mini Power Bank" width="800" height="800" />
+      <p class="fine">Swipe or use the arrow keys for the next product.</p>
+    </dialog>
     <script type="module" src="/src/theme.js"></script>
     <script type="module" src="/src/product-page.js"></script>
   </body>
