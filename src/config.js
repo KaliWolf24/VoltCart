@@ -16,7 +16,7 @@ export const STORE_NAME = "Voltcart";
  * Optional public contact address. Shown on contact.html when set.
  * Example: export const CONTACT_EMAIL = "orders@yourdomain.com";
  */
-export const CONTACT_EMAIL = "";
+export const CONTACT_EMAIL = "ktbug2024@gmail.com";
 
 export function isSandbox() {
   return !PAYPAL_CLIENT_ID || PAYPAL_CLIENT_ID === "sb";
