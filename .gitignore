@@ -3,6 +3,9 @@ dist
 .DS_Store
 .env
 .env.*
+!.env.example
+.next
+tsconfig.tsbuildinfo
 *.log
 .vercel
 .netlify
