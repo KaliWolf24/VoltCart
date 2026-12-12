@@ -774,15 +774,14 @@
     "cost": 12.9,
     "category": "Pet",
     "trend": 15,
-    "needsPhone": true,
-    "description": "A 60 mm ball that rolls on its own, with a 40 cm tail rope. USB rechargeable, with a built-in battery. For supervised play. This order needs a phone number, which is sent with the PayPal order.",
+    "description": "A 60 mm ball that rolls on its own, with a 40 cm tail rope. USB rechargeable, with a built-in battery. For supervised play.",
     "image": "products/roll-ball.jpg",
     "art": "ink",
     "inStock": true,
     "shipping": 4.95,
     "lead": "8–14",
     "collections": ["stocking"],
-    "specs": ["Rolls on its own", "60 mm ball with a 40 cm tail rope", "USB rechargeable", "Built-in battery", "Supervised play", "A phone number is required and is sent with the PayPal order"],
+    "specs": ["Rolls on its own", "60 mm ball with a 40 cm tail rope", "USB rechargeable", "Built-in battery", "Supervised play"],
     "variants": [
       { "id": "green", "name": "Green", "inStock": true }
     ]

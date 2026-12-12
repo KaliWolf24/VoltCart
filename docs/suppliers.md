@@ -44,4 +44,4 @@ The Mini Tracker Tag photo supplied with the listing advertised Apple Find My. T
 | Cat Wand Set with 9 Feather Refills | CJCT299179301AZ (Multicolor) | $26.55 | $0 | https://cjdropshipping.com/product/cat-toys-for-indoor-cats-interactive-cat-toy-2pcs-retractable-wand-toy-and-9pcs-cat-feather-toys-refills-funny-kitten-toys-cat-fishing-pole-toy-for-p-2078243892221599745.html |
 | Self-Rolling Cat Ball | CJCT325352601AZ (Green) | $12.90 | $0 | https://cjdropshipping.com/product/interactive-cat-toy-ball-with-rope-usb-rechargeable-automatic-moving-cat-toy-for-indoor-cats-p-2109925791917985794.html |
 
-The self-rolling cat ball supplier asks for the customer's phone number on the order. The shop collects a phone number when that item is in the bag and writes it on the PayPal order description. PayPal Smart Buttons do not add a separate phone form of their own. If the buyer leaves the field empty, checkout stops and asks for the number.
+Supplier orders that need a phone number use (971) 447-7008. The store does not ask the buyer for a phone number at checkout.

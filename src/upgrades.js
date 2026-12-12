@@ -1,5 +1,5 @@
 import { keys, readJSON, writeJSON, track } from "./storage.js";
-import { canBuy, findProduct, money as formatMoney, orderNote, paypalOrder, productPageUrl, relatedProducts, renderFloor, resolveLine, variantOf } from "./catalog.js";
+import { canBuy, findProduct, money as formatMoney, paypalOrder, productPageUrl, relatedProducts, renderFloor, resolveLine, variantOf } from "./catalog.js";
 import { reviewBlock } from "./reviews.js";
 import { isSandbox } from "./config.js";
 import { mountPayPal } from "./paypal.js";
@@ -418,24 +418,6 @@ function renderCart() {
   const fine = document.createElement("p");
   fine.className = "fine";
   fine.textContent = "PayPal, Venmo, or a debit or credit card. The shipping address comes from the account you pay with. A gift note is sent with the PayPal order.";
-  const phoneNodes = [];
-  if (rows.some((row) => findProduct(row.id)?.needsPhone)) {
-    const phoneLabel = document.createElement("label");
-    phoneLabel.setAttribute("for", "order-phone");
-    phoneLabel.textContent = "Phone number";
-    const phone = document.createElement("input");
-    phone.id = "order-phone";
-    phone.type = "tel";
-    phone.autocomplete = "tel";
-    phone.maxLength = 20;
-    phone.required = true;
-    phone.value = localStorage.getItem(keys.phone) || "";
-    phone.addEventListener("input", () => localStorage.setItem(keys.phone, phone.value.slice(0, 20)));
-    const phoneFine = document.createElement("p");
-    phoneFine.className = "fine";
-    phoneFine.textContent = "This order needs a phone number. It is sent with the PayPal order.";
-    phoneNodes.push(phoneLabel, phone, phoneFine);
-  }
   const slot = document.createElement("div");
   slot.id = "paypal-buttons";
   const actions = document.createElement("div");
@@ -449,7 +431,7 @@ function renderCart() {
     openCheckout();
   });
   actions.append(clear);
-  node.append(summary, noteLabel, note, ...phoneNodes, fine, slot, actions);
+  node.append(summary, noteLabel, note, fine, slot, actions);
   return node;
 }
 
@@ -464,18 +446,7 @@ function openCheckout() {
   document.body.classList.add("checkout-open");
   const slot = body.querySelector("#paypal-buttons");
   if (slot) {
-    mountPayPal(slot, () => {
-      const rows = cart();
-      let note = "";
-      try {
-        note = orderNote(rows, localStorage.getItem(keys.note) || "");
-      } catch (error) {
-        toast(error.message);
-        announce(error.message);
-        throw error;
-      }
-      return paypalOrder(rows, note).order;
-    }, onPaid, (message) => {
+    mountPayPal(slot, () => paypalOrder(cart(), localStorage.getItem(keys.note) || "").order, onPaid, (message) => {
       toast(message);
       announce(message);
     });
@@ -980,7 +951,7 @@ function setupChrome() {
   document.querySelector("#clear-saved")?.addEventListener("click", () => {
     const ok = window.confirm("Clear the cart, wishlist, waitlist, and other notes saved in this browser?");
     if (!ok) return;
-    [keys.waitlist, keys.cart, keys.wish, keys.recent, keys.orders, keys.note, keys.phone, keys.promo, keys.compare].forEach((key) => {
+    [keys.waitlist, keys.cart, keys.wish, keys.recent, keys.orders, keys.note, keys.promo, keys.compare].forEach((key) => {
       localStorage.removeItem(key);
     });
     paintBadges();

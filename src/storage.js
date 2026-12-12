@@ -5,7 +5,6 @@ export const keys = {
   recent: "voltcart-recent",
   orders: "voltcart-orders",
   note: "voltcart-note",
-  phone: "voltcart-phone",
   promo: "voltcart-promo",
   theme: "voltcart-theme",
   type: "voltcart-type",
