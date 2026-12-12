@@ -11,6 +11,14 @@ function money(amount) {
   return Number(amount).toFixed(2);
 }
 
+function esc(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 function related(product) {
   const others = products.filter((item) => item.id !== product.id);
   const same = others.filter((item) => item.category === product.category);
@@ -42,12 +50,12 @@ function page(product) {
           reviewRating: { "@type": "Rating", ratingValue: String(review.rating), bestRating: "5", worstRating: "1" },
         })))}`
     : "";
-  const specs = (product.specs || []).map((spec) => `<li>${spec}</li>`).join("");
+  const specs = (product.specs || []).map((spec) => `<li>${esc(spec)}</li>`).join("");
   const options = product.variants
-    .map((variant) => `<option value="${variant.id}"${variant.inStock ? "" : " disabled"}>${variant.name}${variant.inStock ? "" : " — sold out"}</option>`)
+    .map((variant) => `<option value="${esc(variant.id)}"${variant.inStock ? "" : " disabled"}>${esc(variant.name)}${variant.inStock ? "" : " — sold out"}</option>`)
     .join("");
   const also = related(product)
-    .map((item) => `<li><a href="/p/${item.id}.html">${item.name} · $${money(item.price)}</a></li>`)
+    .map((item) => `<li><a href="/p/${esc(item.id)}.html">${esc(item.name)} · $${money(item.price)}</a></li>`)
     .join("");
   return `<!DOCTYPE html>
 <html lang="en">
@@ -55,13 +63,13 @@ function page(product) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="google-site-verification" content="V4rc7y6ucjspxinvnm9-tlhssmsJvUObcBPPnvQndJg" />
-    <title>${product.name} — Voltcart</title>
-    <meta name="description" content="${product.description} $${money(product.price)} plus $${money(product.shipping)} shipping." />
+    <title>${esc(product.name)} — Voltcart</title>
+    <meta name="description" content="${esc(product.description)} $${money(product.price)} plus $${money(product.shipping)} shipping." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="${url}" />
     <meta property="og:type" content="product" />
-    <meta property="og:title" content="${product.name} — Voltcart" />
-    <meta property="og:description" content="${product.description}" />
+    <meta property="og:title" content="${esc(product.name)} — Voltcart" />
+    <meta property="og:description" content="${esc(product.description)}" />
     <meta property="og:url" content="${url}" />
     <meta property="og:image" content="${image}" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -93,14 +101,14 @@ function page(product) {
       </div>
     </header>
     <main class="page-narrow">
-      <p class="eyebrow">${product.category}</p>
-      <h1>${product.name}</h1>
-      <img src="/${product.image}" alt="${product.name}" width="400" height="400" decoding="async" />
+      <p class="eyebrow">${esc(product.category)}</p>
+      <h1>${esc(product.name)}</h1>
+      <img src="/${esc(product.image)}" alt="${esc(product.name)}" width="400" height="400" decoding="async" />
       <p class="sheet-name">$${money(product.price)} · $${money(product.shipping)} shipping</p>
-      <p>${product.description}</p>
+      <p>${esc(product.description)}</p>
       <h2>Specs</h2>
       <ul>${specs}</ul>
-      <p>Ships in ${product.lead} days after payment. That window is handling time before a carrier takes the parcel, not a promised arrival date. Unopened items can be returned within 30 days of delivery.</p>
+      <p>Ships in ${esc(product.lead)} days after payment. That window is handling time before a carrier takes the parcel, not a promised arrival date. Unopened items can be returned within 30 days of delivery.</p>
       <p><a href="/shipping.html">Shipping and returns</a></p>
       <label for="variant">Option</label>
       <select id="variant">${options}</select>

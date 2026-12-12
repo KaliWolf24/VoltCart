@@ -158,5 +158,309 @@
       { "id": "white", "name": "White", "inStock": true },
       { "id": "black", "name": "Black", "inStock": true }
     ]
+  },
+  {
+    "id": "sunset-glow",
+    "name": "Sunset Glow Lamp",
+    "price": 49,
+    "cost": 15.95,
+    "category": "Light",
+    "trend": 15,
+    "description": "USB lamp that casts a sunset-colored glow, with a 24-key remote.",
+    "image": "products/sunset-glow.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 6.95,
+    "lead": "8–14",
+    "collections": ["desk"],
+    "specs": ["USB powered", "24-key remote"],
+    "variants": [
+      { "id": "usb-remote", "name": "USB, 24-key remote", "inStock": true }
+    ]
+  },
+  {
+    "id": "rgb-strip",
+    "name": "RGB LED Strip Lights",
+    "price": 22,
+    "cost": 8.74,
+    "category": "Light",
+    "trend": 15,
+    "description": "RGB LED strip with a US plug. This strip is not waterproof.",
+    "image": "products/rgb-strip.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 5.95,
+    "lead": "8–14",
+    "collections": ["desk"],
+    "specs": ["US plug", "Not waterproof"],
+    "variants": [
+      { "id": "us-plug", "name": "US plug", "inStock": true }
+    ]
+  },
+  {
+    "id": "flex-tripod",
+    "name": "Flex Mini Phone Tripod",
+    "price": 14,
+    "cost": 2.36,
+    "category": "Desk",
+    "trend": 15,
+    "description": "Small flexible tripod for a phone.",
+    "image": "products/flex-tripod.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.25,
+    "lead": "8–14",
+    "collections": ["desk", "travel"],
+    "specs": ["Flexible legs", "Holds a phone"],
+    "variants": [
+      { "id": "mini", "name": "Mini", "inStock": true }
+    ]
+  },
+  {
+    "id": "desk-stand",
+    "name": "Desk Phone & Tablet Stand",
+    "price": 14,
+    "cost": 3.33,
+    "category": "Desk",
+    "trend": 15,
+    "description": "Black stand for a phone or a tablet on a desk.",
+    "image": "products/desk-stand.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.95,
+    "lead": "8–14",
+    "collections": ["desk"],
+    "specs": ["Black", "Holds a phone or a tablet"],
+    "variants": [
+      { "id": "black", "name": "Black", "inStock": true }
+    ]
+  },
+  {
+    "id": "mini-tag",
+    "name": "Mini Tracker Tag",
+    "price": 15,
+    "cost": 7.12,
+    "category": "Carry",
+    "trend": 15,
+    "description": "Mini tracker tag for luggage or keys.",
+    "image": "products/mini-tag.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.25,
+    "lead": "8–14",
+    "collections": ["travel"],
+    "specs": ["Black", "For luggage or keys"],
+    "variants": [
+      { "id": "black", "name": "Black", "inStock": true }
+    ]
+  },
+  {
+    "id": "cable-clips",
+    "name": "Desk Cable Clips",
+    "price": 11,
+    "cost": 4.51,
+    "category": "Desk",
+    "trend": 15,
+    "description": "Six black clips for holding cables on a desk.",
+    "image": "products/cable-clips.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.95,
+    "lead": "8–14",
+    "collections": ["desk", "stocking"],
+    "specs": ["Six clips", "Black"],
+    "variants": [
+      { "id": "black", "name": "Black, 6-pack", "inStock": true }
+    ]
+  },
+  {
+    "id": "mist-mini",
+    "name": "Mini Mist Humidifier",
+    "price": 9,
+    "cost": 1.43,
+    "category": "Desk",
+    "trend": 15,
+    "description": "Small pink humidifier that puts out a mist.",
+    "image": "products/mist-mini.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.25,
+    "lead": "8–14",
+    "collections": ["desk", "stocking"],
+    "specs": ["Pink"],
+    "variants": [
+      { "id": "pink", "name": "Pink", "inStock": true }
+    ]
+  },
+  {
+    "id": "leather-mat",
+    "name": "Leather Desk Mat",
+    "price": 26,
+    "cost": 4.13,
+    "category": "Desk",
+    "trend": 15,
+    "description": "Apricot leather desk mat, 115 by 55 cm.",
+    "image": "products/leather-mat.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 6.95,
+    "lead": "8–14",
+    "collections": ["desk"],
+    "specs": ["Apricot", "115 by 55 cm", "Leather"],
+    "variants": [
+      { "id": "apricot", "name": "Apricot", "inStock": true }
+    ]
+  },
+  {
+    "id": "ring-light",
+    "name": "10\" Selfie Ring Light",
+    "price": 19,
+    "cost": 2.46,
+    "category": "Light",
+    "trend": 15,
+    "description": "10-inch ring light for selfies, with a short stand and a USB cable.",
+    "image": "products/ring-light.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 5.95,
+    "lead": "8–14",
+    "collections": ["desk"],
+    "specs": ["10-inch ring", "Short stand", "USB cable"],
+    "variants": [
+      { "id": "10in", "name": "10 inch", "inStock": true }
+    ]
+  },
+  {
+    "id": "starlight",
+    "name": "Starlight Galaxy Projector",
+    "price": 38,
+    "cost": 14.87,
+    "category": "Light",
+    "trend": 15,
+    "description": "USB projector that casts a starlight galaxy pattern.",
+    "image": "products/starlight.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 6.5,
+    "lead": "8–14",
+    "collections": ["desk"],
+    "specs": ["USB powered"],
+    "variants": [
+      { "id": "usb", "name": "USB", "inStock": true }
+    ]
+  },
+  {
+    "id": "vent-mount",
+    "name": "Air Vent Car Phone Mount",
+    "price": 8,
+    "cost": 1.74,
+    "category": "Carry",
+    "trend": 15,
+    "description": "Phone holder that clips into a car air vent.",
+    "image": "products/vent-mount.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.95,
+    "lead": "8–14",
+    "collections": ["travel"],
+    "specs": ["Clips to an air vent"],
+    "variants": [
+      { "id": "vent", "name": "Air vent", "inStock": true }
+    ]
+  },
+  {
+    "id": "pocket-bank",
+    "name": "Mini Power Bank",
+    "price": 19,
+    "cost": 7.13,
+    "category": "Power",
+    "trend": 15,
+    "description": "Small black power bank. It cannot ship to PO boxes.",
+    "image": "products/pocket-bank.png",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 5.95,
+    "lead": "8–14",
+    "collections": ["travel"],
+    "specs": ["Black", "Cannot ship to PO boxes"],
+    "variants": [
+      { "id": "black", "name": "Black", "inStock": true }
+    ]
+  },
+  {
+    "id": "bedside-glow",
+    "name": "Bedside Night Light",
+    "price": 10,
+    "cost": 1.57,
+    "category": "Light",
+    "trend": 15,
+    "description": "Small USB bedside night light.",
+    "image": "products/bedside-glow.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.25,
+    "lead": "8–14",
+    "collections": ["desk", "stocking"],
+    "specs": ["USB powered"],
+    "variants": [
+      { "id": "usb", "name": "USB", "inStock": true }
+    ]
+  },
+  {
+    "id": "key-light",
+    "name": "Keychain Flashlight",
+    "price": 6,
+    "cost": 0.81,
+    "category": "Light",
+    "trend": 15,
+    "description": "Keychain flashlight that recharges by USB.",
+    "image": "products/key-light.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 3.95,
+    "lead": "8–14",
+    "collections": ["travel", "stocking"],
+    "specs": ["USB rechargeable", "Keychain"],
+    "variants": [
+      { "id": "usb", "name": "USB rechargeable", "inStock": true }
+    ]
+  },
+  {
+    "id": "macaron-speaker",
+    "name": "Macaron Mini Bluetooth Speaker",
+    "price": 13,
+    "cost": 5.28,
+    "category": "Sound",
+    "trend": 15,
+    "description": "Small dark green Bluetooth speaker.",
+    "image": "products/macaron-speaker.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.95,
+    "lead": "8–14",
+    "collections": ["travel", "stocking"],
+    "specs": ["Bluetooth", "Dark green"],
+    "variants": [
+      { "id": "dark-green", "name": "Dark green", "inStock": true }
+    ]
+  },
+  {
+    "id": "pocket-speaker",
+    "name": "Pocket Bluetooth Speaker",
+    "price": 12,
+    "cost": 3.32,
+    "category": "Sound",
+    "trend": 15,
+    "description": "Small blue Bluetooth speaker.",
+    "image": "products/pocket-speaker.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.95,
+    "lead": "8–14",
+    "collections": ["travel", "stocking"],
+    "specs": ["Bluetooth", "Blue"],
+    "variants": [
+      { "id": "blue", "name": "Blue", "inStock": true }
+    ]
   }
 ]
