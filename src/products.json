@@ -1,0 +1,146 @@
+[
+  {
+    "id": "drift-beam",
+    "name": "Drift Beam Mini Projector",
+    "price": 49,
+    "cost": 22,
+    "category": "Light",
+    "trend": 86,
+    "description": "Pocket projector with a 40-inch picture at six feet. USB-C cable included.",
+    "image": "products/drift.svg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 6.5,
+    "lead": "8–14",
+    "variants": [
+      { "id": "white", "name": "White", "inStock": true },
+      { "id": "black", "name": "Black", "inStock": true }
+    ]
+  },
+  {
+    "id": "halo-puck",
+    "name": "Halo Wireless Charging Puck",
+    "price": 29,
+    "cost": 11,
+    "category": "Power",
+    "trend": 74,
+    "description": "15W magnetic charging puck for a phone left on the desk. USB-C cable included.",
+    "image": "products/halo.svg",
+    "art": "lime",
+    "inStock": true,
+    "shipping": 4.5,
+    "lead": "7–12",
+    "variants": [
+      { "id": "black", "name": "Black", "inStock": true },
+      { "id": "lime", "name": "Lime", "inStock": false }
+    ]
+  },
+  {
+    "id": "nimbus-bottle",
+    "name": "Nimbus Insulated Bottle",
+    "price": 24,
+    "cost": 8,
+    "category": "Carry",
+    "trend": 61,
+    "description": "18 oz insulated bottle that holds ice through a workday. Leak-resistant lid.",
+    "image": "products/nimbus.svg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 5.95,
+    "lead": "8–14",
+    "variants": [
+      { "id": "stone", "name": "Stone", "inStock": true },
+      { "id": "ink", "name": "Ink", "inStock": true }
+    ]
+  },
+  {
+    "id": "arc-sling",
+    "name": "Arc Sling Bag 2L",
+    "price": 42,
+    "cost": 16,
+    "category": "Carry",
+    "trend": 58,
+    "description": "2-liter sling with a padded strap and a pocket sized for a small tablet.",
+    "image": "products/arc.svg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 6.95,
+    "lead": "9–15",
+    "variants": [
+      { "id": "ink", "name": "Ink", "inStock": true },
+      { "id": "sand", "name": "Sand", "inStock": true }
+    ]
+  },
+  {
+    "id": "lumen-keys",
+    "name": "Lumen Foldable Keyboard",
+    "price": 54,
+    "cost": 23,
+    "category": "Desk",
+    "trend": 52,
+    "description": "Bluetooth keyboard that folds flat. Rechargeable battery, charged by USB-C.",
+    "image": "products/lumen.svg",
+    "art": "lime",
+    "inStock": true,
+    "shipping": 7.5,
+    "lead": "10–16",
+    "variants": [
+      { "id": "graphite", "name": "Graphite", "inStock": true }
+    ]
+  },
+  {
+    "id": "pulse-loops",
+    "name": "Pulse Resistance Bands",
+    "price": 18,
+    "cost": 5,
+    "category": "Train",
+    "trend": 47,
+    "description": "Fabric resistance bands for warm-ups. Sold as a light or heavy tension.",
+    "image": "products/pulse.svg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.25,
+    "lead": "6–11",
+    "variants": [
+      { "id": "light", "name": "Light", "inStock": true },
+      { "id": "heavy", "name": "Heavy", "inStock": true }
+    ]
+  },
+  {
+    "id": "volt-socks",
+    "name": "Volt Crew Socks",
+    "price": 16,
+    "cost": 4.5,
+    "category": "Wear",
+    "trend": 33,
+    "description": "Three-pack athletic crew socks with a cushioned sole.",
+    "image": "products/sock.svg",
+    "art": "lime",
+    "inStock": true,
+    "shipping": 4.25,
+    "lead": "8–14",
+    "variants": [
+      { "id": "s", "name": "Small", "inStock": true },
+      { "id": "m", "name": "Medium", "inStock": true },
+      { "id": "l", "name": "Large", "inStock": true }
+    ]
+  },
+  {
+    "id": "aero-lamp",
+    "name": "Aero Clip Lamp",
+    "price": 22,
+    "cost": 7,
+    "category": "Light",
+    "trend": 29,
+    "description": "Rechargeable clip lamp for a book or a bunk. Three brightness steps.",
+    "image": "products/aero.svg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.95,
+    "lead": "7–12",
+    "variants": [
+      { "id": "white", "name": "White", "inStock": true },
+      { "id": "black", "name": "Black", "inStock": true }
+    ]
+  }
+]

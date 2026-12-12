@@ -1,6 +1,6 @@
 # Voltcart upgrades
 
-Sixty-nine demo improvements on the static storefront. Commerce actions stay in this browser. Nothing takes a payment.
+The numbered list below is the add-on log. Checkout on this branch is PayPal, Venmo, or card, with prices from `src/products.json`. The tools remain browser calculators and do not take payment.
 
 1. Light and dark theme, remembered in this browser.
 2. Larger type toggle, remembered in this browser.

@@ -1,16 +1,15 @@
 import { keys, readJSON, writeJSON, readWaitlist, track } from "./storage.js";
+import { canBuy, findProduct, money as formatMoney, paypalOrder, renderFloor, resolveLine, variantOf } from "./catalog.js";
+import { isSandbox } from "./config.js";
+import { mountPayPal } from "./paypal.js";
 import "./theme.js";
 
-const EUR_RATE = 0.92;
-const DEAL_END = Date.parse("2026-12-20T00:00:00Z");
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function money(usd) {
-  const currency = localStorage.getItem(keys.currency) === "EUR" ? "EUR" : "USD";
-  if (currency === "EUR") return `€${Math.round(Number(usd) * EUR_RATE)}`;
-  return `$${Number(usd)}`;
+  return formatMoney(usd);
 }
 
 function marginOf(product) {
@@ -26,7 +25,12 @@ function products() {
 
 function cart() {
   const parsed = readJSON(keys.cart, []);
-  return Array.isArray(parsed) ? parsed.filter((row) => row && typeof row.id === "string") : [];
+  if (!Array.isArray(parsed)) return [];
+  return parsed.flatMap((row) => {
+    const line = resolveLine(row);
+    if (!line) return [];
+    return [{ id: line.product.id, variantId: line.variant.id, qty: line.qty }];
+  });
 }
 
 function wish() {
@@ -83,8 +87,16 @@ function paintBadges() {
     const inBag = rows.some((row) => row.id === id);
     const saved = ids.includes(id);
     if (bag) {
-      bag.textContent = inBag ? "In the bag" : "Bag";
-      bag.setAttribute("aria-pressed", String(inBag));
+      const item = findProduct(id);
+      const variant = variantOf(item);
+      if (!canBuy(item, variant)) {
+        bag.textContent = "Sold out";
+        bag.disabled = true;
+      } else {
+        bag.disabled = false;
+        bag.textContent = inBag ? "In the bag" : "Bag";
+        bag.setAttribute("aria-pressed", String(inBag));
+      }
     }
     if (heart) {
       heart.textContent = saved ? "Saved" : "Wish";
@@ -100,21 +112,26 @@ function remember(id) {
   paintRecent();
 }
 
-function addToCart(id, qty = 1) {
+function addToCart(id, qty = 1, variantId) {
+  const product = findProduct(id);
+  const variant = variantOf(product, variantId);
+  if (!product || !canBuy(product, variant)) {
+    toast(`${product?.name || "That item"} is sold out.`);
+    return;
+  }
   const rows = cart();
-  const found = rows.find((row) => row.id === id);
+  const found = rows.find((row) => row.id === id && row.variantId === variant.id);
   if (found) found.qty = Math.min(9, found.qty + qty);
-  else rows.push({ id, qty: Math.min(9, qty) });
+  else rows.push({ id, variantId: variant.id, qty: Math.min(9, qty) });
   saveCart(rows);
-  const product = byId(id);
-  toast(`${product?.dataset.name || "Item"} is in the example bag.`);
-  announce(`${product?.dataset.name || "Item"} added to the example bag.`);
+  toast(`${product.name} (${variant.name}) is in the bag.`);
+  announce(`${product.name} added to the bag.`);
 }
 
-function setQty(id, qty) {
+function setQty(id, variantId, qty) {
   let rows = cart();
-  if (qty <= 0) rows = rows.filter((row) => row.id !== id);
-  else rows = rows.map((row) => (row.id === id ? { ...row, qty } : row));
+  if (qty <= 0) rows = rows.filter((row) => !(row.id === id && row.variantId === variantId));
+  else rows = rows.map((row) => (row.id === id && row.variantId === variantId ? { ...row, qty } : row));
   saveCart(rows);
 }
 
@@ -158,7 +175,8 @@ function productNode(id) {
   name.textContent = product.dataset.name || "";
   const facts = document.createElement("p");
   facts.className = "meta-line";
-  facts.textContent = `${money(product.dataset.price)} example · ${product.dataset.lead} day lane · ${marginOf(product)}% example margin · trend ${product.dataset.trend}`;
+  const item = findProduct(id);
+  facts.textContent = `${money(product.dataset.price)} · ${money(item?.shipping || 0)} shipping · ${product.dataset.lead} days · trend ${product.dataset.trend}`;
   const blurb = document.createElement("p");
   blurb.textContent = product.dataset.blurb || "";
   copy.append(name, facts, blurb);
@@ -169,11 +187,23 @@ function productNode(id) {
 function detailActions(id, mode) {
   const row = document.createElement("div");
   row.className = "sheet-actions";
+  const item = findProduct(id);
+  const select = document.createElement("select");
+  select.setAttribute("aria-label", `Option for ${item?.name || "product"}`);
+  (item?.variants || []).forEach((variant) => {
+    const option = document.createElement("option");
+    option.value = variant.id;
+    option.textContent = variant.inStock && item.inStock ? variant.name : `${variant.name} — sold out`;
+    option.disabled = !variant.inStock || !item.inStock;
+    select.append(option);
+  });
   const bag = document.createElement("button");
   bag.type = "button";
   bag.className = "btn";
-  bag.textContent = "Add to example bag";
-  bag.addEventListener("click", () => addToCart(id));
+  bag.textContent = canBuy(item, variantOf(item)) ? "Add to bag" : "Sold out";
+  bag.disabled = !canBuy(item, variantOf(item));
+  bag.addEventListener("click", () => addToCart(id, 1, select.value));
+  if (select.options.length) row.append(select);
   const wishBtn = document.createElement("button");
   wishBtn.type = "button";
   wishBtn.className = "btn btn-ghost";
@@ -232,7 +262,7 @@ function openProduct(id, mode) {
   if (mode === "detail") {
     const note = document.createElement("p");
     note.className = "fine";
-    note.textContent = "Example listing. Nothing here can be bought or shipped.";
+    note.textContent = "Choose an option, then pay with PayPal, Venmo, or a card. Shipping is charged per item from the catalog.";
     node.append(note);
   }
   openSheet(mode === "quick" ? "Quick view" : product?.dataset.name || "Product", node);
@@ -263,27 +293,10 @@ function paintCompare() {
     title.textContent = product.dataset.name || "";
     const meta = document.createElement("p");
     meta.className = "meta-line";
-    meta.textContent = `${money(product.dataset.price)} · trend ${product.dataset.trend} · ${marginOf(product)}% · ${product.dataset.lead}d`;
+    meta.textContent = `${money(product.dataset.price)} · trend ${product.dataset.trend} · ${marginOf(product)}% margin · ${product.dataset.lead} days`;
     item.append(title, meta);
     list.append(item);
   });
-}
-
-function lineTotal(rows) {
-  return rows.reduce((sum, row) => {
-    const product = byId(row.id);
-    return sum + (product ? Number(product.dataset.price) * row.qty : 0);
-  }, 0);
-}
-
-function regionFee(region) {
-  const table = {
-    us: { label: "United States", fee: 6, days: "5–8" },
-    eu: { label: "Europe", fee: 9, days: "7–12" },
-    uk: { label: "United Kingdom", fee: 8, days: "6–10" },
-    other: { label: "Other example lane", fee: 14, days: "12–20" },
-  };
-  return table[region] || table.us;
 }
 
 function renderCart() {
@@ -291,151 +304,163 @@ function renderCart() {
   const rows = cart();
   if (!rows.length) {
     const empty = document.createElement("p");
-    empty.textContent = "The example bag is empty. Nothing is reserved and nothing is charged.";
+    empty.textContent = "The bag is empty.";
     node.append(empty);
     return node;
   }
   rows.forEach((row) => {
-    const product = byId(row.id);
-    if (!product) return;
+    const lineItem = resolveLine(row);
+    if (!lineItem) return;
     const line = document.createElement("div");
     line.className = "cart-line";
     const name = document.createElement("p");
-    name.textContent = `${product.dataset.name} · ${money(product.dataset.price)}`;
+    name.textContent = `${lineItem.product.name} · ${lineItem.variant.name} · ${money(lineItem.product.price)}`;
     const controls = document.createElement("div");
     controls.className = "qty";
     const minus = document.createElement("button");
     minus.type = "button";
     minus.textContent = "−";
-    minus.setAttribute("aria-label", `Fewer ${product.dataset.name}`);
+    minus.setAttribute("aria-label", `Fewer ${lineItem.product.name}`);
     const count = document.createElement("span");
     count.textContent = String(row.qty);
     const plus = document.createElement("button");
     plus.type = "button";
     plus.textContent = "+";
-    plus.setAttribute("aria-label", `More ${product.dataset.name}`);
+    plus.setAttribute("aria-label", `More ${lineItem.product.name}`);
     const remove = document.createElement("button");
     remove.type = "button";
     remove.textContent = "Remove";
     minus.addEventListener("click", () => {
-      setQty(row.id, row.qty - 1);
-      openSheet("Example bag", renderCart());
+      setQty(row.id, row.variantId, row.qty - 1);
+      openCheckout();
     });
     plus.addEventListener("click", () => {
-      setQty(row.id, Math.min(9, row.qty + 1));
-      openSheet("Example bag", renderCart());
+      setQty(row.id, row.variantId, Math.min(9, row.qty + 1));
+      openCheckout();
     });
     remove.addEventListener("click", () => {
-      setQty(row.id, 0);
-      openSheet("Example bag", renderCart());
+      setQty(row.id, row.variantId, 0);
+      openCheckout();
     });
     controls.append(minus, count, plus, remove);
     line.append(name, controls);
     node.append(line);
   });
 
-  const promoOn = localStorage.getItem(keys.promo) === "EXAMPLE10";
-  const sub = lineTotal(rows);
-  const discount = promoOn ? Math.round(sub * 0.1) : 0;
-  const region = document.querySelector("#ship-region")?.value || "us";
-  const ship = regionFee(region);
+  const priced = paypalOrder(rows);
   const summary = document.createElement("p");
   summary.className = "sheet-name";
-  summary.textContent = `Example subtotal ${money(sub - discount)}${promoOn ? " after EXAMPLE10" : ""} + ${money(ship.fee)} example lane (${ship.days} days). No payment.`;
-  const promo = document.createElement("form");
-  promo.className = "stack-form";
-  const promoLabel = document.createElement("label");
-  promoLabel.textContent = "Demo code";
-  const promoInput = document.createElement("input");
-  promoInput.value = promoOn ? "EXAMPLE10" : "";
-  promoInput.maxLength = 20;
-  promoInput.setAttribute("aria-label", "Demo code");
-  const promoBtn = document.createElement("button");
-  promoBtn.type = "submit";
-  promoBtn.className = "btn btn-ghost";
-  promoBtn.textContent = "Apply";
-  promo.append(promoLabel, promoInput, promoBtn);
-  promo.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const code = promoInput.value.trim().toUpperCase();
-    if (code === "EXAMPLE10") {
-      localStorage.setItem(keys.promo, code);
-      toast("EXAMPLE10 is an example 10% off. Nothing is billed.");
-    } else {
-      localStorage.removeItem(keys.promo);
-      toast("That code isn't in this demo. Try EXAMPLE10.");
-    }
-    openSheet("Example bag", renderCart());
-  });
-
-  const noteLabel = document.createElement("label");
-  noteLabel.textContent = "Note for this example order";
-  const note = document.createElement("textarea");
-  note.maxLength = 180;
-  note.value = localStorage.getItem(keys.note) || "";
-  note.addEventListener("change", () => localStorage.setItem(keys.note, note.value));
+  summary.textContent = `${money(priced.itemTotal / 100)} items + ${money(priced.shipping / 100)} shipping = ${money(priced.total / 100)}`;
+  const fine = document.createElement("p");
+  fine.className = "fine";
+  fine.textContent = "PayPal, Venmo, or a debit or credit card. The shipping address comes from the account you pay with.";
+  const slot = document.createElement("div");
+  slot.id = "paypal-buttons";
   const actions = document.createElement("div");
   actions.className = "sheet-actions";
-  const checkout = document.createElement("button");
-  checkout.type = "button";
-  checkout.className = "btn";
-  checkout.textContent = "Preview example order";
-  checkout.addEventListener("click", () => placeExampleOrder());
   const clear = document.createElement("button");
   clear.type = "button";
   clear.className = "btn btn-ghost";
   clear.textContent = "Clear bag";
   clear.addEventListener("click", () => {
     saveCart([]);
-    openSheet("Example bag", renderCart());
+    openCheckout();
   });
-  actions.append(checkout, clear);
-  node.append(summary, promo, noteLabel, note, actions);
-  const fine = document.createElement("p");
-  fine.className = "fine";
-  fine.textContent = "Example checkout. Your card is never asked for.";
-  node.append(fine);
+  actions.append(clear);
+  node.append(summary, fine, slot, actions);
   return node;
 }
 
-function placeExampleOrder() {
-  const rows = cart();
-  if (!rows.length) return;
-  const sub = lineTotal(rows);
-  const promoOn = localStorage.getItem(keys.promo) === "EXAMPLE10";
-  const order = {
-    id: `ex-${Date.now()}`,
-    lines: rows.map((row) => ({ id: row.id, qty: row.qty, name: byId(row.id)?.dataset.name || row.id })),
-    subtotal: promoOn ? Math.round(sub * 0.9) : sub,
-    note: localStorage.getItem(keys.note) || "",
-    at: new Date().toISOString(),
-  };
+function openCheckout() {
+  const panel = document.querySelector("#checkout");
+  const body = document.querySelector("#checkout-body");
+  const title = document.querySelector("#checkout-title");
+  if (!panel || !body) return;
+  if (title) title.textContent = "Bag";
+  body.replaceChildren(renderCart());
+  panel.hidden = false;
+  document.body.classList.add("checkout-open");
+  const slot = body.querySelector("#paypal-buttons");
+  if (slot) {
+    mountPayPal(slot, () => paypalOrder(cart()).order, onPaid, (message) => {
+      toast(message);
+      announce(message);
+    });
+  }
+}
+
+function closeCheckout() {
+  const panel = document.querySelector("#checkout");
+  if (panel) panel.hidden = true;
+  document.body.classList.remove("checkout-open");
+}
+
+function shipLines(details) {
+  const ship = details?.purchase_units?.[0]?.shipping;
+  const address = ship?.address || {};
+  return [
+    ship?.name?.full_name,
+    address.address_line_1,
+    address.address_line_2,
+    [address.admin_area_2, address.admin_area_1, address.postal_code].filter(Boolean).join(", "),
+    address.country_code,
+  ].filter(Boolean);
+}
+
+function onPaid(details) {
+  const priced = paypalOrder(cart());
+  const orderId = details?.id || "PayPal order";
   const orders = readJSON(keys.orders, []);
-  orders.unshift(order);
-  writeJSON(keys.orders, orders.slice(0, 5));
+  orders.unshift({
+    id: orderId,
+    status: details?.status || "",
+    at: new Date().toISOString(),
+    total: priced.total / 100,
+    lines: priced.lines.map((line) => ({
+      name: line.product.name,
+      variant: line.variant.name,
+      qty: line.qty,
+    })),
+  });
+  writeJSON(keys.orders, orders.slice(0, 8));
   saveCart([]);
-  track("example_order", { id: order.id });
+  track("paypal_capture", { id: orderId, status: details?.status || "" });
+
   const node = document.createElement("div");
   const title = document.createElement("p");
   title.className = "sheet-name";
-  title.textContent = `Example order ${order.id}`;
+  title.textContent = "Paid";
+  const idLine = document.createElement("p");
+  idLine.textContent = `PayPal order ${orderId}`;
+  const status = document.createElement("p");
+  status.textContent = details?.status ? `Status ${details.status}` : "Captured";
   const body = document.createElement("p");
-  body.textContent = order.lines.map((line) => `${line.qty} × ${line.name}`).join(", ");
+  body.textContent = priced.lines.map((line) => `${line.qty} × ${line.product.name} (${line.variant.name})`).join(", ");
   const total = document.createElement("p");
-  total.textContent = `Example total ${money(order.subtotal)}. No payment was taken. This receipt stays in this browser.`;
-  if (order.note) {
-    const note = document.createElement("p");
-    note.textContent = order.note;
-    node.append(title, body, note, total);
-  } else node.append(title, body, total);
+  total.textContent = `Total ${money(priced.total / 100)}. The order and shipping address are in your PayPal account.`;
+  node.append(title, idLine, status, body, total);
+  const address = shipLines(details);
+  if (address.length) {
+    const ship = document.createElement("p");
+    ship.textContent = `Ship to ${address.join(", ")}`;
+    node.append(ship);
+  }
+  const payer = [details?.payer?.name?.given_name, details?.payer?.name?.surname].filter(Boolean).join(" ");
+  if (payer) {
+    const who = document.createElement("p");
+    who.textContent = `Paid by ${payer}`;
+    node.append(who);
+  }
   const print = document.createElement("button");
   print.type = "button";
   print.className = "btn btn-ghost";
-  print.textContent = "Print this preview";
+  print.textContent = "Print confirmation";
   print.addEventListener("click", () => window.print());
   node.append(print);
-  openSheet("Example receipt", node);
-  announce("Example order saved in this browser. No payment was taken.");
+  const titleNode = document.querySelector("#checkout-title");
+  if (titleNode) titleNode.textContent = "Order confirmed";
+  document.querySelector("#checkout-body")?.replaceChildren(node);
+  announce(`Order ${orderId} paid.`);
 }
 
 function renderWish() {
@@ -510,7 +535,7 @@ function applyFilters() {
     const visible = catOk && textOk && marginOk;
     product.hidden = !visible;
     if (visible) shown += 1;
-    product.classList.toggle("feature", sort === "featured" && product.dataset.id === "drift" && visible);
+    product.classList.toggle("feature", sort === "featured" && product.dataset.id === "drift-beam" && visible);
   });
   const ranked = [...list];
   ranked.sort((a, b) => {
@@ -523,7 +548,7 @@ function applyFilters() {
   const grid = document.querySelector(".floor-grid");
   ranked.forEach((product) => grid.append(product));
   const count = document.querySelector("#result-count");
-  if (count) count.textContent = `Showing ${shown} of ${list.length} example products.`;
+  if (count) count.textContent = `Showing ${shown} of ${list.length} products.`;
   document.querySelectorAll("[data-cat-chip]").forEach((chip) => {
     if (chip.dataset.catChip === "All") return;
     const total = list.filter((product) => product.dataset.cat === chip.dataset.catChip).length;
@@ -533,15 +558,15 @@ function applyFilters() {
 
 function paintPrices() {
   products().forEach((product) => {
+    const item = findProduct(product.dataset.id);
     const price = product.querySelector(".price");
-    if (price) price.textContent = money(product.dataset.price);
+    if (price) price.textContent = money(item?.price ?? product.dataset.price);
     const meta = product.querySelector(".meta-line");
-    if (meta) meta.textContent = `${product.dataset.lead} days · ${marginOf(product)}% example margin`;
+    if (meta && item) {
+      const variant = variantOf(item);
+      meta.textContent = `${variant?.name || item.category} · ${money(item.shipping)} shipping · ${item.lead} days`;
+    }
   });
-  const cartDialog = sheet();
-  if (cartDialog?.open && document.querySelector("#sheet-title")?.textContent === "Example bag") {
-    openSheet("Example bag", renderCart());
-  }
 }
 
 function enhanceProducts() {
@@ -551,7 +576,7 @@ function enhanceProducts() {
     product.dataset.name = heading?.textContent?.trim() || product.dataset.id;
     if (!product.dataset.blurb) {
       const blurb = product.querySelector(".blurb");
-      product.dataset.blurb = blurb?.textContent?.trim() || "Example product. Placeholder price. Not for sale.";
+      product.dataset.blurb = blurb?.textContent?.trim() || "";
     }
     const art = product.querySelector(".product-art");
     if (art && !art.querySelector(".trend-badge")) {
@@ -621,16 +646,6 @@ function setupFloor() {
     applyFilters();
     track("sort", { sort: document.querySelector("#product-sort").value });
   });
-  document.querySelector("#currency-toggle")?.addEventListener("click", () => {
-    const next = localStorage.getItem(keys.currency) === "EUR" ? "USD" : "EUR";
-    localStorage.setItem(keys.currency, next);
-    document.querySelector("#currency-toggle").textContent = next;
-    document.querySelector("#currency-toggle").setAttribute("aria-label", `Prices showing example ${next}`);
-    paintPrices();
-  });
-  const currency = localStorage.getItem(keys.currency) === "EUR" ? "EUR" : "USD";
-  const currencyBtn = document.querySelector("#currency-toggle");
-  if (currencyBtn) currencyBtn.textContent = currency;
   applyFilters();
 }
 
@@ -647,18 +662,12 @@ function setupDesk() {
     const cost = Number(document.querySelector("#calc-cost").value);
     const out = document.querySelector("#calc-out");
     if (!price || cost < 0 || cost >= price) {
-      out.textContent = "Use an example price above the landed cost.";
+      out.textContent = "Use a selling price above the landed cost.";
       return;
     }
     const margin = Math.round((1 - cost / price) * 100);
     const profit = price - cost;
-    out.textContent = `Example margin ${margin}% · ${money(profit)} on a ${money(price)} example price. Not a quote.`;
-    announce(out.textContent);
-  });
-  document.querySelector("#ship-region")?.addEventListener("change", () => {
-    const ship = regionFee(document.querySelector("#ship-region").value);
-    const out = document.querySelector("#ship-out");
-    out.textContent = `${ship.label}: example ${money(ship.fee)}, ${ship.days} days. A sample lane, not a carrier rate.`;
+    out.textContent = `Margin ${margin}% · ${money(profit)} on a ${money(price)} price. This does not change what PayPal charges.`;
     announce(out.textContent);
   });
 
@@ -674,9 +683,9 @@ function setupDesk() {
         let score = weight === "margin" ? marginOf(product) : Number(product.dataset.trend);
         if (place && product.dataset.cat === place) score += 40;
         const price = Number(product.dataset.price);
-        if (budget === "low" && price <= 30) score += 20;
-        if (budget === "mid" && price > 30 && price <= 60) score += 20;
-        if (budget === "high" && price > 60) score += 20;
+        if (budget === "low" && price <= 25) score += 20;
+        if (budget === "mid" && price > 25 && price <= 45) score += 20;
+        if (budget === "high" && price > 45) score += 20;
         return { product, score };
       })
       .sort((a, b) => b.score - a.score);
@@ -685,7 +694,7 @@ function setupDesk() {
     out.replaceChildren();
     if (!top) return;
     const line = document.createElement("p");
-    line.textContent = `Scout match: ${top.dataset.name}. Example only — add it to the bag if you want to see the cart.`;
+    line.textContent = `Scout match: ${top.dataset.name}, ${money(top.dataset.price)}.`;
     const button = document.createElement("button");
     button.type = "button";
     button.className = "btn";
@@ -739,8 +748,12 @@ function setupChrome() {
     writeJSON(keys.compare, []);
     paintCompare();
   });
-  document.querySelector("#open-cart")?.addEventListener("click", () => openSheet("Example bag", renderCart()));
-  document.querySelector("#dock-cart")?.addEventListener("click", () => openSheet("Example bag", renderCart()));
+  document.querySelector("#open-cart")?.addEventListener("click", () => openCheckout());
+  document.querySelector("#dock-cart")?.addEventListener("click", () => openCheckout());
+  document.querySelector("#checkout-close")?.addEventListener("click", () => closeCheckout());
+  document.querySelector("#checkout")?.addEventListener("click", (event) => {
+    if (event.target?.id === "checkout") closeCheckout();
+  });
   document.querySelector("#open-wish")?.addEventListener("click", () => openSheet("Wishlist", renderWish()));
   document.querySelector("#dock-wish")?.addEventListener("click", () => openSheet("Wishlist", renderWish()));
   document.querySelector("#dock-search")?.addEventListener("click", () => {
@@ -751,7 +764,7 @@ function setupChrome() {
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   });
   document.querySelector("#clear-demo")?.addEventListener("click", () => {
-    const ok = window.confirm("Clear cart, wishlist, waitlist, and other demo data saved in this browser?");
+    const ok = window.confirm("Clear the cart, wishlist, waitlist, and other notes saved in this browser?");
     if (!ok) return;
     [keys.waitlist, keys.cart, keys.wish, keys.recent, keys.orders, keys.note, keys.promo, keys.compare].forEach((key) => {
       localStorage.removeItem(key);
@@ -759,7 +772,7 @@ function setupChrome() {
     paintBadges();
     paintRecent();
     paintCompare();
-    toast("Demo data cleared on this device.");
+    toast("Saved store data cleared on this device.");
   });
   document.querySelector("#shortcuts-open")?.addEventListener("click", () => {
     document.querySelector("#shortcuts")?.showModal();
@@ -771,28 +784,6 @@ function setupChrome() {
     deal.hidden = true;
     localStorage.setItem(keys.deal, "1");
   });
-  const clock = document.querySelector("#deal-clock");
-  const tick = () => {
-    if (!clock) return;
-    const delta = DEAL_END - Date.now();
-    if (delta <= 0) {
-      clock.textContent = "Example window closed";
-      return;
-    }
-    const days = Math.floor(delta / 86400000);
-    const hours = Math.floor((delta % 86400000) / 3600000);
-    const mins = Math.floor((delta % 3600000) / 60000);
-    clock.textContent = `${days}d ${hours}h ${mins}m`;
-  };
-  tick();
-  window.setInterval(tick, reduced ? 60000 : 1000);
-
-  document.querySelector("#deal-code")?.addEventListener("click", () => {
-    localStorage.setItem(keys.promo, "EXAMPLE10");
-    toast("EXAMPLE10 is staged for the example bag.");
-    openSheet("Example bag", renderCart());
-  });
-
   const progress = document.querySelector("#progress-bar");
   const onScroll = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -816,6 +807,7 @@ function setupChrome() {
   document.addEventListener("keydown", (event) => {
     const tag = event.target?.tagName;
     const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || event.target?.isContentEditable;
+    if (event.key === "Escape") closeCheckout();
     if (event.key === "/" && !typing) {
       event.preventDefault();
       document.querySelector("#product-search")?.focus();
@@ -879,8 +871,19 @@ function setupChrome() {
   }
 }
 
+function showSandbox() {
+  if (document.querySelector(".sandbox-note")) return;
+  const note = document.createElement("p");
+  note.className = "sandbox-note";
+  note.textContent =
+    "Sandbox checkout. PayPal is using the test client id sb, so a payment here is not a live charge. Put your Live Client ID in src/config.js before you take real orders.";
+  document.body.prepend(note);
+}
+
 export function initUpgrades() {
   if (!document.querySelector(".floor-grid")) return;
+  renderFloor();
+  if (isSandbox()) showSandbox();
   enhanceProducts();
   setupFloor();
   setupDesk();

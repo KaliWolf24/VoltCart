@@ -34,5 +34,5 @@ export function readWaitlist() {
 
 export function track(event, detail = {}) {
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event, demo: true, ...detail });
+  window.dataLayer.push({ event, ...detail });
 }

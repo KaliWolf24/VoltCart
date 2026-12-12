@@ -42,7 +42,7 @@ function bindForm(form) {
 
     if (honeypot && honeypot.value.trim()) {
       form.reset();
-      setNote(note, "You're on the line. This preview keeps the address in the browser only.", "ok");
+      setNote(note, "You're on the line. This page keeps the address in the browser only.", "ok");
       return;
     }
 
