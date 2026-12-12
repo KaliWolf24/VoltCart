@@ -785,5 +785,576 @@
     "variants": [
       { "id": "green", "name": "Green", "inStock": true }
     ]
+  },
+{
+    "id": "geo-lamp",
+    "name": "Geometric Metal Table Lamp",
+    "price": 44,
+    "cost": 33.37,
+    "category": "Light",
+    "trend": 15,
+    "description": "Black metal table lamp, 16 inches tall, with a clover-shaped base and an 8.65 inch shade. The cord has an inline switch. The bulb is not included. It takes an E26 bulb on a 120V US plug.",
+    "image": "products/geo-lamp.png",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 6.95,
+    "lead": "8–14",
+    "collections": [
+      "desk"
+    ],
+    "specs": [
+      "16 inches tall",
+      "Black metal clover base",
+      "8.65 inch shade",
+      "Inline cord switch",
+      "Bulb not included",
+      "E26 bulb, 120V US plug"
+    ],
+    "variants": [
+      {
+        "id": "black",
+        "name": "Black",
+        "inStock": true
+      }
+    ]
+  },
+  {
+    "id": "home-sign",
+    "name": "HOME Metal Wall Sign",
+    "price": 12,
+    "cost": 10.25,
+    "category": "Decor",
+    "trend": 15,
+    "description": "Metal wall sign that spells HOME. It is light, about 86 grams.",
+    "image": "products/home-sign.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.95,
+    "lead": "8–14",
+    "collections": [
+      "stocking"
+    ],
+    "specs": [
+      "Metal HOME lettering",
+      "About 86 grams"
+    ],
+    "variants": [
+      {
+        "id": "as-pictured",
+        "name": "As pictured",
+        "inStock": true
+      }
+    ]
+  },
+  {
+    "id": "cowboy-sign",
+    "name": "Metal Cowboy Hat Wall Art",
+    "price": 12,
+    "cost": 10.25,
+    "category": "Decor",
+    "trend": 15,
+    "description": "Distressed metal wall art shaped like a cowboy hat, in a vintage western style.",
+    "image": "products/cowboy-sign.png",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.95,
+    "lead": "8–14",
+    "collections": [
+      "stocking"
+    ],
+    "specs": [
+      "Distressed metal",
+      "Vintage western style"
+    ],
+    "variants": [
+      {
+        "id": "wrought-iron",
+        "name": "Wrought iron",
+        "inStock": true
+      }
+    ]
+  },
+  {
+    "id": "prop-vase",
+    "name": "Brass & Glass Propagation Vase Set",
+    "price": 35,
+    "cost": 27.36,
+    "category": "Decor",
+    "trend": 15,
+    "description": "Brass stand with three glass vases, about 5.75 inches tall and 6.75 inches wide, for growing plant cuttings in water. The vases are glass. Handle them with care.",
+    "image": "products/prop-vase.webp",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 6.95,
+    "lead": "8–14",
+    "collections": [
+      "desk"
+    ],
+    "specs": [
+      "Brass stand with 3 glass vases",
+      "About 5.75 inches tall and 6.75 inches wide",
+      "For plant cuttings in water",
+      "Glass, handle with care"
+    ],
+    "variants": [
+      {
+        "id": "brass",
+        "name": "Brass",
+        "inStock": true
+      }
+    ]
+  },
+  {
+    "id": "usbc-hub",
+    "name": "USB-C Multiport Hub",
+    "price": 8,
+    "cost": 7.44,
+    "category": "Desk",
+    "trend": 15,
+    "description": "Aluminum USB-C hub with USB 3.0 ports up to 5 Gbps, HDMI up to 4K at 30 Hz, SD and TF card slots, and pass-through charging. It is made for laptops that have two USB-C ports side by side. Check the port layout on your laptop.",
+    "image": "products/usbc-hub.png",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.25,
+    "lead": "8–14",
+    "collections": [
+      "desk",
+      "stocking"
+    ],
+    "specs": [
+      "Aluminum",
+      "USB 3.0 up to 5 Gbps",
+      "4K 30 Hz HDMI",
+      "SD and TF card slots",
+      "Pass-through charging",
+      "For laptops with two side-by-side USB-C ports"
+    ],
+    "variants": [
+      {
+        "id": "black",
+        "name": "Black, 4-in-1",
+        "inStock": true
+      }
+    ]
+  },
+  {
+    "id": "card-reader",
+    "name": "USB SD Card Reader",
+    "price": 22,
+    "cost": 16.54,
+    "category": "Desk",
+    "trend": 15,
+    "description": "USB 2.0 card reader, up to 480 Mb/s, for SD and MMC cards, with an LED indicator. Plug and play. A memory card is not included.",
+    "image": "products/card-reader.png",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.25,
+    "lead": "8–14",
+    "collections": [
+      "desk"
+    ],
+    "specs": [
+      "USB 2.0 up to 480 Mb/s",
+      "SD and MMC",
+      "LED indicator",
+      "Memory card not included"
+    ],
+    "variants": [
+      {
+        "id": "blue",
+        "name": "Blue",
+        "inStock": true
+      }
+    ]
+  },
+  {
+    "id": "lap-desk",
+    "name": "Foldable Lap Desk for Bed",
+    "price": 30,
+    "cost": 24.09,
+    "category": "Desk",
+    "trend": 15,
+    "description": "Wood lap desk with folding legs and a cup groove, 23.8 by 15.8 inches.",
+    "image": "products/lap-desk.webp",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 7.95,
+    "lead": "8–14",
+    "collections": [
+      "desk"
+    ],
+    "specs": [
+      "Wood",
+      "Folding legs",
+      "Cup groove",
+      "23.8 by 15.8 inches"
+    ],
+    "variants": [
+      {
+        "id": "grayish-white",
+        "name": "Grayish white",
+        "inStock": true
+      }
+    ]
+  },
+  {
+    "id": "glasses-straps",
+    "name": "Sport Glasses Straps, 4-Pack",
+    "price": 8,
+    "cost": 7.21,
+    "category": "Wear",
+    "trend": 15,
+    "description": "Four elastic glasses straps in black, red, and blue, made of nylon and spandex.",
+    "image": "products/glasses-straps.png",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 3.95,
+    "lead": "8–14",
+    "collections": [
+      "travel",
+      "stocking"
+    ],
+    "specs": [
+      "Elastic nylon and spandex",
+      "Black, red, and blue",
+      "4 per pack"
+    ],
+    "variants": [
+      {
+        "id": "4-pack",
+        "name": "4-pack",
+        "inStock": true
+      }
+    ]
+  },
+  {
+    "id": "robot-hand",
+    "name": "Mechanical Hand Controller Stand",
+    "price": 19,
+    "cost": 14.8,
+    "category": "Gaming",
+    "trend": 15,
+    "description": "A robot-hand sculpture that holds a game controller, headphones, or a phone. Desk decor with a mechanical look.",
+    "image": "products/robot-hand.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.95,
+    "lead": "8–14",
+    "collections": [
+      "desk"
+    ],
+    "specs": [
+      "Holds a controller, headphones, or a phone",
+      "Mechanical hand sculpture"
+    ],
+    "variants": [
+      {
+        "id": "retro",
+        "name": "Retro colors",
+        "inStock": true
+      }
+    ]
+  },
+  {
+    "id": "mobile-pad",
+    "name": "Bluetooth Mobile Gamepad",
+    "price": 15,
+    "cost": 12.57,
+    "category": "Gaming",
+    "trend": 15,
+    "description": "Bluetooth gamepad for phones, tablets, and a PC, with about a 10 meter range. It has a built-in 400 mAh rechargeable battery. Which games work depends on the app.",
+    "image": "products/mobile-pad.webp",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.95,
+    "lead": "8–14",
+    "collections": [
+      "travel"
+    ],
+    "specs": [
+      "Bluetooth",
+      "Phones, tablets, and PC",
+      "About 10 meter range",
+      "400 mAh built-in battery",
+      "Game support varies by app"
+    ],
+    "variants": [
+      {
+        "id": "default",
+        "name": "Standard",
+        "inStock": true
+      }
+    ]
+  },
+  {
+    "id": "lit-mirror",
+    "name": "10X Lighted Travel Makeup Mirror",
+    "price": 38,
+    "cost": 28.4,
+    "category": "Beauty",
+    "trend": 15,
+    "description": "Folding travel mirror with a 1X side and a 10X side, three light colors, and touch controls. USB rechargeable, with a built-in battery.",
+    "image": "products/lit-mirror.webp",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 5.95,
+    "lead": "8–14",
+    "collections": [
+      "travel"
+    ],
+    "specs": [
+      "1X and 10X sides",
+      "3 light colors",
+      "Touch control",
+      "USB rechargeable",
+      "Built-in battery",
+      "Folding stand"
+    ],
+    "variants": [
+      {
+        "id": "white",
+        "name": "White",
+        "inStock": true
+      }
+    ]
+  },
+  {
+    "id": "pelican-mirror",
+    "name": "Pelican Compact Mirror",
+    "price": 17,
+    "cost": 13.19,
+    "category": "Beauty",
+    "trend": 15,
+    "description": "Silver-tone metal compact, 2.75 by 3 inches, with a flying pelican design and two mirrors inside.",
+    "image": "products/pelican-mirror.webp",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 3.95,
+    "lead": "8–14",
+    "collections": [
+      "travel",
+      "stocking"
+    ],
+    "specs": [
+      "2.75 by 3 inches",
+      "Silver-tone metal",
+      "Flying pelican design",
+      "Two mirrors inside"
+    ],
+    "variants": [
+      {
+        "id": "default",
+        "name": "Standard",
+        "inStock": true
+      }
+    ]
+  },
+  {
+    "id": "manicure-kit",
+    "name": "Manicure Kit with Travel Case",
+    "price": 31,
+    "cost": 22.99,
+    "category": "Beauty",
+    "trend": 15,
+    "description": "Stainless steel nail and cuticle tools in a protective travel case.",
+    "image": "products/manicure-kit.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.95,
+    "lead": "8–14",
+    "collections": [
+      "travel"
+    ],
+    "specs": [
+      "Stainless steel nail and cuticle tools",
+      "Protective travel case"
+    ],
+    "variants": [
+      {
+        "id": "beige",
+        "name": "Beige",
+        "inStock": true
+      }
+    ]
+  },
+  {
+    "id": "solar-lantern",
+    "name": "Solar Camping Lantern",
+    "price": 26,
+    "cost": 19.47,
+    "category": "Outdoors",
+    "trend": 15,
+    "description": "Camping lantern with an LED and a COB light, about 250 lumens. It charges by solar or USB and weighs about 120 grams. It has a built-in battery and runs about 2 to 4 hours per charge.",
+    "image": "products/solar-lantern.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.95,
+    "lead": "8–14",
+    "collections": [
+      "travel"
+    ],
+    "specs": [
+      "LED and COB light",
+      "About 250 lumens",
+      "Solar or USB charging",
+      "About 120 grams",
+      "Built-in battery",
+      "About 2 to 4 hours per charge"
+    ],
+    "variants": [
+      {
+        "id": "rose-gold",
+        "name": "Rose gold",
+        "inStock": true
+      }
+    ]
+  },
+  {
+    "id": "led-lantern",
+    "name": "60-LED Rechargeable Lantern",
+    "price": 14,
+    "cost": 11.89,
+    "category": "Outdoors",
+    "trend": 15,
+    "description": "Lantern with 60 LEDs and five modes, including SOS. It charges by solar or USB. Runtime is about 6 to 24 hours depending on the mode. It has a built-in battery.",
+    "image": "products/led-lantern.png",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.95,
+    "lead": "8–14",
+    "collections": [
+      "travel",
+      "stocking"
+    ],
+    "specs": [
+      "60 LEDs",
+      "5 modes, including SOS",
+      "Solar and USB charging",
+      "About 6 to 24 hours depending on the mode",
+      "Built-in battery"
+    ],
+    "variants": [
+      {
+        "id": "white",
+        "name": "White",
+        "inStock": true
+      }
+    ]
+  },
+  {
+    "id": "hike-pack",
+    "name": "40L Hiking Backpack",
+    "price": 17,
+    "cost": 14.87,
+    "category": "Outdoors",
+    "trend": 15,
+    "description": "40 liter hiking backpack in black, with padded straps, a shoe compartment, and a pocket for a hydration bladder.",
+    "image": "products/hike-pack.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 6.95,
+    "lead": "8–14",
+    "collections": [
+      "travel"
+    ],
+    "specs": [
+      "40 liters",
+      "Padded straps",
+      "Shoe compartment",
+      "Hydration bladder pocket",
+      "Black"
+    ],
+    "variants": [
+      {
+        "id": "black",
+        "name": "Black",
+        "inStock": true
+      }
+    ]
+  },
+  {
+    "id": "leash-rack",
+    "name": "Dog Leash Wall Rack",
+    "price": 12,
+    "cost": 10.25,
+    "category": "Pet",
+    "trend": 15,
+    "description": "Iron wall rack shaped like a branch, with hooks for dog leashes. Mounting hardware is included. It ships only to the continental United States, not Hawaii, Alaska, Puerto Rico, or military addresses.",
+    "image": "products/leash-rack.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 4.95,
+    "lead": "8–14",
+    "collections": [
+      "stocking"
+    ],
+    "specs": [
+      "Iron branch design with hooks",
+      "Mounting hardware included",
+      "Ships only to the continental United States",
+      "Not Hawaii, Alaska, Puerto Rico, or military addresses"
+    ],
+    "variants": [
+      {
+        "id": "as-pictured",
+        "name": "As pictured",
+        "inStock": true
+      }
+    ]
+  },
+  {
+    "id": "litter-mat",
+    "name": "Double-Layer Litter Mat",
+    "price": 33,
+    "cost": 25.55,
+    "category": "Pet",
+    "trend": 15,
+    "description": "Grey double-layer litter mat. The honeycomb top traps litter and the base is waterproof. Washable EVA.",
+    "image": "products/litter-mat.png",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 6.95,
+    "lead": "8–14",
+    "collections": [],
+    "specs": [
+      "Honeycomb top traps litter",
+      "Waterproof base",
+      "Washable EVA",
+      "Grey"
+    ],
+    "variants": [
+      {
+        "id": "grey",
+        "name": "Grey",
+        "inStock": true
+      }
+    ]
+  },
+  {
+    "id": "catface-mat",
+    "name": "Cat-Face Litter Mat",
+    "price": 20,
+    "cost": 16.32,
+    "category": "Pet",
+    "trend": 15,
+    "description": "Cat-face shaped litter mat with two layers. It is washable.",
+    "image": "products/catface-mat.jpg",
+    "art": "ink",
+    "inStock": true,
+    "shipping": 5.95,
+    "lead": "8–14",
+    "collections": [],
+    "specs": [
+      "Cat-face shape",
+      "Double layer",
+      "Washable"
+    ],
+    "variants": [
+      {
+        "id": "as-pictured",
+        "name": "As pictured",
+        "inStock": true
+      }
+    ]
   }
 ]

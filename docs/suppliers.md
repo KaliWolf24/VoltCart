@@ -45,3 +45,25 @@ The Mini Tracker Tag photo supplied with the listing advertised Apple Find My. T
 | Self-Rolling Cat Ball | CJCT325352601AZ (Green) | $12.90 | $0 | https://cjdropshipping.com/product/interactive-cat-toy-ball-with-rope-usb-rechargeable-automatic-moving-cat-toy-for-indoor-cats-p-2109925791917985794.html |
 
 Supplier orders that need a phone number use (971) 447-7008. The store does not ask the buyer for a phone number at checkout.
+
+| Geometric Metal Table Lamp | CJJT239983301AZ (Black) | $33.37 | $0 | https://cjdropshipping.com/product/16--traci-black-geometric-metal-table-lamp-p-1932999172585160705.html |
+| HOME Metal Wall Sign | CJJT253938101AZ | $10.25 | $0 | https://cjdropshipping.com/product/metal-wall-decor-home-letter-wall-sign-unique-design-for-bedroom-decorgifts-p-1970418934655787010.html |
+| Metal Cowboy Hat Wall Art | CJZS276577401AZ (Wrought iron) | $10.25 | $0 | https://cjdropshipping.com/product/distressed-metal-cowboy-hat-wall-decor---vintage-western-wall-art-p-2026141642462498818.html |
+| Brass & Glass Propagation Vase Set | CJYL28377660001 (Brass) | $27.36 | $0 | https://cjdropshipping.com/product/brass-and-glass-plant-propagation-vase-set-p-2044693351685844993.html |
+| USB-C Multiport Hub | CJYD242209702BY (4-in-1 Black) | $7.44 | $0 | https://cjdropshipping.com/product/multiport-usb-c-hub-type-c-to-usb-3.0-4k-adapter-for-macbook-pro--air-usa-p-1941432676341948417.html |
+| USB SD Card Reader | CJJT254127301AZ (Blue) | $16.54 | $0 | https://cjdropshipping.com/product/memory-card-reader-usb-2.0-480mbps-high-speed-card-reader-adapter-for-sd-card-p-1971097186590187522.html |
+| Foldable Lap Desk for Bed | CJJT247443501AZ (Grayish white) | $24.09 | $0 | https://cjdropshipping.com/product/laptop-stand-for-bed-portable-lap-desk-p-1962352092965548034.html |
+| Sport Glasses Straps, 4-Pack | CJJT242183501AZ (4 pc) | $7.21 | $0 | https://cjdropshipping.com/product/4-pack-sports-sunglasses-neck-cord-strap-eyeglass-glasses-string-lanyard-holder-p-1941406867620331521.html |
+| Mechanical Hand Controller Stand | CJYX290418901AZ (Retro colors) | $14.80 | $0 | https://cjdropshipping.com/product/creative-mechanical-hand-staue-gaming-controller-holder-stand-headphone-holder-necklace-holder-robot-hand-sculpture-hand-crafts-realistic-hand-decor-modern-home-decor-gaming-room-decor-silver-p-2059153405504704513.html |
+| Bluetooth Mobile Gamepad | CJSP37690050001 | $12.57 | $0 | https://cjdropshipping.com/product/wireless-bluetooth-mobile-controller-gamepad-for-ios-android-tablet-smart-phone-p-2127729223449088002.html |
+| 10X Lighted Travel Makeup Mirror | CJMI31741130001 (White) | $28.40 | $0 | https://cjdropshipping.com/product/10x-magnifying-lighted-makeup-mirror-double-sided-travel-makeup-mirror-with-3-light-colors-touch-screen-usb-rechargeable-gpct5207-p-2100520669317677057.html |
+| Pelican Compact Mirror | CJDP31535970001 | $13.19 | $0 | https://cjdropshipping.com/product/pelicans-flying-compact-mirror-decorative-travel-makeup-mirror-for-women-girls-gifts-pocket-makeup-mirror-folding-handheld-p-2098254381958680577.html |
+| Manicure Kit with Travel Case | CJMJ357836001AZ (Beige) | $22.99 | $0 | https://cjdropshipping.com/product/mens-nail-clipper-and-manicure-kit-with-protective-travel-case-multi-piece-stainless-steel-grooming-set-with-professional-nail-care-tools-for-fingernails-toenails-cuticle-trimming-and-personal-gr-p-2118450380480647169.html |
+| Solar Camping Lantern | CJLY253298901AZ (Rose gold) | $19.47 | $0 | https://cjdropshipping.com/product/solar-portable-camping-lantern-tent-lantern-rechargeable-hiking-lantern-p-1968231663409741826.html |
+| 60-LED Rechargeable Lantern | CJSN243610701AZ (White) | $11.89 | $0 | https://cjdropshipping.com/product/rechargeable-60-led-outdoor-camping-tent-light-usb-solar-lantern-hiking-lamp-p-1947235604666933250.html |
+| 40L Hiking Backpack | CJNS31475130001 (Black) | $14.87 | $0 | https://cjdropshipping.com/product/40l-men-women-travel-backpack-rucksack-camping-laptop-hiking-school-book-bag-usa-p-2097537187746258945.html |
+| Dog Leash Wall Rack | CJJT253601201AZ | $10.25 | $0 | https://cjdropshipping.com/product/1pc-iron-crafts-dog-lead-leash-wall-hanging-holder-rack-with-hooks-for-dog-leash-p-1969274413811253249.html |
+| Double-Layer Litter Mat | CJPM300595201AZ (Grey) | $25.55 | $0 | https://cjdropshipping.com/product/cat-litter-mat-double-layer-waterproof-urine-proof-trapping-mat-1-pack-p-2080714942724071426.html |
+| Cat-Face Litter Mat | CJPC37102340001 | $16.32 | $0 | https://cjdropshipping.com/product/cat-head-cat-litter-mat-waterproof-kitty-litter-trapping-mat-double-layer-mat-easy-to-clean-dark-gray-p-2122678620389806082.html |
+
+The Adjustable Bamboo Laptop Table (CJCP29914530001) was not added. The listed image returned 404, and the supplier page asked for a human check, so no product photo could be saved.
