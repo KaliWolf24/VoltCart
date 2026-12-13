@@ -334,6 +334,7 @@ const staticPages = [
   ["/about.html", "yearly", "0.5"],
   ["/help.html", "yearly", "0.5"],
   ["/custom.html", "monthly", "0.6"],
+  ["/services.html", "monthly", "0.6"],
   ...categories.map((category) => [`/c/${slug(category)}.html`, "weekly", "0.6"]),
   ...groups.map(([id]) => [`/g/${id}.html`, "weekly", "0.6"]),
 ];

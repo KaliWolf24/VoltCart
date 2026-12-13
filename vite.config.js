@@ -30,6 +30,7 @@ export default defineConfig({
         about: resolve("about.html"),
         help: resolve("help.html"),
         custom: resolve("custom.html"),
+        services: resolve("services.html"),
         ...productPages,
         ...catalogPages,
       },

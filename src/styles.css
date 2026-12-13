@@ -1390,6 +1390,11 @@ section {
 }
 .print-can h2 { margin: 0 0 8px; font-size: 1.6rem; }
 .print-can ul { margin: 8px 0 10px; padding-left: 1.2rem; display: grid; gap: 8px; }
+.print-row { display: flex; flex-wrap: wrap; gap: 16px; }
+.service-cards { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 12px; }
+.service-cards li { border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; }
+.service-cards h3 { margin: 0 0 6px; font-size: 1.25rem; }
+.service-cards p { margin: 0; }
 .print-card {
   display: grid;
   justify-items: start;

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google-site-verification" content="V4rc7y6ucjspxinvnm9-tlhssmsJvUObcBPPnvQndJg" />
+    <title>Custom services — Voltcart</title>
+    <meta name="description" content="Request a paid custom website, app, software, book, or music from Katie. She replies with a price and a timeline before work starts." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://kaliwolf24.github.io/VoltCart/services.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Voltcart" />
+    <meta property="og:title" content="Custom services — Voltcart" />
+    <meta property="og:description" content="Paid, made-to-order websites, apps, software, books, and music. The price and timeline come back before work starts." />
+    <meta property="og:url" content="https://kaliwolf24.github.io/VoltCart/services.html" />
+    <meta property="og:image" content="https://kaliwolf24.github.io/VoltCart/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Custom services — Voltcart" />
+    <meta name="twitter:description" content="Paid, made-to-order websites, apps, software, books, and music. The price and timeline come back before work starts." />
+    <meta name="twitter:image" content="https://kaliwolf24.github.io/VoltCart/og.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="rail" aria-hidden="true"></div>
+    <header class="nav-wrap">
+      <div class="wrap nav">
+        <a class="brand" href="/">Voltcart</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/#floor">Shop</a>
+          <a href="/custom.html">Custom</a>
+          <a href="/services.html" aria-current="page">Services</a>
+        </nav>
+        <button class="icon-btn" id="theme-toggle" type="button">Light</button>
+      </div>
+    </header>
+    <main class="page-narrow" id="main">
+      <p class="eyebrow">Services</p>
+      <h1>Custom services</h1>
+      <div class="print-mark" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <rect x="22" y="28" width="52" height="64" rx="4" />
+          <rect x="46" y="18" width="52" height="64" rx="4" />
+          <path d="M58 78h28" />
+        </svg>
+      </div>
+      <p>These are paid, made-to-order projects by Katie herself. She replies with a price and a timeline before any work starts. This page does not list prices.</p>
+      <h2>What she can make</h2>
+      <ul class="service-cards">
+        <li>
+          <h3>Websites</h3>
+          <p>Pages and the files that open them in a browser, built for the project you describe.</p>
+        </li>
+        <li>
+          <h3>Apps</h3>
+          <p>A small app for a phone or the web, with the scope set in her reply.</p>
+        </li>
+        <li>
+          <h3>Software</h3>
+          <p>A program or tool written for one job you need done.</p>
+        </li>
+        <li>
+          <h3>Books</h3>
+          <p>Writing and design for a book, delivered as files.</p>
+        </li>
+        <li>
+          <h3>Beats and samples</h3>
+          <p>Original beats and music samples, delivered as audio files.</p>
+        </li>
+      </ul>
+      <h2>How a request works</h2>
+      <ol class="print-steps">
+        <li>Describe the project.</li>
+        <li>Katie replies with a price and a timeline. The time depends on the project. A date on this form is not a promised delivery.</li>
+        <li>You pay through a PayPal payment request — PayPal, Venmo, or a card — before work starts.</li>
+        <li>She delivers the files or the project.</li>
+      </ol>
+      <form id="service-form" class="stack-form">
+        <label for="service-name">Your name</label>
+        <input id="service-name" name="name" type="text" required maxlength="80" autocomplete="name" />
+
+        <label for="service-email">Email</label>
+        <input id="service-email" name="email" type="email" maxlength="120" autocomplete="email" aria-describedby="service-contact-note" />
+        <label for="service-phone">Phone</label>
+        <input id="service-phone" name="phone" type="tel" maxlength="20" autocomplete="tel" aria-describedby="service-contact-note" />
+        <p class="fine" id="service-contact-note">Enter an email, a phone number, or both.</p>
+
+        <label for="service-type">Service</label>
+        <select id="service-type" name="service" required>
+          <option value="">Choose a service</option>
+          <option value="website">Website</option>
+          <option value="app">App</option>
+          <option value="software">Software</option>
+          <option value="book">Book</option>
+          <option value="beats">Beats / Music samples</option>
+          <option value="other">Other</option>
+        </select>
+
+        <label for="service-description">Project</label>
+        <textarea id="service-description" name="description" required maxlength="2000"></textarea>
+
+        <label for="service-budget">Budget, optional</label>
+        <select id="service-budget" name="budget">
+          <option value="">No budget given</option>
+          <option value="under-15">Under $15</option>
+          <option value="15-30">$15–30</option>
+          <option value="30-60">$30–60</option>
+          <option value="60-plus">$60+</option>
+        </select>
+        <p class="fine">This is what you hope to spend. It is not a price for the work.</p>
+
+        <label for="service-deadline">Deadline, optional</label>
+        <input id="service-deadline" name="deadline" type="date" aria-describedby="service-deadline-note" />
+        <p class="fine" id="service-deadline-note">A date here does not reserve the work or promise delivery.</p>
+
+        <label for="service-reference">Links or reference, optional</label>
+        <input id="service-reference" name="reference" type="url" inputmode="url" maxlength="400" aria-describedby="service-reference-note" />
+        <p class="fine" id="service-reference-note">Photos and files can be attached in the email after it opens.</p>
+
+        <button class="btn" type="submit">Email this request</button>
+      </form>
+      <p id="service-status" class="fine" role="status"></p>
+      <div class="sheet-actions">
+        <button class="btn btn-ghost" id="service-copy" type="button">Copy my answers</button>
+        <a class="btn btn-ghost" id="service-text" href="sms:+19714477008">Text instead</a>
+      </div>
+      <pre id="service-preview" class="print-preview" hidden></pre>
+      <p><a href="/custom.html">Custom 3D prints</a> · <a href="/">Back to the floor</a> · <a href="/contact.html">Contact</a></p>
+    </main>
+    <script type="module" src="/src/theme.js"></script>
+    <script type="module" src="/src/services-quote.js"></script>
+  </body>
+</html>
