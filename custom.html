@@ -46,6 +46,17 @@
           <path d="M60 18 78 38H42Z" />
         </svg>
       </div>
+      <section class="print-can" aria-labelledby="printers-heading">
+        <h2 id="printers-heading">What I can make</h2>
+        <p>Printed by me, Katie, on my own Bambu Lab A2L Combo and Bambu Lab A1 mini.</p>
+        <ul>
+          <li>Large prints up to 330 × 320 × 325 mm (about 13 × 12.6 × 12.8 in) in one piece on the A2L.</li>
+          <li>Multicolor prints, up to 4 colors in one print (AMS lite).</li>
+          <li>Materials: PLA, PETG, and TPU (flexible).</li>
+          <li>The A1 mini handles small, detailed pieces, up to 180 × 180 × 180 mm (about a 7 in cube).</li>
+          <li>Bigger items can be printed in parts and assembled.</li>
+        </ul>
+      </section>
       <h2>How a request works</h2>
       <ol class="print-steps">
         <li>Send this request by email or text.</li>
@@ -62,13 +73,14 @@
         <input id="print-reference" name="reference" type="url" inputmode="url" maxlength="400" aria-describedby="print-reference-note" />
         <p class="fine" id="print-reference-note">Photos and files can be attached in the email after it opens.</p>
 
-        <fieldset class="choice-set">
+        <fieldset class="choice-set" aria-describedby="print-size-note">
           <legend>Size</legend>
           <label><input type="radio" name="size" value="small" required /> Small, under 5 cm</label>
           <label><input type="radio" name="size" value="medium" /> Medium, 5–15 cm</label>
           <label><input type="radio" name="size" value="large" /> Large, 15–25 cm</label>
           <label><input type="radio" name="size" value="unsure" /> Not sure</label>
         </fieldset>
+        <p class="fine" id="print-size-note">The largest single piece is 330 × 320 × 325 mm (about 13 × 12.6 × 12.8 in). Anything bigger can be printed in parts and assembled.</p>
         <label for="print-dimensions">Exact dimensions, optional</label>
         <input id="print-dimensions" name="dimensions" type="text" maxlength="120" />
 

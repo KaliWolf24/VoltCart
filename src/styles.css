@@ -1382,6 +1382,14 @@ section {
 .print-mark svg, .print-card svg { fill: none; stroke: currentColor; stroke-width: 4; }
 .print-mark { color: var(--lime); margin: 8px 0 18px; }
 .print-steps { margin: 0 0 12px; padding-left: 1.2rem; display: grid; gap: 8px; }
+.print-can {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px 18px 8px;
+  margin: 8px 0 22px;
+}
+.print-can h2 { margin: 0 0 8px; font-size: 1.6rem; }
+.print-can ul { margin: 8px 0 10px; padding-left: 1.2rem; display: grid; gap: 8px; }
 .print-card {
   display: grid;
   justify-items: start;
