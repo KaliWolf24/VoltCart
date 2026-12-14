@@ -1789,5 +1789,603 @@
           "inStock": true
         }
       ]
+    },
+  {
+      "id": "seam-pad",
+      "name": "Seam Pad",
+      "price": 249,
+      "cost": 169.99,
+      "category": "Tablet",
+      "trend": 30,
+      "description": "8.68-inch tablet with a 120 Hz screen, 4 GB of memory, and 128 GB of storage. Android 16. 4G LTE on T-Mobile and AT&T bands 2, 4 and 66; coverage may vary in rural areas. A US plug charger is included for US orders. Ships from overseas. About 3 to 5 weeks, not a promised date.",
+      "image": "products/seam-pad.jpg",
+      "shipping": 7.95,
+      "lead": "21–35",
+      "collections": [],
+      "specs": [
+        "HEADWOLF FPad 6SE",
+        "8.68-inch 120 Hz screen",
+        "Helio G100",
+        "4 GB memory",
+        "128 GB storage",
+        "Android 16",
+        "LTE bands 1, 2, 3, 4, 5, 7, 8, 18, 19, 20, 26, 28, and 66",
+        "4G LTE on T-Mobile and AT&T bands 2, 4 and 66; coverage may vary in rural areas.",
+        "US plug charger for US orders",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "gray",
+          "name": "Gray",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true
+    },
+    {
+      "id": "canvas-pad",
+      "name": "Canvas Pad",
+      "price": 328,
+      "cost": 219.99,
+      "category": "Tablet",
+      "trend": 28,
+      "description": "12-inch tablet with a 2K screen, 8 GB of memory, and 128 GB of storage. Android 16. 4G LTE on T-Mobile and AT&T bands 2, 4 and 66; coverage may vary in rural areas. A US plug charger is included for US orders. Ships from overseas. About 3 to 5 weeks, not a promised date.",
+      "image": "products/canvas-pad.jpg",
+      "shipping": 7.95,
+      "lead": "21–35",
+      "collections": [],
+      "specs": [
+        "DOOGEE Tab G6 Pro",
+        "12-inch 2K screen",
+        "Helio G100",
+        "8 GB memory",
+        "128 GB storage",
+        "Android 16",
+        "LTE bands 1, 2, 3, 4, 5, 7, 8, 18, 19, 20, 25, 26, 28, and 66",
+        "4G LTE on T-Mobile and AT&T bands 2, 4 and 66; coverage may vary in rural areas.",
+        "US plug charger for US orders",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "default",
+          "name": "Standard",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true
+    },
+    {
+      "id": "broad-pad",
+      "name": "Broad Pad",
+      "price": 388,
+      "cost": 259.99,
+      "category": "Tablet",
+      "trend": 26,
+      "description": "13.4-inch tablet with 6 GB of memory and 256 GB of storage. Android 16. 4G LTE on T-Mobile and AT&T bands 2, 4 and 66; coverage may vary in rural areas. A US plug charger is included for US orders. Ships from overseas. About 3 to 5 weeks, not a promised date.",
+      "image": "products/broad-pad.png",
+      "shipping": 7.95,
+      "lead": "21–35",
+      "collections": [],
+      "specs": [
+        "DOOGEE Tab G6 MAX",
+        "13.4-inch screen",
+        "UNISOC T7300",
+        "6 GB memory",
+        "256 GB storage",
+        "Android 16",
+        "LTE bands 1, 2, 3, 4, 5, 7, 8, 18, 19, 20, 25, 26, 28, and 66",
+        "4G LTE on T-Mobile and AT&T bands 2, 4 and 66; coverage may vary in rural areas.",
+        "US plug charger for US orders",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "default",
+          "name": "Standard",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true
+    },
+    {
+      "id": "day-pad",
+      "name": "Day Pad",
+      "price": 435,
+      "cost": 288.49,
+      "category": "Tablet",
+      "trend": 24,
+      "description": "13-inch tablet with 8 GB of memory, 256 GB of storage, and an 11000 mAh battery. Android 15. Works on most US GSM carriers like T-Mobile and AT&T. A US plug charger is included for US orders. Ships from overseas. About 3 to 5 weeks, not a promised date.",
+      "image": "products/day-pad.jpg",
+      "shipping": 7.95,
+      "lead": "21–35",
+      "collections": [],
+      "specs": [
+        "DOOGEE Tab E3 Pro",
+        "13-inch screen",
+        "Helio G100",
+        "8 GB memory",
+        "256 GB storage",
+        "11000 mAh battery",
+        "Android 15",
+        "LTE bands 1, 2, 3, 4, 5, 7, 8, 12, 17, 18, 19, 20, 25, 26, 28, and 66",
+        "Works on most US GSM carriers like T-Mobile and AT&T.",
+        "US plug charger for US orders",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "default",
+          "name": "Standard",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true
+    },
+    {
+      "id": "link-pad",
+      "name": "Link Pad",
+      "price": 347,
+      "cost": 229.99,
+      "category": "Tablet",
+      "trend": 27,
+      "description": "11-inch 5G tablet with 8 GB of memory and 128 GB of storage. Android 15. Works on most US GSM carriers like T-Mobile and AT&T. A US plug charger is included for US orders. Ships from overseas. About 3 to 5 weeks, not a promised date.",
+      "image": "products/link-pad.jpg",
+      "shipping": 7.95,
+      "lead": "21–35",
+      "collections": [],
+      "specs": [
+        "Blackview ZENO 10",
+        "11-inch 90 Hz screen",
+        "UNISOC T8200",
+        "8 GB memory",
+        "128 GB storage",
+        "Android 15",
+        "5G and 4G LTE",
+        "LTE bands 1, 2, 3, 4, 5, 7, 8, 12, 17, 19, 20, 26, 28, and 66",
+        "Works on most US GSM carriers like T-Mobile and AT&T.",
+        "US plug charger for US orders",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "8-128",
+          "name": "8 GB / 128 GB",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true
+    },
+    {
+      "id": "silk-cable",
+      "name": "Silk Cable",
+      "price": 10,
+      "cost": 4.53,
+      "category": "Phone",
+      "description": "White silicone USB-C to USB-C cable, 1 meter, up to 100 watts. Ships from overseas. About 3 to 4 weeks, not a promised date.",
+      "image": "products/silk-cable.jpg",
+      "shipping": 3.95,
+      "lead": "21–31",
+      "collections": [
+        "travel"
+      ],
+      "specs": [
+        "USB-C to USB-C",
+        "1 meter",
+        "Up to 100 watts",
+        "White",
+        "Silicone",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "white-1m",
+          "name": "White, 1 meter",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true,
+      "trend": 12
+    },
+    {
+      "id": "bay-station",
+      "name": "Bay Station",
+      "price": 61,
+      "cost": 38.99,
+      "category": "Phone",
+      "description": "Desktop charger with five USB-C ports and three USB-A ports, up to 600 watts. US plug. Ships from overseas. About 4 to 6 weeks, not a promised date.",
+      "image": "products/bay-station.jpg",
+      "shipping": 4.95,
+      "lead": "28–42",
+      "collections": [
+        "desk"
+      ],
+      "specs": [
+        "Five USB-C ports",
+        "Three USB-A ports",
+        "Up to 600 watts",
+        "US plug",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "us",
+          "name": "US plug",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true,
+      "trend": 12
+    },
+    {
+      "id": "lane-block",
+      "name": "Lane Block",
+      "price": 32,
+      "cost": 19.99,
+      "category": "Phone",
+      "description": "Wall charger with one USB-A port and two USB-C ports, up to 65 watts. US plug. Ships from overseas. About 4 to 6 weeks, not a promised date.",
+      "image": "products/lane-block.jpg",
+      "shipping": 4.95,
+      "lead": "28–42",
+      "collections": [
+        "desk"
+      ],
+      "specs": [
+        "One USB-A port",
+        "Two USB-C ports",
+        "Up to 65 watts",
+        "US plug",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "us",
+          "name": "US plug",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true,
+      "trend": 12
+    },
+    {
+      "id": "quad-block",
+      "name": "Quad Block",
+      "price": 46,
+      "cost": 28.99,
+      "category": "Phone",
+      "description": "Wall charger with two USB-A ports and two USB-C ports, up to 67 watts. US plug. Ships from overseas. About 4 to 6 weeks, not a promised date.",
+      "image": "products/quad-block.jpg",
+      "shipping": 4.95,
+      "lead": "28–42",
+      "collections": [
+        "desk"
+      ],
+      "specs": [
+        "Two USB-A ports",
+        "Two USB-C ports",
+        "Up to 67 watts",
+        "US plug",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "us",
+          "name": "US plug",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true,
+      "trend": 12
+    },
+    {
+      "id": "pad-station",
+      "name": "Pad Station",
+      "price": 61,
+      "cost": 38.84,
+      "category": "Phone",
+      "description": "Desktop charger with two USB-A ports, three USB-C ports, and a wireless charging pad, up to 140 watts. US plug. Ships from overseas. About 7 to 8 weeks, not a promised date.",
+      "image": "products/pad-station.jpg",
+      "shipping": 4.95,
+      "lead": "49–60",
+      "collections": [
+        "desk"
+      ],
+      "specs": [
+        "Two USB-A ports",
+        "Three USB-C ports",
+        "Wireless charging pad",
+        "Up to 140 watts",
+        "US plug",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "us",
+          "name": "US plug",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true,
+      "trend": 12
+    },
+    {
+      "id": "slab-charge",
+      "name": "Slab Charge",
+      "price": 27,
+      "cost": 16.47,
+      "category": "Phone",
+      "description": "Flat wireless charging pad. Output is 15, 10, 7.5, or 5 watts. Black. Ships from overseas. About 4 to 6 weeks, not a promised date.",
+      "image": "products/slab-charge.jpg",
+      "shipping": 4.95,
+      "lead": "28–42",
+      "collections": [
+        "desk"
+      ],
+      "specs": [
+        "Flat pad",
+        "15, 10, 7.5, or 5 watts",
+        "Black",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "black",
+          "name": "Black",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true,
+      "trend": 12
+    },
+    {
+      "id": "tip-pen",
+      "name": "Tip Pen",
+      "price": 27,
+      "cost": 15.99,
+      "category": "Tablet",
+      "description": "Stylus with a replaceable tip. It charges by USB-C and holds on with a magnet. For most tablets. Ships from overseas. About 3 to 4 weeks, not a promised date.",
+      "image": "products/tip-pen.jpg",
+      "shipping": 3.95,
+      "lead": "21–31",
+      "collections": [
+        "desk"
+      ],
+      "specs": [
+        "Replaceable tip",
+        "USB-C charging",
+        "Magnetic",
+        "For most tablets",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "default",
+          "name": "Standard",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true,
+      "trend": 12
+    },
+    {
+      "id": "floor-arm",
+      "name": "Floor Arm",
+      "price": 73,
+      "cost": 52.49,
+      "category": "Tablet",
+      "description": "Floor stand with a metal base. The arm adjusts from about 55 to 100 cm and holds a phone or a tablet. Ships from overseas. About 4 to 5 weeks, not a promised date.",
+      "image": "products/floor-arm.jpg",
+      "shipping": 6.95,
+      "lead": "26–37",
+      "collections": [],
+      "specs": [
+        "Metal base",
+        "About 55 to 100 cm",
+        "Holds a phone or a tablet",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "default",
+          "name": "Standard",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true,
+      "trend": 12
+    },
+    {
+      "id": "tether-patch",
+      "name": "Tether Patch",
+      "price": 8,
+      "cost": 3.14,
+      "category": "Phone",
+      "description": "A small pad and a nylon strap that clip to a phone. Ships from overseas. About 3 to 4 weeks, not a promised date.",
+      "image": "products/tether-patch.jpg",
+      "shipping": 3.95,
+      "lead": "21–31",
+      "collections": [
+        "stocking"
+      ],
+      "specs": [
+        "Clip-on pad",
+        "Nylon strap",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "default",
+          "name": "Standard",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true,
+      "trend": 12
+    },
+    {
+      "id": "ring-stand",
+      "name": "Ring Stand",
+      "price": 21,
+      "cost": 11.79,
+      "category": "Phone",
+      "description": "Metal ring that sticks to a phone and folds out as a stand. Ships from overseas. About 7 to 8 weeks, not a promised date.",
+      "image": "products/ring-stand.jpg",
+      "shipping": 3.95,
+      "lead": "49–60",
+      "collections": [
+        "travel"
+      ],
+      "specs": [
+        "Metal ring",
+        "Folds into a stand",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "default",
+          "name": "Standard",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true,
+      "trend": 12
+    },
+    {
+      "id": "trail-lens",
+      "name": "Trail Lens",
+      "price": 42,
+      "cost": 26.09,
+      "category": "Phone",
+      "description": "Clip-on lens set with a 36x telephoto, a wide lens, a macro lens, and a fisheye, plus a small tripod. Ships from overseas. About 4 to 5 weeks, not a promised date.",
+      "image": "products/trail-lens.jpg",
+      "shipping": 4.95,
+      "lead": "26–37",
+      "collections": [
+        "travel"
+      ],
+      "specs": [
+        "36x telephoto",
+        "Wide, macro, and fisheye",
+        "Small tripod",
+        "Clips on a phone",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "kit",
+          "name": "Kit",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true,
+      "trend": 12
+    },
+    {
+      "id": "macro-scope",
+      "name": "Macro Scope",
+      "price": 44,
+      "cost": 27.99,
+      "category": "Phone",
+      "description": "Clip-on microscope, about 200x, with an LED and manual focus. Ships from overseas. About 3 to 4 weeks, not a promised date.",
+      "image": "products/macro-scope.jpg",
+      "shipping": 4.95,
+      "lead": "21–31",
+      "collections": [
+        "desk"
+      ],
+      "specs": [
+        "About 200x",
+        "LED",
+        "Manual focus",
+        "Clips on a phone",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "default",
+          "name": "Standard",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true,
+      "trend": 12
+    },
+    {
+      "id": "twin-block",
+      "name": "Twin Block",
+      "price": 18,
+      "cost": 5.98,
+      "category": "Phone",
+      "description": "Wall charger with two USB-C ports, up to 120 watts. US plug. Ships from overseas. About 2 to 5 weeks, not a promised date.",
+      "image": "products/twin-block.jpg",
+      "shipping": 4.95,
+      "lead": "14–35",
+      "collections": [
+        "desk"
+      ],
+      "specs": [
+        "Two USB-C ports",
+        "Up to 120 watts",
+        "US plug",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "us",
+          "name": "US plug",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true,
+      "trend": 12
+    },
+    {
+      "id": "bead-strap",
+      "name": "Bead Strap",
+      "price": 18,
+      "cost": 7.35,
+      "category": "Phone",
+      "description": "Beaded wrist strap for a phone. Ships from overseas. About 2 to 5 weeks, not a promised date.",
+      "image": "products/bead-strap.jpg",
+      "shipping": 3.95,
+      "lead": "14–35",
+      "collections": [
+        "stocking"
+      ],
+      "specs": [
+        "Wrist strap",
+        "Beads",
+        "For a phone",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "default",
+          "name": "Standard",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true,
+      "trend": 12
     }
 ]
