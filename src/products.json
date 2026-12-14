@@ -1356,5 +1356,212 @@
         "inStock": true
       }
     ]
-  }
+  },
+  {
+      "id": "braid-cable",
+      "name": "Braid Cable",
+      "price": 11,
+      "cost": 8.82,
+      "category": "Phone",
+      "trend": 20,
+      "description": "One braided USB-C to USB-C cable for phones and tablets that charge by USB-C. Black, in 3, 6, or 10 feet.",
+      "image": "products/braid-cable.png",
+      "art": "ink",
+      "inStock": true,
+      "shipping": 3.95,
+      "lead": "5–9",
+      "collections": [
+        "travel",
+        "stocking"
+      ],
+      "specs": [
+        "USB-C to USB-C",
+        "Braided",
+        "3, 6, or 10 feet",
+        "Black",
+        "One cable"
+      ],
+      "variants": [
+        {
+          "id": "3ft",
+          "name": "3 feet",
+          "inStock": true
+        },
+        {
+          "id": "6ft",
+          "name": "6 feet",
+          "inStock": true
+        },
+        {
+          "id": "10ft",
+          "name": "10 feet",
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "id": "bar-mount",
+      "name": "Bar Mount",
+      "price": 11,
+      "cost": 9.59,
+      "category": "Phone",
+      "trend": 18,
+      "description": "Aluminum clamp for a bike handlebar. It holds phones about 3.5 to 6.8 inches wide and fits bars about 22 to 32 mm across.",
+      "image": "products/bar-mount.png",
+      "art": "ink",
+      "inStock": true,
+      "shipping": 4.95,
+      "lead": "5–9",
+      "collections": [
+        "travel"
+      ],
+      "specs": [
+        "Aluminum",
+        "Phones about 3.5 to 6.8 inches",
+        "Handlebars about 22 to 32 mm",
+        "Clamp range about 55 to 100 mm"
+      ],
+      "variants": [
+        {
+          "id": "silver",
+          "name": "Silver",
+          "inStock": true
+        },
+        {
+          "id": "black",
+          "name": "Black",
+          "inStock": true
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "id": "glass-mount",
+      "name": "Glass Mount",
+      "price": 9,
+      "cost": 8.59,
+      "category": "Phone",
+      "trend": 17,
+      "description": "Suction mount for a windshield, with a vent clip in the box. It holds phones about 3.5 to 6.8 inches, and the arm turns.",
+      "image": "products/glass-mount.png",
+      "art": "ink",
+      "inStock": true,
+      "shipping": 4.95,
+      "lead": "5–9",
+      "collections": [
+        "travel"
+      ],
+      "specs": [
+        "Windshield suction cup",
+        "Vent clip included",
+        "Phones about 3.5 to 6.8 inches",
+        "Arm turns"
+      ],
+      "variants": [
+        {
+          "id": "black",
+          "name": "Black",
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "id": "dash-clip",
+      "name": "Dash Clip",
+      "price": 9,
+      "cost": 8.59,
+      "category": "Phone",
+      "trend": 16,
+      "description": "Clip that grips a dashboard. It holds phones with screens about 4 to 7 inches.",
+      "image": "products/dash-clip.png",
+      "art": "ink",
+      "inStock": true,
+      "shipping": 4.95,
+      "lead": "5–9",
+      "collections": [
+        "travel"
+      ],
+      "specs": [
+        "Dashboard clip",
+        "Phones about 4 to 7 inches",
+        "Black"
+      ],
+      "variants": [
+        {
+          "id": "black",
+          "name": "Black",
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "id": "reach-stick",
+      "name": "Reach Stick",
+      "price": 13,
+      "cost": 10.96,
+      "category": "Phone",
+      "trend": 19,
+      "description": "Selfie stick for most phones. It folds to about 8 inches, extends to about 28 inches, and stands as a small tripod. A wireless remote is included.",
+      "image": "products/reach-stick.png",
+      "art": "ink",
+      "inStock": true,
+      "shipping": 4.95,
+      "lead": "5–9",
+      "collections": [
+        "travel"
+      ],
+      "specs": [
+        "Folds to about 8 inches",
+        "Extends to about 28 inches",
+        "Small tripod feet",
+        "Wireless remote included",
+        "Works with most phones"
+      ],
+      "variants": [
+        {
+          "id": "black",
+          "name": "Black",
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "id": "key-stand",
+      "name": "Key Stand",
+      "price": 26,
+      "cost": 19.62,
+      "category": "Tablet",
+      "trend": 14,
+      "description": "80-key wired keyboard with a mini-USB plug, a folding stand that holds a tablet, and a carry bag.",
+      "image": "products/key-stand.jpg",
+      "art": "ink",
+      "inStock": true,
+      "shipping": 4.95,
+      "lead": "5–9",
+      "collections": [
+        "desk"
+      ],
+      "specs": [
+        "80 keys",
+        "Mini-USB plug",
+        "Folding tablet stand",
+        "Carry bag"
+      ],
+      "variants": [
+        {
+          "id": "white",
+          "name": "White",
+          "inStock": true
+        },
+        {
+          "id": "black",
+          "name": "Black",
+          "inStock": true
+        }
+      ]
+    }
 ]

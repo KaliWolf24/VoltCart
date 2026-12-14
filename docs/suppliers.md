@@ -67,3 +67,14 @@ Supplier orders that need a phone number use (971) 447-7008. The store does not 
 | Cat-Face Litter Mat | CJPC37102340001 | $16.32 | $0 | https://cjdropshipping.com/product/cat-head-cat-litter-mat-waterproof-kitty-litter-trapping-mat-double-layer-mat-easy-to-clean-dark-gray-p-2122678620389806082.html |
 
 The Adjustable Bamboo Laptop Table (CJCP29914530001) was not added. The listed image returned 404, and the supplier page asked for a human check, so no product photo could be saved.
+
+Phones, tablets, and most accessories were not added. The mobile-phone listings that were on sale were either clones (names such as 24 Ultra, 17, and A16 Pro Max), EU-only Doogee and Oukitel variants with no US LTE band list and an EU charger, or parts and toys. Tablet listings were unbranded, clone-named, or missing a real Android version, US bands, or a US/USB-C charger. Accessories below are the ones with verified US stock and free US shipping, so the store shipping fee is separate from a CJ shipping charge of $0.
+
+| Product | SKU | Cost | CJ shipping | URL |
+| --- | --- | --- | --- | --- |
+| Braid Cable | CJSJ2421998 (braided 1-pack, 3/6/10 ft black) | $8.82 | $0, US warehouse, free shipping | https://cjdropshipping.com/product/braided-usb-c-type-c-fast-charging-data-sync-charger-cable-cord-p-1941429652647223297.html |
+| Bar Mount | CJSJ2421544 (silver, black, red) | $9.59 | $0, US warehouse, free shipping | https://cjdropshipping.com/product/aluminum-motorcycle-bike-bicycle-holder-mount-handlebar-for-cell-phone-gps-us-p-1941376328617185281.html |
+| Glass Mount | CJSJ2423889 (black) | $8.59 | $0, US warehouse, free shipping | https://cjdropshipping.com/product/360universal-mount-holder-car-stand-windshield-for-mobile-cell-phone-gps-p-1942163458263056385.html |
+| Dash Clip | CJSJ2423910 (black) | $8.59 | $0, US warehouse, free shipping | https://cjdropshipping.com/product/universal-car-dashboard-mount-holder-stand-clamp-cradle-clip-for-cell-phone-gps-p-1942168318113914881.html |
+| Reach Stick | CJSJ2457073 (black) | $10.96 | $0, US warehouse, free shipping | https://cjdropshipping.com/product/selfie-stick-tripod-remote-desktop-stand-cell-phone-holder-p-1956249692907151361.html |
+| Key Stand | CJPB2564017 (white, black) | $19.62 | $0, US warehouse, free shipping | https://cjdropshipping.com/product/80-keys-wired-keyboard-with-tablet-stand-p-1980161156555575298.html |
