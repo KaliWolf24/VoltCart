@@ -1563,5 +1563,194 @@
           "inStock": true
         }
       ]
+    },
+  {
+      "id": "fold-charge",
+      "name": "Fold Charge",
+      "price": 5,
+      "cost": 3.8,
+      "category": "Phone",
+      "trend": 22,
+      "description": "Foldable stand that charges a phone, a watch, and earbuds at once. USB-C input, at 15, 10, 7.5, or 5 watts depending on the device. Ships from overseas. About 1 to 3 weeks, not a promised date.",
+      "image": "products/fold-charge.png",
+      "art": "ink",
+      "inStock": true,
+      "shipping": 3.95,
+      "lead": "7–21",
+      "collections": [
+        "desk"
+      ],
+      "specs": [
+        "Three charge spots",
+        "USB-C input",
+        "15, 10, 7.5, or 5 watts",
+        "Folds flat",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "black",
+          "name": "Black",
+          "inStock": true
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "inStock": true
+        },
+        {
+          "id": "pink",
+          "name": "Pink",
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "id": "temp-fan",
+      "name": "Temp Fan",
+      "price": 6,
+      "cost": 5.7,
+      "category": "Phone",
+      "trend": 21,
+      "description": "Small fan that sticks to the back of a phone with a magnet, or clips on. A window shows the temperature. Ships from overseas. About 1 to 3 weeks, not a promised date.",
+      "image": "products/temp-fan.png",
+      "art": "ink",
+      "inStock": true,
+      "shipping": 3.95,
+      "lead": "7–21",
+      "collections": [
+        "travel"
+      ],
+      "specs": [
+        "Magnetic back",
+        "Clip included",
+        "Temperature display",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "black",
+          "name": "Black",
+          "inStock": true
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "id": "fold-grip",
+      "name": "Fold Grip",
+      "price": 5,
+      "cost": 0.28,
+      "category": "Phone",
+      "trend": 12,
+      "description": "Collapsible ABS grip with a blank face, in black or white. Ships from overseas. About 1 to 3 weeks, not a promised date.",
+      "image": "products/fold-grip.jpg",
+      "art": "ink",
+      "inStock": true,
+      "shipping": 3.95,
+      "lead": "7–21",
+      "collections": [
+        "stocking"
+      ],
+      "specs": [
+        "ABS",
+        "Collapses flat",
+        "Blank face",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "white",
+          "name": "White",
+          "inStock": true
+        },
+        {
+          "id": "black",
+          "name": "Black",
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "id": "cross-strap",
+      "name": "Cross Strap",
+      "price": 5,
+      "cost": 3.76,
+      "category": "Phone",
+      "trend": 15,
+      "description": "Two polyester crossbody straps, about 150 cm each, with a tether for a phone. Ships from overseas. About 1 to 3 weeks, not a promised date.",
+      "image": "products/cross-strap.jpg",
+      "art": "ink",
+      "inStock": true,
+      "shipping": 3.95,
+      "lead": "7–21",
+      "collections": [
+        "travel"
+      ],
+      "specs": [
+        "Two straps",
+        "About 150 cm",
+        "Polyester",
+        "Phone tether",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "black",
+          "name": "Black",
+          "inStock": true
+        },
+        {
+          "id": "lilac",
+          "name": "Lilac",
+          "inStock": true
+        },
+        {
+          "id": "matcha",
+          "name": "Matcha green",
+          "inStock": true
+        },
+        {
+          "id": "orange",
+          "name": "Orange",
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "id": "float-pouch",
+      "name": "Float Pouch",
+      "price": 5,
+      "cost": 2.78,
+      "category": "Phone",
+      "trend": 16,
+      "description": "Two PVC pouches rated IPX8. Each fits a phone up to 6.5 inches and floats. Ships from overseas. About 1 to 3 weeks, not a promised date.",
+      "image": "products/float-pouch.png",
+      "art": "ink",
+      "inStock": true,
+      "shipping": 3.95,
+      "lead": "7–21",
+      "collections": [
+        "travel"
+      ],
+      "specs": [
+        "Two pouches",
+        "IPX8",
+        "Fits phones up to 6.5 inches",
+        "PVC",
+        "Floats",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "pair",
+          "name": "Pair",
+          "inStock": true
+        }
+      ]
     }
 ]

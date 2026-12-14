@@ -78,3 +78,13 @@ Phones, tablets, and most accessories were not added. The mobile-phone listings 
 | Dash Clip | CJSJ2423910 (black) | $8.59 | $0, US warehouse, free shipping | https://cjdropshipping.com/product/universal-car-dashboard-mount-holder-stand-clamp-cradle-clip-for-cell-phone-gps-p-1942168318113914881.html |
 | Reach Stick | CJSJ2457073 (black) | $10.96 | $0, US warehouse, free shipping | https://cjdropshipping.com/product/selfie-stick-tripod-remote-desktop-stand-cell-phone-holder-p-1956249692907151361.html |
 | Key Stand | CJPB2564017 (white, black) | $19.62 | $0, US warehouse, free shipping | https://cjdropshipping.com/product/80-keys-wired-keyboard-with-tablet-stand-p-1980161156555575298.html |
+
+Alibaba, December 2026. Shipping to the US is free on these listings. For MOQ 2, the store cost is two times the unit price, and the page sells a pair. The 15W dual-coil wireless stand (1601556046246, same seller as Fold Charge) was not added. It is a single wireless charger, too close to the Halo puck, so only the 3-in-1 stand was kept.
+
+| Product | Platform | Product ID | Seller | MOQ | Unit | Store cost | Shipping | URL |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Fold Charge | Alibaba | 1601556231198 | Shenzhen Beechain Global | 1 | $3.80 | $3.80 | $0 to the US | https://www.alibaba.com/product-detail/Wholesale-Custom-Logo-Portable-3-in_1601556231198.html |
+| Temp Fan | Alibaba | 1602043563091 | Shenzhen Xinglisheng Technology | 1 | $5.70 | $5.70 | $0 to the US | https://www.alibaba.com/product-detail/AntarcChill-in-Stock-Ready-to-Ship_1602043563091.html |
+| Fold Grip | Alibaba | 1600179951694 | Shenzhen Chuangjiayi E-Commerce | 1 | $0.28 | $0.28 | $0 to the US | https://www.alibaba.com/product-detail/Freely-Sample-Popular-Custom-Logo-Sublimation_1600179951694.html |
+| Cross Strap | Alibaba | 1601640088005 | Dongguan Yage Digital Technology | 2 | $1.88 | $3.76 | $0 to the US | https://www.alibaba.com/product-detail/Adjustable-Heavy-Duty-Phone-Lanyard-Crossbody_1601640088005.html |
+| Float Pouch | Alibaba | 1600801733255 | Dongguan Yuanfeng Plastic Jewelry | 2 | $1.39 | $2.78 | $0 to the US | https://www.alibaba.com/product-detail/YUANFENG-Wholesale-Sponge-Floating-Waterproof-IPX8_1600801733255.html |
