@@ -2387,5 +2387,238 @@
       "art": "ink",
       "inStock": true,
       "trend": 12
+    },
+  {
+      "id": "hex-station",
+      "name": "Hex Station",
+      "price": 75,
+      "cost": 52.09,
+      "category": "Phone",
+      "description": "Desktop charger, up to 120 watts, with three USB-C ports and three USB-A ports. US plug. Ships from overseas. About 2 to 5 weeks, not a promised date.",
+      "image": "products/hex-station.webp",
+      "shipping": 4.95,
+      "lead": "14–35",
+      "collections": [
+        "desk"
+      ],
+      "specs": [
+        "Three USB-C ports",
+        "Three USB-A ports",
+        "Up to 120 watts",
+        "US plug",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "us",
+          "name": "US plug",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true,
+      "trend": 14
+    },
+    {
+      "id": "meter-block",
+      "name": "Meter Block",
+      "price": 68,
+      "cost": 47.69,
+      "category": "Phone",
+      "description": "Desktop charger with a power display, up to 240 watts. Four USB-C ports and two USB-A ports. US plug. Ships from overseas. About 2 to 5 weeks, not a promised date.",
+      "image": "products/meter-block.webp",
+      "shipping": 4.95,
+      "lead": "14–35",
+      "collections": [
+        "desk"
+      ],
+      "specs": [
+        "Power display",
+        "Four USB-C ports",
+        "Two USB-A ports",
+        "Up to 240 watts",
+        "US plug",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "us",
+          "name": "US plug",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true,
+      "trend": 14
+    },
+    {
+      "id": "cent-block",
+      "name": "Cent Block",
+      "price": 61,
+      "cost": 42.99,
+      "category": "Phone",
+      "description": "Wall charger with a US plug, up to 100 watts, and three ports. Ships from a US warehouse.",
+      "image": "products/cent-block.webp",
+      "shipping": 4.95,
+      "lead": "5–9",
+      "collections": [
+        "desk"
+      ],
+      "specs": [
+        "US plug",
+        "Up to 100 watts",
+        "Three ports",
+        "Ships from a US warehouse"
+      ],
+      "variants": [
+        {
+          "id": "us",
+          "name": "US plug",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true,
+      "trend": 14
+    },
+    {
+      "id": "clock-charge",
+      "name": "Clock Charge",
+      "price": 85,
+      "cost": 59.29,
+      "category": "Phone",
+      "description": "Grey wireless charging stand with a clock. The phone can sit flat or upright. Ships from overseas. About 2 to 5 weeks, not a promised date.",
+      "image": "products/clock-charge.webp",
+      "shipping": 4.95,
+      "lead": "14–35",
+      "collections": [
+        "desk"
+      ],
+      "specs": [
+        "Built-in clock",
+        "Flat or upright",
+        "Grey",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "grey",
+          "name": "Grey",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true,
+      "trend": 14
+    },
+    {
+      "id": "swift-charge",
+      "name": "Swift Charge",
+      "price": 169,
+      "cost": 114.77,
+      "category": "Phone",
+      "description": "Qi2 magnetic charger, 25 watts, for a phone, a watch, and earbuds. It folds flat. Grey. Ships from overseas. About 2 to 5 weeks, not a promised date.",
+      "image": "products/swift-charge.webp",
+      "shipping": 4.95,
+      "lead": "14–35",
+      "collections": [
+        "desk"
+      ],
+      "specs": [
+        "Qi2",
+        "25 watts",
+        "Phone, watch, and earbuds",
+        "Folds flat",
+        "Grey",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "grey",
+          "name": "Grey",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true,
+      "trend": 14
+    },
+    {
+      "id": "span-case",
+      "name": "Span Case",
+      "price": 30,
+      "cost": 22.42,
+      "category": "Tablet",
+      "description": "Folio case for tablets about 7 to 10 inches, with a strap closure. Ships from overseas. About 2 to 5 weeks, not a promised date.",
+      "image": "products/span-case.webp",
+      "shipping": 4.95,
+      "lead": "14–35",
+      "collections": [],
+      "specs": [
+        "About 7 to 10 inches",
+        "Strap closure",
+        "Folio",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "navy",
+          "name": "Navy",
+          "inStock": true
+        },
+        {
+          "id": "purple",
+          "name": "Purple",
+          "inStock": true
+        },
+        {
+          "id": "burgundy",
+          "name": "Burgundy",
+          "inStock": true
+        },
+        {
+          "id": "pink",
+          "name": "Pink",
+          "inStock": true
+        },
+        {
+          "id": "black",
+          "name": "Black",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true,
+      "trend": 14
+    },
+    {
+      "id": "tap-keys",
+      "name": "Tap Keys",
+      "price": 91,
+      "cost": 62.92,
+      "category": "Tablet",
+      "description": "Foldable Bluetooth keyboard with a touchpad. Ships from overseas. About 2 to 5 weeks, not a promised date.",
+      "image": "products/tap-keys.webp",
+      "shipping": 4.95,
+      "lead": "14–35",
+      "collections": [
+        "desk"
+      ],
+      "specs": [
+        "Folds in half",
+        "Bluetooth",
+        "Touchpad",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "grey",
+          "name": "Grey",
+          "inStock": true
+        }
+      ],
+      "art": "ink",
+      "inStock": true,
+      "trend": 14
     }
 ]

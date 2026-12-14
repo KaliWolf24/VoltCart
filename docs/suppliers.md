@@ -111,6 +111,18 @@ Banggood and DHgate, collected December 14 2026. Banggood accessory shipping to 
 | Bead Strap | DHgate | olylin | $7.35 | $6.32 to the US | https://www.dhgate.com/product/luxury-crystal-handmade-bead-phone-lanyard/1083129939.html |
 
 Not added: the second Banggood stylus (near-identical to Tip Pen); the folding desktop stand and the 360 metal stand (near the existing desk stand); the adhesive dashboard mount (near Dash Clip); the DHgate 3-pack cable (another 100W USB-C cable); the DHgate 4-port charger (near Quad Block); the windshield, dashboard, air-vent, and 360 car holders (near Glass Mount, Dash Clip, and Vent Mount); the anti-lost strap (near Cross Strap); both DHgate styluses (near Tip Pen); the aluminum tablet stand (near the desk stand). The source file already marked a few listings as skip because only one was left, the price was high, or the item repeated Fold Charge.
+
+AliExpress, collected December 14 2026 while signed in, ship-to Oregon. Prices below are the regular price, not the new-shopper price. Shipping is $0 unless the row says otherwise. Phones and tablets from this list were not added: official pages did not confirm both US LTE bands and a US plug or adapter, physical memory was unclear, the plug was EU-only, or the item page was behind a captcha so no photo could be saved.
+
+| Product | Platform | Item ID | Store | Regular price | Shipping | URL |
+| --- | --- | --- | --- | --- | --- | --- |
+| Hex Station | AliExpress | 3256807290312865 | ILEPO Online Store | $52.09 | $0 | https://www.aliexpress.us/item/3256807290312865.html |
+| Meter Block | AliExpress | 3256809968696732 | ASOMETECH Official | $47.69 | $0 | https://www.aliexpress.us/item/3256809968696732.html |
+| Cent Block | AliExpress | 3256813385608633 | VIUmeijuan | $42.99 | $0, ships from the US | https://www.aliexpress.us/item/3256813385608633.html |
+| Clock Charge | AliExpress | 3256808880956402 | store rating 92.0% | $59.29 | $0 | https://www.aliexpress.us/item/3256808880956402.html |
+| Swift Charge | AliExpress | 3256810392283647 | CrownQu | $114.77 | $0 | https://www.aliexpress.us/item/3256810392283647.html |
+| Span Case | AliExpress | 3256812507216914 | store rating 90.7% | $22.42 | $0 | https://www.aliexpress.us/item/3256812507216914.html |
+| Tap Keys | AliExpress | 3256812545056064 | store rating 95.2% | $62.92 | $0 | https://www.aliexpress.us/item/3256812545056064.html |
 | Temp Fan | Alibaba | 1602043563091 | Shenzhen Xinglisheng Technology | 1 | $5.70 | $5.70 | $0 to the US | https://www.alibaba.com/product-detail/AntarcChill-in-Stock-Ready-to-Ship_1602043563091.html |
 | Fold Grip | Alibaba | 1600179951694 | Shenzhen Chuangjiayi E-Commerce | 1 | $0.28 | $0.28 | $0 to the US | https://www.alibaba.com/product-detail/Freely-Sample-Popular-Custom-Logo-Sublimation_1600179951694.html |
 | Cross Strap | Alibaba | 1601640088005 | Dongguan Yage Digital Technology | 2 | $1.88 | $3.76 | $0 to the US | https://www.alibaba.com/product-detail/Adjustable-Heavy-Duty-Phone-Lanyard-Crossbody_1601640088005.html |
