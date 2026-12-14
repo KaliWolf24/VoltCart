@@ -1752,5 +1752,42 @@
           "inStock": true
         }
       ]
+    },
+  {
+      "id": "tilt-charge",
+      "name": "Tilt Charge",
+      "price": 5,
+      "cost": 3.14,
+      "category": "Phone",
+      "trend": 21,
+      "description": "Upright wireless charging stand with an adjustable angle and two coils. USB-C input, 15 watts. Ships from overseas. About 1 to 3 weeks, not a promised date.",
+      "image": "products/tilt-charge.png",
+      "art": "ink",
+      "inStock": true,
+      "shipping": 3.95,
+      "lead": "7–21",
+      "collections": [
+        "desk"
+      ],
+      "specs": [
+        "Upright stand",
+        "Adjustable angle",
+        "Two coils",
+        "USB-C input",
+        "15 watts",
+        "Ships from overseas"
+      ],
+      "variants": [
+        {
+          "id": "black",
+          "name": "Black",
+          "inStock": true
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "inStock": true
+        }
+      ]
     }
 ]
